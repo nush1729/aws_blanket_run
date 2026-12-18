@@ -6,6 +6,6 @@
   "authDomain":"https://login.example.invalid",
   "callbackUrl":"https://app.example.invalid/sign-in",
   "logoutUrl":"https://app.example.invalid/",
-  "scope":"openid profile",
+  "scope":"openid profile blanket-run/access",
   "initialShift":"T1"
 }

@@ -26,10 +26,12 @@ try {
       const result = await p.evaluate(() => window.lab);
       const toggleMs = await p.evaluate(async () => {
         const start = performance.now();
-        document.querySelector("header .icon").click();
+        document.querySelector('[aria-label="Use dark theme"]').click();
         await new Promise((resolve) =>
           requestAnimationFrame(() => requestAnimationFrame(resolve)),
         );
+        if (document.documentElement.dataset.theme !== "dark")
+          throw Error("Theme did not change");
         return performance.now() - start;
       });
       entries.push({ width, ...result, toggleMs });
@@ -47,7 +49,7 @@ try {
     api.push(performance.now() - start);
   }
   writeFileSync(
-    "../docs/lab.json",
+    "../docs/lab-ember.json",
     JSON.stringify(
       {
         chrome: browser.version(),

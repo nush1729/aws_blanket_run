@@ -1,0 +1,48 @@
+{
+  "chrome": "159.0.8154.108",
+  "environment": "Headless Chrome on local macOS, unthrottled static production build, fresh contexts. LCP and two-frame theme toggle in milliseconds.",
+  "entries": [
+    {
+      "width": 360,
+      "lcp": 140,
+      "cls": 0.0009731111754115227,
+      "toggleMs": 27.300000071525574
+    },
+    {
+      "width": 360,
+      "lcp": 88,
+      "cls": 0.00012562071330589849,
+      "toggleMs": 26.899999976158142
+    },
+    {
+      "width": 360,
+      "lcp": 76,
+      "cls": 0.00012562071330589849,
+      "toggleMs": 34.700000047683716
+    },
+    {
+      "width": 1280,
+      "lcp": 88,
+      "cls": 0.0005289212332831489,
+      "toggleMs": 26.699999928474426
+    },
+    {
+      "width": 1280,
+      "lcp": 108,
+      "cls": 0.0026177006509568957,
+      "toggleMs": 25.899999976158142
+    },
+    {
+      "width": 1280,
+      "lcp": 80,
+      "cls": 0.0005289212332831489,
+      "toggleMs": 20
+    }
+  ],
+  "api": {
+    "path": "/me",
+    "firstMs": 25.958958000000166,
+    "warmN": 20,
+    "warmP95Ms": 2.3800830000000133
+  }
+}

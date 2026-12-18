@@ -65,18 +65,28 @@ export class ApiClient {
       body: cmd ? JSON.stringify(cmd.body) : undefined,
       signal: AbortSignal.timeout(6500),
     });
-    const json = await res.json();
+    const json = await res.json().catch(() => null);
+    if (res.status === 401 || res.status === 403) {
+      throw new Rejection(
+        res.status,
+        json?.error?.code || "AUTH",
+        json?.error?.message ||
+          (res.status === 401
+            ? "Session expired. Sign in again."
+            : "Access denied for this account."),
+      );
+    }
     if (!res.ok) {
       if (
         res.status >= 500 ||
         res.status === 429 ||
-        json.error?.retryable ||
-        !json.error
+        json?.error?.retryable ||
+        !json?.error
       )
         throw Error("Outcome unknown");
       throw new Rejection(res.status, json.error.code, json.error.message);
     }
-    if (!json.data || !Number.isInteger(json.serverTime))
+    if (!json?.data || !Number.isInteger(json.serverTime))
       throw Error("Invalid response");
     return { data: json.data as T, time: json.serverTime as number };
   }

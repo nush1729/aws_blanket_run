@@ -13,6 +13,8 @@ assert (root / "index.html").is_file(), "Run npm --prefix frontend run build:aws
 files = {
     str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file()
 }
+if {"auth-adapter.js", "public-config.json"} & files.keys():
+    parser.error("Rebuild without embedded identity files")
 if bool(args.adapter) != bool(args.config):
     parser.error("Supply both --config and --adapter")
 if args.config:
@@ -30,16 +32,24 @@ if args.config:
                 url.scheme != "https"
                 or not url.hostname
                 or url.hostname.endswith(".invalid")
-                or url.username
+                or url.username is not None
                 or url.password
+                or url.params
                 or url.query
                 or url.fragment
             ):
                 parser.error("Invalid " + key)
+    if not {"openid", "blanket-run/access"}.issubset(config["scope"].split()):
+        parser.error("Include openid and blanket-run/access in scope")
     if not config["apiBaseUrl"].endswith("/v1"):
         parser.error("Include /v1")
     if urlparse(config["callbackUrl"]).netloc != urlparse(config["logoutUrl"]).netloc:
         parser.error("Callback and logout must share the app origin")
+    origin = "https://" + urlparse(config["callbackUrl"]).netloc
+    if config["callbackUrl"] != origin + "/sign-in" or config["logoutUrl"] != origin + "/":
+        parser.error("Use /sign-in for callback and / for logout")
+    if not args.adapter.read_bytes().strip():
+        parser.error("Empty identity adapter")
     files["public-config.json"] = args.config.read_bytes()
     files["auth-adapter.js"] = args.adapter.read_bytes()
 for path, raw in files.items():

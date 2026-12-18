@@ -18,18 +18,22 @@ export async function connect(): Promise<Transport> {
   });
   if (!res.ok) throw Error("Missing public settings");
   const config: PublicConfig = await res.json();
-  const url = new URL(config.apiBaseUrl);
+  const validUrl = (value: string) => {
+    const u = new URL(value);
+    return (
+      u.protocol === "https:" &&
+      !u.username &&
+      !u.password &&
+      !u.search &&
+      !u.hash
+    );
+  };
   if (
     location.protocol !== "https:" ||
-    url.protocol !== "https:" ||
-    url.username ||
-    url.password ||
-    url.search ||
-    url.hash ||
-    !url.pathname.endsWith("/v1") ||
-    new URL(config.callbackUrl).origin !== location.origin ||
-    new URL(config.logoutUrl).origin !== location.origin ||
-    new URL(config.issuer).protocol !== "https:" ||
+    ![config.apiBaseUrl, config.issuer, config.authDomain].every(validUrl) ||
+    !config.apiBaseUrl.endsWith("/v1") ||
+    config.callbackUrl !== location.origin + "/sign-in" ||
+    config.logoutUrl !== location.origin + "/" ||
     !config.clientId
   )
     throw Error("Invalid public settings");

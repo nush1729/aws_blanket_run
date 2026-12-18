@@ -235,20 +235,33 @@ export default function Workspace() {
           ? await (await import("./services/cloud")).connect()
           : await (await import("./services/local")).connect();
       if (!live) return;
+      if (page === "sign-up" && typeof t.session.signUp !== "function") {
+        fail("Registration is unavailable. Please try again later.");
+        return;
+      }
       start(
         () => () =>
-          (page === "sign-up" && t.session.signUp
-            ? t.session.signUp()
-            : t.session.signIn()
-          ).catch(() => fail("Sign-in failed. Please retry.")),
+          (page === "sign-up" ? t.session.signUp!() : t.session.signIn()).catch(
+            () => fail("Sign-in failed. Please retry."),
+          ),
       );
       if (!(await t.session.getAccessToken())) {
-        fail("Sign in to access this shift.");
+        fail(
+          page === "sign-up"
+            ? "Create an account to volunteer."
+            : "Sign in to access this shift.",
+        );
         return;
       }
       const client = new ApiClient(t);
       const { data: me } = await client.request<Member>("me", "");
-      if (!roles[me.role] || !me.scope || !me.shift) throw Error();
+      if (
+        !Object.hasOwn(roles, me.role) ||
+        !me.scope ||
+        !me.shift ||
+        (hosted && !me.subject)
+      )
+        throw Error();
       if (live) {
         window.dispatchEvent(new CustomEvent("account", { detail: !t.demo }));
         set({ me, client });
@@ -304,6 +317,11 @@ export default function Workspace() {
     return <Navigate replace to={"/" + role.tabs[0]} />;
   return (
     <Shift
+      deny={(message) => {
+        window.dispatchEvent(new CustomEvent("account", { detail: false }));
+        set(undefined);
+        fail(message);
+      }}
       actor={me.scope}
       member={me}
       client={client}
@@ -313,12 +331,14 @@ export default function Workspace() {
   );
 }
 function Shift({
+  deny,
   actor,
   member,
   client,
   page,
   role,
 }: {
+  deny: (message: string) => void;
   actor: string;
   member: Member;
   client: ApiClient;
@@ -460,6 +480,10 @@ function Shift({
       });
       fail(navigator.onLine ? "" : "Offline. Displayed counts are stale.");
     } catch (e) {
+      if (e instanceof Rejection && [401, 403].includes(e.status)) {
+        deny(e.message);
+        return;
+      }
       fail(
         !navigator.onLine
           ? "Offline. Displayed counts are stale."
@@ -573,6 +597,10 @@ function Shift({
         ![401, 403].includes(e.status)
       )
         remember();
+      if (e instanceof Rejection && e.status === 401) {
+        deny(e.message);
+        return;
+      }
       say(
         (e as Error).message +
           ". Review the updated quantities." +
@@ -1067,7 +1095,9 @@ function Shift({
                     </h3>
                     <p>
                       {o.minutes} min incl. handling · {o.plannedSlots}/
-                      {o.approvedSlots} slots · Finish {time(o.finishAt)} IST
+                      {o.approvedSlots} slots ·{" "}
+                      {Math.round((100 * o.plannedSlots) / o.approvedSlots)}%
+                      planned load · Finish {time(o.finishAt)} IST
                     </p>
                     {o.distanceKm != null && (
                       <details>
@@ -1559,6 +1589,13 @@ function Shift({
             {intent.path.startsWith("needs/") &&
               data?.needs.map((n) => (
                 <p key={n.id}>
+                  {n.T > 0 && qty >= n.T * 10 && (
+                    <strong role="status">
+                      This request is at least ten times the previous total.
+                      Check the quantity before confirming.
+                      <br />
+                    </strong>
+                  )}
                   Total {n.T} → {qty} · {Math.max(0, n.Y + n.H + n.B - qty)} to
                   release or detach · {Math.max(0, qty - n.Y - n.H - n.B)} open
                 </p>
