@@ -410,3 +410,29 @@ nav {
     display: block;
   }
 }
+header {
+  container-type: inline-size;
+}
+@container (max-width: 960px) {
+  header .signupLink {
+    display: none;
+  }
+  header .hamburger {
+    display: flex;
+  }
+  header nav {
+    display: none;
+  }
+  header nav.open {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--paper);
+    padding: 18px 6%;
+    box-shadow: var(--shadow);
+    gap: 4px;
+  }
+  header .mobileJoin {
+    display: block;
+  }
+}

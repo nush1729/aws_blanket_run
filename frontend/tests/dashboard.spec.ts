@@ -46,3 +46,39 @@ for (const width of [360, 390, 768, 1280])
     await p.context().setOffline(false);
     await expect(p.getByRole("alert")).toHaveCount(0);
   });
+
+test("200 percent CSS zoom keeps header and shift in view", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 1280, height: 960 });
+  await p.addInitScript(() =>
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => (document.documentElement.style.zoom = "2"),
+    ),
+  );
+  await p.goto("/dashboards");
+  for (const path of [
+    "/board",
+    "/dispatch",
+    "/inventory",
+    "/demand",
+    "/fleet",
+    "/impact",
+    "/exceptions",
+    "/history",
+    "/",
+    "/about",
+    "/sign-in",
+    "/sign-up",
+  ]) {
+    if (path === "/board") await p.waitForURL("**/board");
+    else await p.goto(path);
+    await p.locator("h1,h2").first().waitFor();
+    await p.evaluate(() => document.fonts.ready);
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+      path,
+    ).toBeLessThanOrEqual(1280);
+  }
+});

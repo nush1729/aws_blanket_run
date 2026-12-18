@@ -193,6 +193,7 @@
   margin: 0;
 }
 .boxTitle {
+  flex-wrap: wrap;
   margin-bottom: 15px;
 }
 .box > a:not(.btn),
