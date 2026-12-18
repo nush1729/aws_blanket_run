@@ -30,3 +30,6 @@ a342e1c · Added regression checks for R4, R19 and R20. No change to the domain 
 <!-- f5fe4cf5-61ac-50b0-a6b7-79d801e6ca5f -->
 
 Ember · Client branding in f665583 preserves the v1.2 schema, balance rules and tenant mappings. See [API contracts](API_CONTRACTS.md).
+<!-- 70b50e47-2445-53da-8d7e-dd6ed95d755b -->
+
+Client 2af60e8 · The R22 reminder is advisory. No change to the decision engine, fixtures or API hash.

@@ -1,6 +1,6 @@
 # Developer 2 integration
 
-The app branch is app/vertical-slice. Read [v1.2 Claude instructions](MAPPED_SITES.md) and [onboarding](SHIFT_UPDATE.md) first. The engine and contract are at 3df2e5a. Use client candidate f665583. Route /contact to the public SPA. No email delivery infrastructure is needed. Use the Ember revision on main as the integration baseline. Check the [theme assets](BRAND.md) and preserve existing resource names.
+The app branch is app/vertical-slice. Read [v1.2 Claude instructions](MAPPED_SITES.md) and [onboarding](SHIFT_UPDATE.md) first. The engine and contract are at 3df2e5a. Client 2af60e8 on the app branch follows the published 355c4c7 baseline. Review that client change before final packaging. Route /contact to the public SPA. No email delivery infrastructure is needed. Use the Ember revision on main as the integration baseline. Check the [theme assets](BRAND.md) and preserve existing resource names.
 
 ## 1. Compare the contract
 
@@ -38,7 +38,7 @@ interface Session {
 }
 ```
 
-The [consumer](../frontend/src/services/cloud.ts) reads public settings at startup. The API URL must end in /v1. The callback and logout URLs must match the web origin. Use /sign-in for the callback and / for logout. Provide the issuer, region, client ID, auth domain, scope and initial shift. GET /me is authoritative after bootstrap. Use the access token for API calls. Sign-out must invalidate the provider session and redirect. Supply signUp for volunteer registration. The current client falls back to signIn if the method is missing. That fallback does not satisfy the hosted registration gate. Local training login, registration and invitations are excluded from hosted bundles.
+The [consumer](../frontend/src/services/cloud.ts) reads public settings at startup. The API URL must end in /v1. The callback and logout URLs must match the web origin. Use /sign-in for the callback and / for logout. Provide the issuer, region, client ID, auth domain, scope and initial shift. GET /me is authoritative after bootstrap. Use the access token for API calls. Sign-out must invalidate the provider session and redirect. Supply signUp for volunteer registration. A missing signUp now shows registration unavailable. Supply a nonempty opaque subject on /me. Use `openid profile blanket-run/access` in the public settings. The packaging check requires openid and blanket-run/access, exact callback and logout paths and a nonempty adapter. A rejected refresh removes the shift view on HTTP 401 or 403. Local training login, registration and invitations are excluded from hosted bundles.
 
 ```sh
 npm --prefix frontend ci

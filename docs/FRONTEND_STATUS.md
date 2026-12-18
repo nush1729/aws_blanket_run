@@ -1,23 +1,23 @@
-<!-- f5fe4cf5-61ac-50b0-a6b7-79d801e6ca5f -->
-## Stage 09 · Ember identity · PARTIAL
+<!-- 70b50e47-2445-53da-8d7e-dd6ed95d755b -->
+## Stage 09 · Client readiness 2af60e8 · PARTIAL
 
 **owner** "app"
 
-**stage** "09 · Ember identity"
+**stage** "09 · Client readiness 2af60e8"
 
 **status** "PARTIAL"
 
-**startedIST** "2026-12-18T12:58:11.619148+05:30"
+**startedIST** "2026-12-18T13:11:24.914235+05:30"
 
-**done** ["Ember branding, theme previews and walkthrough"]
+**done** ["Hosted adapter and package checks", "R21 and R22 previews", "Offline recovery and keyboard checks", "Clean archive build"]
 
-**decisions** ["Preserve v1.2 API and resource identifiers"]
+**decisions** ["Preserve v1.2 contract", "Require explicit hosted registration"]
 
-**commands** ["npm --prefix frontend run build", "npm --prefix frontend run test:e2e", ".venv/bin/python -m pytest -q"]
+**commands** ["npm --prefix frontend run build", "npm --prefix frontend run test:e2e", ".venv/bin/python -m pytest -q", "npm --prefix frontend run test:hosted", "npm --prefix frontend run test:scenarios", ".venv/bin/python scripts/package.py"]
 
-**tests** [{"name": "47 Python", "environment": "local", "outcome": "PASS"}, {"name": "16 browser", "environment": "local", "outcome": "PASS"}, {"name": "5 scenarios", "environment": "local", "outcome": "PASS"}, {"name": "intercepted hosted smoke and scan", "environment": "local", "outcome": "PASS"}]
+**tests** [{"name": "57 Python", "environment": "local", "outcome": "PASS"}, {"name": "21 browser", "environment": "local", "outcome": "PASS"}, {"name": "5 scenarios", "environment": "local", "outcome": "PASS"}, {"name": "intercepted hosted smoke and ZIP scan", "environment": "local", "outcome": "PASS"}]
 
-**issues** ["No live AWS or physical device evidence"]
+**issues** ["Physical phone, R17 and live AWS pending", "Starlette test client deprecation warning"]
 
 **remaining** ["See docs/RELEASE_CHECKLIST.md"]
 
@@ -25,12 +25,12 @@
 
 **evidence** "See docs/TEST_RESULTS.md"
 
-**artifacts** ["docs/BRAND.md", "demo/ember.mp4"]
+**artifacts** ["docs/PHONE_REVIEW.md", "docs/lab-ember.json"]
 
-**domainSummary** "Ember · Client branding in f665583 preserves the v1.2 schema, balance rules and tenant mappings. See [API contracts](API_CONTRACTS.md)."
+**domainSummary** "Client 2af60e8 · The R22 reminder is advisory. No change to the decision engine, fixtures or API hash."
 
-**finishedIST** "2026-12-18T12:58:11.671289+05:30"
+**finishedIST** "2026-12-18T13:15:12.961048+05:30"
 
-**headBeforeLog** "f665583"
+**headBeforeLog** "2af60e8"
 
 **workingPaths** ""

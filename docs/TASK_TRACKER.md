@@ -10,8 +10,8 @@
 | 05 Recovery | Developer 1 | Local simulator | DONE | [Return, lost response and breakdown retention](TEST_RESULTS.md) | — |
 | 06 Operations | Developer 1 | Local simulator | DONE | [Coverage, pooling, P6 registration and zero count](TEST_RESULTS.md) | — |
 | 07 Local rehearsal | Developer 1 | Local simulator | DONE | [Separate contexts completed signup and assignment](TEST_RESULTS.md) | — |
-| 08 AWS integration | Developer 1 | Joint review | BLOCKED | [Intercepted adapter smoke only](TEST_RESULTS.md) | Developer 2 hosted inputs and live evidence |
-| 09 Interface | Developer 1 | Joint review | PARTIAL | [Responsive browser checks and 200 percent CSS zoom](TEST_RESULTS.md) | Physical phone and independent R17 review |
+| 08 AWS integration | Developer 1 | Joint review | BLOCKED | [Intercepted adapter, registration, role redirect, 401 and 403 checks](TEST_RESULTS.md) | Developer 2 hosted inputs and live evidence |
+| 09 Interface | Developer 1 | Joint review | PARTIAL | [Responsive browser checks and 200 percent CSS zoom](TEST_RESULTS.md) | Physical phone and [independent R17 review](PHONE_REVIEW.md) |
 | 10 Joint verification | Developer 1 | Joint review | PARTIAL | [Five local scenarios](TEST_RESULTS.md) | Joint AWS verification |
 | 11 Release | Developer 1 | Joint review | PARTIAL | [165 second synthetic walkthrough](TEST_RESULTS.md) | Hosted release and both owners’ approval |
 

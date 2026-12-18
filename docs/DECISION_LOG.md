@@ -17,3 +17,7 @@ A10 · v1.2 extends A7. Use separate coordinate and synthetic networks until a v
 A12 · Use a client-side draft and a labelled demo address. No message storage or email service. Revisit only if a monitored inbox is approved.
 
 18 December · f665583 adopted Ember and “Keep the warmth going.” The [theme guide](BRAND.md) records the warmer palette, new flame mark and refreshed icons. Service paths and storage contracts are unchanged.
+
+## Client readiness · 2af60e8
+
+Registration no longer falls back to login. Denied reads remove the shift view. Packaging checks the expected scope and return paths. The tenfold request reminder only affects confirmation text. See [local evidence](TEST_RESULTS.md) and the [remaining gates](RELEASE_CHECKLIST.md).

@@ -2,6 +2,15 @@
 
 Local macOS, Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome 159.0.8154.107. No cloud resources used. The results describe synthetic runs.
 
+## Developer 1 readiness · 2af60e8
+
+* 57 Python tests passed, including 10 packaging checks. A clean Git archive repeated offline npm ci, both builds, the ZIP scan and Python suite with the existing Python environment. One Starlette test client deprecation warning remains. Contract regeneration produced no API or fixture drift.
+* 21 Playwright tests passed in local Chrome. New checks cover offline navigation and reconnect, keyboard skip with reduced motion, and three R22 confirmation previews using intercepted reads (20 to 200, 0 to 20 and 20 to 199). They do not submit those edits. The separate domain test covers reconfirmation and replay.
+* Intercepted HTTPS checks passed for R21 full planned load, Bearer and shift headers, role redirect, login, registration, logout, missing registration, invalid callback and 401/403 data removal. This stub does not perform a real provider exchange. The 33-file awaiting-adapter ZIP is incomplete.
+* Five scenario runs passed. Race returned 201 and 409 with one event and F10 R20. Replan finished D30 C0 with five still needed at Lake. No-show released to F12. Pool delivered 12 + 13. Central showed 36.4% committed. The captioned video duration was rechecked at 165 seconds.
+* [Local lab](lab-ember.json) sampled three fresh contexts at each width. Home LCP ranged from 76 to 140 ms at 360px and 80 to 108 ms at 1280px. Maximum cumulative layout shift was 0.00262. Two-frame theme switch time was 20 to 34.7 ms. These local measurements do not establish mobile network performance.
+* Live R1–R22 verification, [independent phone review](PHONE_REVIEW.md) and joint approvals remain open.
+
 ## Ember client f665583
 
 47 Python tests, 16 browser tests and five local scenarios passed. The browser suite includes mobile theme persistence and text contrast checks. Reviewed the homepage and dashboard in both themes at 360 and 1366 pixels. The production build, intercepted adapter smoke test and 33-file hosted package scan passed. [Walkthrough](../demo/ember.mp4) runs 165 seconds. Physical device and live AWS verification remain open.

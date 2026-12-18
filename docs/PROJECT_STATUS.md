@@ -1,6 +1,6 @@
 # Project status · 18 December 2026 IST
 
-**App** · Local candidate f665583 on app/vertical-slice. [Test results](TEST_RESULTS.md) cover 47 Python tests, 16 browser tests, five scenarios and one intercepted hosted smoke check.
+**App** · Local candidate 2af60e8 on app/vertical-slice. [Test results](TEST_RESULTS.md) cover 57 Python tests, 21 browser tests, five scenarios and one intercepted hosted smoke check.
 
 **Cloud** · Developer 2 owns cost clearance, adapter, config, hosted verification and deployment. No live cloud sign-off, public release or spending is recorded here.
 

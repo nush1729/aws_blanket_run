@@ -64,9 +64,9 @@ flowchart TD
 | Offer and hold | A suggested route and its reservation | Only a confirmed claim reserves stock |
 | Receipt and return | Where the load ended up | A receiving team confirms each handoff |
 
-The responsive React app talks to a local Python API through the [OpenAPI contract](shared/openapi.yaml). The [domain engine](backend/domain/engine.py) applies the same inventory rules across roles. The [local test record](docs/TEST_RESULTS.md) covers 47 Python tests, 16 browser tests and five scenarios.
+The responsive React app talks to a local Python API through the [OpenAPI contract](shared/openapi.yaml). The [domain engine](backend/domain/engine.py) applies the same inventory rules across roles. The [local test record](docs/TEST_RESULTS.md) covers 57 Python tests, 21 browser tests and five scenarios.
 
-> **Training release** · The demo uses fictional sites and illustrative travel times. AWS deployment and physical phone verification remain open. See the [release checklist](docs/RELEASE_CHECKLIST.md).
+> **Training release** · The demo uses fictional sites and illustrative travel times. AWS deployment and physical phone verification remain open. See the [release checklist](docs/RELEASE_CHECKLIST.md) and [phone review](docs/PHONE_REVIEW.md).
 
 ## Start locally
 
