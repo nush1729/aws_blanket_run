@@ -49,6 +49,8 @@ for path, raw in files.items():
             b"127.0.0.1",
             b"localhost",
             b"Choose your",
+            b"demo-roles",
+            b"Switch role",
             b"Local simulator",
             b"sessionStorage.actor",
             b"client_secret",
