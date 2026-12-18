@@ -7,3 +7,5 @@
 * **Verification.** No NGO validation, field pilot, independent usability test or third-party security review. The urgency formula is an unvalidated prototype. Test speed and coverage on actual devices before release. Activity shows the most recent 20 events per item.
 
 * **Maps** · Public sites only. No site editing, address lookup, road-time guarantee or live traffic. Mapped sites use two-hour training windows. Directions share coordinates with Google Maps on click. Tile outages leave numeric entry available. No physical GPS or field route verification. See [routing assumptions](MAPPED_SITES.md).
+
+* **Demo contact** · The reserved example inbox never receives mail. Opening a draft depends on the device’s email app. Copy and manual selection are available. Operational reports belong in My run.

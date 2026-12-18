@@ -2,6 +2,12 @@
 
 Local macOS, Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome 159.0.8154.107. No cloud resources used. The results describe synthetic runs.
 
+## UI revision a342e1c
+
+47 Python and 15 browser tests passed locally. A separate checkout repeated npm ci, the production build, contract regeneration, all Python tests, Contact Us and 200% CSS zoom including /contact. The keyboard focus change was included in this separate run. The five scenario rehearsals, intercepted identity and hosted scan passed. The captioned local video is 165 seconds.
+
+Additional coverage includes R4 same-key retries at simulated +601 seconds, R19 expiry with an unknown zone, R20 withdrawal after pooling, mobile navigation with Escape, blank draft prevention, topic changes, clipboard copying and manual fallback. No mail was sent. [Release checklist](RELEASE_CHECKLIST.md).
+
 ## v1.2 verification · 3df2e5a
 
 44 Python tests, 14 browser tests, both production builds, five synthetic scenarios, intercepted identity test and hosted ZIP scan passed. A shared fixture initially exposed a single mapped option to a two-option synthetic test. The mapped test now creates its own private team. The first hosted scan found a local role switch in the mapping chunk. The hosted build now excludes it.
@@ -42,7 +48,7 @@ A local clone of d82cc26 used a fresh virtual environment, pinned requirements, 
 
 ## Local performance
 
-[Measurements](lab.json) cover six unthrottled fresh Chrome contexts, three per width. Observed LCP 116–528 ms at 360 and 84–548 ms at 1280. Largest layout shift score was 0.00098. A theme toggle through two frames took 23–34 ms. The main production JS chunk was about 133 KB gzip. Local /me took 39.4 ms on the first request and 2.24 ms warm p95 across 20 samples. These lab figures do not measure field INP, real mobile networks or cloud performance.
+[Measurements](lab.json) cover six unthrottled fresh Chrome contexts, three per width. Chrome 159.0.8154.108 recorded LCP 88–128 ms at 360 and 100–328 ms at 1280. Largest layout shift was 0.00253. The two-frame theme toggle took 23–34 ms. Main production JS was 133.5 KB gzip. Local /me took 27.4 ms initially and 2.31 ms warm p95 across 20 samples. These lab figures do not measure field INP, real mobile networks or cloud performance.
 
 ## Remaining evidence
 

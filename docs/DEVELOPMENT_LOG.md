@@ -8,3 +8,5 @@
 [App review](FRONTEND_LOG.md) and [domain review](DOMAIN_LOG.md) record retrospective verification times. They are not original implementation timestamps. Developer 2 supplies cloud checkpoints separately.
 
 18 December · 3df2e5a implemented [mapped registration and reconciliation](MAPPED_SITES.md). The private mobile test isolates its site directory from the synthetic scenarios. The hosted package excludes local role switching.
+
+18 December · a342e1c introduced the sunrise and stitched blanket mark, matching app icons, animated navigation and a public [Contact Us page](contact1366.png). Drafts remain client-side. Added local retry, expiry and withdrawal checks.

@@ -24,3 +24,6 @@ Operations · Coverage, pooling, P6 registration and zero count. See [verificati
 <!-- 066110f5-913b-5d6e-8988-e26d05cdc19e -->
 
 v1.2 · Direct-distance travel estimates for mapped pairs only. Verified recount and coordinator approval preserve held and carried quantities. See [tests](TEST_RESULTS.md).
+<!-- 3289d412-b7e8-5d34-a3dd-1eeb0334e8f1 -->
+
+a342e1c · Added regression checks for R4, R19 and R20. No change to the domain contract.

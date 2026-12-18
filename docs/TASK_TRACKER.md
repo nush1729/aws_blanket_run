@@ -16,3 +16,5 @@
 | 11 Release | Developer 1 | Joint review | PARTIAL | [165 second synthetic walkthrough](TEST_RESULTS.md) | Hosted release and both owners’ approval |
 
 v1.2 · Developer 1 completed [local checks](TEST_RESULTS.md) for mapped sites, directions, registration persistence and supervised stock reconciliation. Developer 2 owns the hosted registry, transactional replay and access tests under [the amendment](MAPPED_SITES.md).
+
+[Developer 1 release checklist](RELEASE_CHECKLIST.md) · Five stages remain open, including live integration and independent usability testing.

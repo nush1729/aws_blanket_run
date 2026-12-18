@@ -1,36 +1,36 @@
-<!-- 066110f5-913b-5d6e-8988-e26d05cdc19e -->
-## Stage v1.2 · PARTIAL
+<!-- 3289d412-b7e8-5d34-a3dd-1eeb0334e8f1 -->
+## Stage 09 · branding and contact · PARTIAL
 
 **owner** "app"
 
-**stage** "v1.2"
+**stage** "09 · branding and contact"
 
 **status** "PARTIAL"
 
-**startedIST** "2026-12-18T07:38:39.929911+05:30"
+**startedIST** "2026-12-18T07:45:35.771324+05:30"
 
-**done** ["Local review of mapped sites, routing, stock reconciliation and AWS handoff"]
+**done** ["UI and local release review"]
 
-**decisions** ["Separate fixture and mapped routing", "Require an independent approval against the current recount"]
+**decisions** ["Contact draft only, no change to v1.2 API"]
 
-**commands** [".venv/bin/python -m pytest -q", "npm --prefix frontend run test:e2e", "npm --prefix frontend run test:scenarios", "npm --prefix frontend run test:hosted", ".venv/bin/python scripts/package.py"]
+**commands** ["npm --prefix frontend run build", "npm --prefix frontend run test:e2e", ".venv/bin/python -m pytest -q"]
 
-**tests** [{"name": "44 Python", "environment": "local", "outcome": "PASS"}, {"name": "14 browser", "environment": "local", "outcome": "PASS"}, {"name": "5 scenarios", "environment": "local", "outcome": "PASS"}, {"name": "intercepted identity and hosted ZIP scan", "environment": "local", "outcome": "PASS"}]
+**tests** [{"name": "47 Python", "environment": "local", "outcome": "PASS"}, {"name": "15 browser", "environment": "local", "outcome": "PASS"}, {"name": "5 scenarios", "environment": "local", "outcome": "PASS"}, {"name": "hosted smoke and scan", "environment": "local", "outcome": "PASS"}]
 
-**issues** ["No live AWS proof"]
+**issues** ["No live AWS or physical device evidence"]
 
-**remaining** ["Developer 2 contract review, deployment and hosted acceptance"]
+**remaining** ["See docs/RELEASE_CHECKLIST.md"]
 
-**handoff** "Follow docs/MAPPED_SITES.md and docs/DEVELOPER_2_HANDOFF.md"
+**handoff** "Serve /contact publicly with SPA routing."
 
 **evidence** "Local commands passed. See docs/TEST_RESULTS.md"
 
-**artifacts** ["docs/MAPPED_SITES.md", "shared/openapi.yaml"]
+**artifacts** ["docs/RELEASE_CHECKLIST.md"]
 
-**domainSummary** "v1.2 · Direct-distance travel estimates for mapped pairs only. Verified recount and coordinator approval preserve held and carried quantities. See [tests](TEST_RESULTS.md)."
+**domainSummary** "a342e1c · Added regression checks for R4, R19 and R20. No change to the domain contract."
 
-**finishedIST** "2026-12-18T07:38:39.995830+05:30"
+**finishedIST** "2026-12-18T07:45:35.835749+05:30"
 
-**headBeforeLog** "3df2e5a"
+**headBeforeLog** "a342e1c"
 
 **workingPaths** ""

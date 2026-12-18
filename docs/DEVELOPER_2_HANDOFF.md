@@ -1,6 +1,6 @@
 # Developer 2 integration
 
-The app branch is app/vertical-slice. Read [v1.2 Claude instructions](MAPPED_SITES.md) and [onboarding](SHIFT_UPDATE.md) first. The engine, contract and client candidate are at 3df2e5a. No changes have been pushed. The shared remote had only 6544cc7 at handoff inspection. Review the supplied branch privately before integration.
+The app branch is app/vertical-slice. Read [v1.2 Claude instructions](MAPPED_SITES.md) and [onboarding](SHIFT_UPDATE.md) first. The engine and contract are at 3df2e5a. Use client candidate a342e1c. Route /contact to the public SPA. No email delivery infrastructure is needed. No changes have been pushed. The shared remote had only 6544cc7 at handoff inspection. Review the supplied branch privately before integration.
 
 ## 1. Compare the contract
 
@@ -53,3 +53,5 @@ The first ZIP is deliberately incomplete. The second command produces release/we
 ## 4. Acceptance with Developer 1
 
 After Developer 2 verifies cost eligibility and deploys, use separate authenticated browser profiles on disposable synthetic shifts. Verify callback, protected deep link, sign-out, expiry and disabled membership. Compare /me, one scoped read, a forbidden write, a repeated claim with one event and the original receipt after a simulated lost response. Race V1 and V6. Rehearse acceptance and decline independently, then no-show, pooling and zone review. Compare persisted rows against [local balances](TEST_RESULTS.md). Record masked evidence and the commit in the cloud checkpoint. Do not mark AWS verified based on the intercepted adapter test.
+
+[Developer 1 release checklist](RELEASE_CHECKLIST.md) · Five stages remain open, including live integration and independent usability testing.

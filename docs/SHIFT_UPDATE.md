@@ -29,3 +29,5 @@ Solo volunteer practice uses V1 in an isolated workspace. A volunteer code at si
 ## Interface
 
 Cream, butter yellow and espresso are the light defaults. The dark option is retained. Use [Motion for React](https://motion.dev/docs/react-scroll-animations) with reduced-motion support. The responsive browser app and installable web manifest share one codebase. See [test evidence](TEST_RESULTS.md), [limitations](KNOWN_ISSUES.md) and [handoff](DEVELOPER_2_HANDOFF.md).
+
+UI update a342e1c · Public /contact prepares a local demo draft. No change to the v1.2 contract, site data or AWS storage.

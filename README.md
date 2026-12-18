@@ -23,6 +23,10 @@ npm --prefix frontend run dev
 
 Use 127.0.0.1 in the browser. Keep both servers on loopback. Desktop and mobile use the same React application. On a phone, localhost refers to the phone. A separate device needs a hosted HTTPS deployment with the real adapter. The service worker provides a reconnect page and never queues deliveries offline.
 
+## Contact and release status
+
+The [Contact Us page](http://127.0.0.1:5173/contact) prepares a local draft for hello@blanketrun.example. This demo inbox does not receive mail. Use My run for operational incidents. See [what remains for Developer 1](docs/RELEASE_CHECKLIST.md).
+
 ## Choose how to enter
 
 * [Open dashboards](http://127.0.0.1:5173/dashboards) goes to your signed-in role or starts the shared synthetic coordinator demo. The overview shows proposed routes. Only a volunteer can claim one. Use the side menu or the mobile bottom bar and More.
@@ -39,7 +43,7 @@ Use 127.0.0.1 in the browser. Keep both servers on loopback. Desktop and mobile 
 
 ## Mapped locations
 
-[Step-by-step instructions](docs/MAPPED_SITES.md) · [Mobile preview](docs/sites390.png). Route estimates use direct distance and assumed travel speed. A Google Maps link opens driving directions on request. The existing video covers the earlier synthetic scenarios.
+[Step-by-step instructions](docs/MAPPED_SITES.md) · [Mobile preview](docs/sites390.png). Route estimates use direct distance and assumed travel speed. A Google Maps link opens driving directions on request. The refreshed video demonstrates the five-scenario training workflow through selected synthetic examples.
 
 ![Mapped site example with illustrative Delhi coordinates](docs/sites1366.png)
 
