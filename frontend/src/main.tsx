@@ -48,11 +48,9 @@ import { Story, About } from "./Story";
 const Workspace = lazy(() => import("./Workspace"));
 function Brand() {
   return (
-    <Link className="brand" to="/" aria-label="Blanket Run home">
+    <Link className="brand" to="/" aria-label="Ember home">
       <img src="/logo.svg" alt="" width="48" height="48" />
-      <span>
-        Blanket <em>Run</em>
-      </span>
+      <em>Ember</em>
     </Link>
   );
 }
@@ -84,6 +82,9 @@ function Header() {
   const location = useLocation();
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", dark ? "#211912" : "#f5e4bf");
   }, [dark]);
   useEffect(() => {
     setMenu(false);
@@ -229,7 +230,7 @@ function Scene() {
             fill="none"
             stroke="transparent"
           />
-          <circle r="10" fill="#00897d" stroke="white" strokeWidth="4">
+          <circle r="10" fill="#c55320" stroke="white" strokeWidth="4">
             <animateMotion dur="6s" repeatCount="indefinite">
               <mpath href="#journey" />
             </animateMotion>
@@ -373,7 +374,7 @@ function Bundle({ delivered }: { delivered: boolean }) {
           transform: "rotateX(-23deg) rotateY(" + (turn ? 145 : -35) + "deg)",
         }}
       >
-        {["#ff855c", "#ffe4b0", "#04a995"].map((color, i) => (
+        {["#ff855c", "#ffe4b0", "#733820"].map((color, i) => (
           <span
             key={color}
             style={{

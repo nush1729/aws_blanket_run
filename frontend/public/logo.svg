@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <title>Blanket Run</title>
-  <g stroke="#df781b" stroke-width="3.6" stroke-linecap="round">
-    <path d="M32 4v5M17.6 8.1l2.8 4.4M46.4 8.1l-2.8 4.4M7 18.4l4.4 2.4M57 18.4l-4.4 2.4"/>
-  </g>
-  <circle cx="32" cy="27" r="13.5" fill="#ffbc36"/>
+  <title>Ember</title>
+  <path d="M32 2C34 13 17 15 19 28Q20 37 32 41Q48 37 46 23Q45 18 41 15Q41 22 37 23Q41 10 32 2Z" fill="#e9711d"/>
+  <path d="M32 18C31 25 24 26 26 33Q28 38 33 39Q44 33 38 25Q37 29 34 29Q36 23 32 18Z" fill="#ffda57"/>
+  <path d="M13 13v7m-3.5-3.5h7M50 7v6m-3-3h6" stroke="#e99319" stroke-width="2.6" stroke-linecap="round"/>
   <path d="M3 27Q20 23 40 43L27 56Q2 45 3 27Z" fill="#d96123"/>
   <path d="M61 27C41 21 28 44 16 48L30 59Q32 60.5 34 59C48 51 62 42 61 27Z" fill="#462312"/>
   <path d="M17 49C31 44 40 24 61 26" stroke="#fff4d4" stroke-width="3.3" stroke-linecap="round"/>

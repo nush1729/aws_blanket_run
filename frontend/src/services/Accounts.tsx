@@ -156,7 +156,7 @@ export default function Accounts({
         alt="Delhi winter blanket drive by Pushti Foundation"
       />
       <section>
-        <div className="kicker">Blanket Run · Local training</div>
+        <div className="kicker">Ember · Local training</div>
         <h2>{signup ? "Create an account" : "Welcome back"}</h2>
         <p>
           {signup

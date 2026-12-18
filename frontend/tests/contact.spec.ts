@@ -25,7 +25,7 @@ test("mobile contact navigation, topic switch and local-only draft", async ({
   await p.getByText("Copy draft").click();
   await expect(p.getByRole("status")).toContainText("Nothing was sent");
   const text = await p.evaluate(() => navigator.clipboard.readText());
-  expect(text).toContain("hello@blanketrun.example");
+  expect(text).toContain("hello@ember.example");
   expect(text).toContain("Partner with us");
   expect(text).toContain("Can we help this weekend?");
   await p.getByRole("button", { name: /App support/ }).click();
@@ -39,6 +39,6 @@ test("mobile contact navigation, topic switch and local-only draft", async ({
   expect(
     await p.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
-  await p.getByRole("link", { name: "Blanket Run home" }).click();
+  await p.getByRole("link", { name: "Ember home" }).click();
   await expect(p).toHaveURL(/\/$/);
 });

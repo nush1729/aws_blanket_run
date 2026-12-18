@@ -12,7 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const inbox = "hello@blanketrun.example";
+const inbox = "hello@ember.example";
 const topics = [
   {
     title: "Volunteer",
@@ -42,7 +42,7 @@ export default function Contact() {
   const topic = topics[choice];
   const fallback = useRef<HTMLTextAreaElement>(null);
   const body = message.trim() + (name.trim() ? "\n\n" + name.trim() : "");
-  const subject = "Blanket Run · " + topic.title;
+  const subject = "Ember · " + topic.title;
   const draft = "To: " + inbox + "\nSubject: " + subject + "\n\n" + body;
   async function copy() {
     try {

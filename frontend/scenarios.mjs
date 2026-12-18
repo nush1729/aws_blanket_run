@@ -105,7 +105,7 @@ async function shot(p, caption, duration, other) {
       (await src(p)) +
       '">' +
       (other ? '<img src="' + (await src(other)) + '">' : "") +
-      "</main><footer><small>BLANKET RUN  /  LOCAL SIMULATION  /  18 DEC 2026</small>" +
+      "</main><footer><small>EMBER  /  LOCAL SIMULATION  /  18 DEC 2026</small>" +
       caption +
       "</footer>",
   );
@@ -316,7 +316,7 @@ try {
       "libx264",
       "-movflags",
       "+faststart",
-      "../demo/blanket-run.mp4",
+      "../demo/ember.mp4",
     ]);
   }
   await reset("expired");

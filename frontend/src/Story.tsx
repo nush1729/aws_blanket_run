@@ -13,9 +13,9 @@ const scenes = [
   {
     id: 6,
     place: "Winter blanket drive · Delhi",
-    heading: "Cold nights.",
-    accent: "Warm hands.",
-    text: "A blanket can’t help anyone from a storeroom. Bring collection teams, volunteers and shelters together to get it where it’s needed.",
+    heading: "Keep the",
+    accent: "warmth going.",
+    text: "Ember connects volunteers, collection points and shelters so a donated blanket can reach someone before nightfall.",
     alt: "Three people wrapped in blankets beside a volunteer vehicle at night",
     file: "Winter blanket drive by pushti foundation.jpg",
   },
@@ -192,7 +192,7 @@ export function Story() {
 export function About() {
   return (
     <div className="page wrap about">
-      <div className="kicker">About Blanket Run</div>
+      <div className="kicker">About Ember · Keep the warmth going.</div>
       <h2>
         Between a donation
         <br />
@@ -203,14 +203,18 @@ export function About() {
         <div>
           <h3>Who still needs a blanket?</h3>
           <p>
+            Someone waiting outside a hospital may need a blanket tonight. Ember
+            helps a donation reach them while it can still make a difference.
+          </p>
+          <p>
             A team has collected 30 blankets. Two drivers each have room for 20.
             If both promise their full load, ten blankets are already missing
             before anyone sets off.
           </p>
           <p>
-            Blanket Run gives collection points, volunteers and shelters a
-            shared record. A reservation holds stock. A pickup puts it in a
-            volunteer’s care. A receipt tells the team it arrived.
+            Ember gives collection points, volunteers and shelters a shared
+            record. A reservation holds stock. A pickup puts it in a volunteer’s
+            care. A receipt tells the team it arrived.
           </p>
           <Link className="btn" to="/dashboards">
             Explore a shift <ArrowRight />

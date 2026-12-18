@@ -13,15 +13,15 @@
 .brand em {
   position: relative;
   display: inline-block;
-  font-size: 1.05em;
-  font-weight: 680;
-  letter-spacing: -0.062em;
-  color: #ae4519;
+  font-size: 1.32em;
+  font-weight: 720;
+  letter-spacing: -0.06em;
+  color: var(--ink);
 }
 .brand em:after {
   content: "";
   position: absolute;
-  inset: auto 0 -0.12em -0.04em;
+  inset: auto 0 -0.12em 0.06em;
   height: 0.23em;
   border-top: 0.1em solid #efa428;
   border-radius: 55% 80%;
@@ -31,7 +31,7 @@
   color: #ffd283;
 }
 [data-theme="dark"] .brand img {
-  background: #ffefc5;
+  background: #ffde92;
   border-radius: 50%;
   padding: 3px;
 }
@@ -227,7 +227,7 @@ header .wrap > .flex {
   overflow-wrap: anywhere;
 }
 .stamp {
-  background: #fff1c6;
+  background: #ffe4a1;
   box-shadow: 0 2px 5px #20100715;
   border: 2px dashed #d99049;
   padding: 6px;

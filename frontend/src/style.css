@@ -1,13 +1,22 @@
 @import "tailwindcss";
 :root {
-  --ink: #102f39;
-  --muted: #4a6369;
-  --teal: #007f74;
-  --paper: white;
-  --line: #dce8e6;
-  --mint: #dbf6ed;
-  --soft: #f3faf8;
-  --shadow: 0 12px 38px #113b3610, 0 2px 6px #113b3605;
+  --paper: #f5e4bf;
+  --card: #ffefc7;
+  --ink: #26180f;
+  --muted: #60452f;
+  --teal: #8a350e;
+  --line: #dfc595;
+  --mint: #ffda75;
+  --soft: #f3dba6;
+  --canvas: #eddbb6;
+  --map: #ead2a7;
+  --road: #fff1cf;
+  --river: #a7c9bc;
+  --park: #bfc786;
+  --received: #69722d;
+  --route: #ae4213;
+  --shadow: 0 12px 36px #71441316, 0 2px 5px #643d170d;
+  accent-color: var(--teal);
   color: var(--ink);
   background: var(--paper);
   font:
@@ -17,13 +26,21 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --ink: #f1fbfc;
-  --muted: #b9cfd2;
-  --teal: #66e1cd;
-  --paper: #10222d;
-  --line: #31505b;
-  --mint: #183c43;
-  --soft: #152f39;
+  --paper: #211912;
+  --card: #33261c;
+  --ink: #ffedc7;
+  --muted: #e2c9a6;
+  --teal: #ffcd66;
+  --line: #59432e;
+  --mint: #60421b;
+  --soft: #443222;
+  --canvas: #19130e;
+  --map: #392d22;
+  --road: #635039;
+  --river: #496460;
+  --park: #465134;
+  --received: #b9cb72;
+  --route: #ffb346;
   --shadow: 0 12px 36px #0002;
 }
 .wrap {
@@ -152,11 +169,11 @@ nav .active:after {
   gap: 12px;
   padding: 0 25px;
   min-height: 55px;
-  background: #007d71;
+  background: #302015;
   border-radius: 100px;
   font-weight: 700;
   color: white;
-  box-shadow: 0 5px 14px #00746c19;
+  box-shadow: 0 5px 14px #62370e19;
 }
 .btn.small {
   min-height: 44px;
@@ -166,8 +183,8 @@ nav .active:after {
 }
 .btn:not(:disabled):hover {
   transform: translateY(-2px);
-  box-shadow: 0 7px 18px #00746c32;
-  background: #006c62;
+  box-shadow: 0 7px 18px #62370e32;
+  background: #703711;
 }
 .btn.outline {
   box-shadow: none;
@@ -195,7 +212,7 @@ nav .active:after {
   aspect-ratio: 1;
   background: conic-gradient(
     transparent 0deg,
-    #bffff4 75deg,
+    #ffd776 75deg,
     transparent 85deg
   );
   animation: spin 3.6s linear infinite;
@@ -330,20 +347,20 @@ small,
   stroke-width: 1.8;
 }
 .c0 {
-  background: #daf6ef;
-  color: #007a6e;
+  background: #ffdc7d;
+  color: #532d06;
 }
 .c1 {
-  background: #ffecdd;
-  color: #bf5527;
+  background: #ffcf9d;
+  color: #8c3612;
 }
 .c2 {
-  background: #ebe8ff;
-  color: #6754bd;
+  background: #d9df9c;
+  color: #3d5017;
 }
 .c3 {
-  background: #e2efff;
-  color: #306fc0;
+  background: #eac79c;
+  color: #673314;
 }
 .caption {
   justify-content: center;
@@ -356,7 +373,7 @@ i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #16a48a;
+  background: #788331;
 }
 #how {
   text-align: center;
@@ -683,7 +700,7 @@ dialog {
   background: var(--paper);
 }
 dialog::backdrop {
-  background: #05283480;
+  background: #1d120ac9;
   backdrop-filter: blur(4px);
 }
 .notice,
@@ -737,7 +754,7 @@ dialog::backdrop {
   perspective: 600px;
   background: radial-gradient(
     ellipse 90px 18px at 50% 83%,
-    #15493e35,
+    #5c381c35,
     transparent
   );
 }

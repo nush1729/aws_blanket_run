@@ -9,8 +9,14 @@
     <link rel="icon" href="/logo.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icon192.png" />
-    <meta name="theme-color" content="#fff8e9" />
-    <title>Blanket Run · Winter relief coordination</title>
+    <meta name="theme-color" content="#f5e4bf" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.theme === "dark" ? "dark" : "light";
+      } catch {}
+    </script>
+    <title>Ember · Keep the warmth going.</title>
   </head>
   <body>
     <div id="root"></div>

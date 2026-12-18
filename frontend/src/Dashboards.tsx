@@ -121,7 +121,9 @@ export function DashboardNav({
   return (
     <aside className={more ? "expanded" : ""}>
       <div className="operator">
-        <span>BR</span>
+        <span>
+          <img src="/logo.svg" width="32" height="32" alt="Ember" />
+        </span>
         <div>
           Coordinator<small>{demo ? "Demo shift" : "Team workspace"}</small>
         </div>
@@ -262,7 +264,7 @@ function City({
                 key={line}
                 d={line}
                 fill="none"
-                stroke="#b95119"
+                stroke="var(--route)"
                 strokeWidth={8}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -305,7 +307,7 @@ function City({
                       width="86"
                       height="26"
                       rx="8"
-                      fill="#142f38"
+                      fill="#332016"
                     />
                     <text
                       y="-35"
@@ -690,7 +692,7 @@ export function Dashboards({
                   className="donut"
                   style={{
                     background:
-                      "conic-gradient(#00877b " +
+                      "conic-gradient(var(--received) " +
                       (pct(b.received, total) === "—"
                         ? "0%"
                         : pct(b.received, total)) +
@@ -1025,7 +1027,7 @@ export function Dashboards({
               className="donut"
               style={{
                 background:
-                  "conic-gradient(#00877b " +
+                  "conic-gradient(var(--received) " +
                   pct(b.received, total || 1) +
                   ",var(--line) 0)",
               }}

@@ -1,17 +1,3 @@
-:root {
-  --map: #e6e9e6;
-  --road: #fff;
-  --park: #c5e1cb;
-  --river: #b5dcf1;
-  --canvas: #f4f7f9;
-}
-[data-theme="dark"] {
-  --map: #233948;
-  --road: #304c5c;
-  --park: #27504e;
-  --river: #1c6079;
-  --canvas: #0b1922;
-}
 .operations {
   grid-template-columns: 218px minmax(0, 1fr);
   padding: 0;
@@ -28,9 +14,9 @@
   margin: 0 auto;
 }
 .operations > aside {
-  background: #102e38;
+  background: #26190f;
   padding: 28px 16px;
-  color: #e8ffff;
+  color: #ffebc3;
 }
 .operator,
 .dock a,
@@ -58,14 +44,14 @@
 .operator span {
   display: grid;
   place-items: center;
-  background: #b9ede0;
-  color: #09453e;
+  background: #ffda75;
+  color: #281a0d;
   border-radius: 50%;
   height: 40px;
   width: 40px;
 }
 .operator small {
-  color: #add1d4;
+  color: #e6c994;
 }
 .operations small,
 .summary strong {
@@ -83,7 +69,7 @@
   border-radius: 12px;
   padding: 0 16px;
   font-weight: 600;
-  color: #c8dbde;
+  color: #f9dfae;
 }
 .dock a span {
   background: #ffca95;
@@ -100,8 +86,8 @@
   background: #ffffff17;
 }
 .dock .active {
-  background: #0c8279;
-  color: white;
+  background: #ffda75;
+  color: #2b1a0b;
 }
 .dock .extras {
   display: none;
@@ -140,7 +126,7 @@
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 3px 6px #09233b04;
+  box-shadow: 0 3px 6px #5b2c090c;
   padding: 20px;
   min-width: 0;
 }
@@ -170,8 +156,8 @@
 }
 .c4,
 .rose {
-  background: #ffe6e9;
-  color: #a52f49;
+  background: #ffcfbe;
+  color: #872238;
 }
 .dashboardPair {
   display: grid;
@@ -220,7 +206,7 @@
   color: var(--teal);
 }
 .amber {
-  background: #fff1cf;
+  background: #ffde95;
   color: #894900;
 }
 .city {
@@ -392,7 +378,7 @@
 }
 .bars > span,
 .s0 {
-  background: #00877b;
+  background: var(--received);
 }
 .bars > span:nth-child(2),
 .s1 {
@@ -400,15 +386,15 @@
 }
 .bars > span:nth-child(3),
 .s2 {
-  background: #8278df;
+  background: #bb784d;
 }
 .bars > span:nth-child(4),
 .s3 {
-  background: #408dd9;
+  background: #bd4b17;
 }
 .bars > span:nth-child(5),
 .s4 {
-  background: #e77d85;
+  background: #ce7381;
 }
 .balance {
   padding: 14px 0;

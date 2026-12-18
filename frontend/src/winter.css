@@ -1,27 +1,3 @@
-:root {
-  --ink: #172446;
-  --muted: #515f76;
-  --teal: #334fb0;
-  --line: #e3e6ef;
-  --mint: #eaf0ff;
-  --soft: #f6f8ff;
-  --shadow: 0 12px 34px #1d315010;
-}
-[data-theme="dark"] {
-  --paper: #121a30;
-  --ink: #f9faff;
-  --muted: #bcc6df;
-  --line: #2b3959;
-  --teal: #a8bcff;
-  --mint: #263759;
-  --soft: #1c2944;
-}
-.btn {
-  background: #3049a3;
-}
-.btn:not(:disabled):hover {
-  background: #223782;
-}
 header .signupLink {
   font-size: 15px;
   font-weight: 700;
@@ -33,8 +9,8 @@ nav {
 .story {
   isolation: isolate;
   position: relative;
-  background: #101a33;
-  color: white;
+  background: #23170e;
+  color: #fff0c9;
   overflow: hidden;
 }
 .story > img {
@@ -54,13 +30,13 @@ nav {
   background:
     linear-gradient(
       90deg,
-      #101a33 0%,
-      #101a33 25%,
-      #101a33d9 38%,
-      #101a3344 62%,
+      #23170e 0%,
+      #23170e 25%,
+      #23170ed9 38%,
+      #23170e44 62%,
       transparent 83%
     ),
-    linear-gradient(0deg, #101a33ce, transparent 34%);
+    linear-gradient(0deg, #23170ece, transparent 34%);
   z-index: -1;
 }
 .storyBody {
@@ -77,12 +53,12 @@ nav {
   letter-spacing: -0.058em;
 }
 .story em {
-  color: #ffbd71;
+  color: #ffd26b;
 }
 .story p {
   font-size: clamp(17px, 1.4vw, 20px);
   line-height: 1.55;
-  color: #e5e9f5;
+  color: #f2dcb4;
   max-width: 485px;
   min-height: 4.65em;
 }
@@ -101,7 +77,7 @@ nav {
   font-weight: 700;
   letter-spacing: 0.17em;
   gap: 12px;
-  color: #ffcf9a;
+  color: #ffd17c;
 }
 .eyeline span {
   width: 35px;
@@ -113,16 +89,16 @@ nav {
   margin-top: 28px;
 }
 .story .btn.shimmer {
-  background: #ffb264;
-  color: #141e39;
+  background: #ffd16a;
+  color: #271609;
 }
 .story .btn.shimmer:hover {
-  background: #ffce92;
+  background: #ffe399;
 }
 .story .btn.outline {
   background: #ffffff0d;
   border-color: #ffffff70;
-  color: white;
+  color: #fff0c9;
 }
 .story .btn.outline:hover,
 .controls button:hover {
@@ -134,11 +110,11 @@ nav {
 }
 .controls {
   gap: 10px;
-  color: #c0c9de;
+  color: #eacf94;
   font-size: 14px;
 }
 .controls strong {
-  color: white;
+  color: #fff0c9;
   margin-left: 12px;
 }
 .controls button {
@@ -147,7 +123,7 @@ nav {
   border-radius: 50%;
   border: 1px solid #ffffff50;
   justify-content: center;
-  color: white;
+  color: #fff0c9;
 }
 .controls svg {
   height: 18px;
@@ -165,7 +141,7 @@ nav {
   border-radius: 4px;
 }
 .storyDots [aria-pressed="true"] span {
-  background: #ffb264;
+  background: #ffd16a;
 }
 .location {
   gap: 7px;
@@ -190,7 +166,7 @@ nav {
   width: 100%;
   border-radius: 32px;
   overflow: hidden;
-  background: #dbf6ed;
+  background: var(--soft);
   margin: 0;
 }
 .about img {
@@ -207,15 +183,15 @@ nav {
   color: var(--teal);
 }
 .operations.shift > aside {
-  background: #192649;
+  background: #26190f;
 }
 .operations .dock .active {
-  background: #3d56ae;
+  background: #ffda75;
 }
 .operations .dock .operator span,
 .operator span {
-  background: #ffcd97;
-  color: #192649;
+  background: #ffdc91;
+  color: #26190f;
 }
 @media (max-width: 1100px) {
   header .signupLink {
@@ -242,7 +218,7 @@ nav {
     object-position: center 45%;
   }
   .story:before {
-    background: linear-gradient(0deg, #101a33 1%, transparent 54%);
+    background: linear-gradient(0deg, #23170e 1%, transparent 54%);
     height: clamp(275px, 69vw, 420px);
   }
   .storyBody {
@@ -437,32 +413,17 @@ header {
   }
 }
 
-/* Saffron and parchment */
-:root:not([data-theme="dark"]) {
-  --paper: #fffbf3;
-  --ink: #2d1d15;
-  --muted: #6b5747;
-  --teal: #904012;
-  --mint: #ffe9a1;
-  --soft: #fff2d6;
-  --line: #e9d9c3;
-  --canvas: #f7efdf;
-  --map: #f3e6ce;
-  --river: #b1d6da;
-  --park: #cad7ac;
-  --shadow: 0 12px 35px #71441312, 0 2px 5px #643d1710;
-}
 :root:not([data-theme="dark"]) .story {
-  background: radial-gradient(ellipse at 23% 20%, #fff7dd, #fff0bd);
+  background: radial-gradient(ellipse at 23% 20%, #ffedb4, #ffdb7e);
   color: var(--ink);
 }
 :root:not([data-theme="dark"]) .story:before {
   background: linear-gradient(
     90deg,
-    #fff1c6 0%,
-    #fff1c6 32%,
-    #fff1c6eb 40%,
-    #fff1c673 51%,
+    #ffeaab 0%,
+    #ffeaab 32%,
+    #ffeaabeb 40%,
+    #ffeaab73 51%,
     transparent 65%
   );
 }
@@ -488,7 +449,7 @@ header {
 }
 .story .location {
   background: #281708cc;
-  color: white;
+  color: #fff0c9;
   backdrop-filter: blur(12px);
 }
 .story .location:hover {
@@ -512,12 +473,12 @@ header {
 }
 :root:not([data-theme="dark"]) .controls button:hover,
 :root:not([data-theme="dark"]) .story .btn.outline:hover {
-  background: #fffaf0;
+  background: #ffedbd;
 }
 :root:not([data-theme="dark"]) .btn:not(.outline),
 :root:not([data-theme="dark"]) .story .btn.shimmer {
   background: #342015;
-  color: #fffaf0;
+  color: #ffedbd;
   box-shadow: 0 6px 16px #64350b24;
 }
 :root:not([data-theme="dark"]) .btn:not(.outline):hover {
@@ -525,38 +486,6 @@ header {
 }
 :root:not([data-theme="dark"]) .btn.outline:hover {
   background: var(--mint);
-}
-:root:not([data-theme="dark"]) .operations.shift > aside {
-  background: #302017;
-  color: #fff4dc;
-}
-:root:not([data-theme="dark"]) .operations .dock :is(a, button),
-:root:not([data-theme="dark"]) .operator small {
-  color: #f5e5cd;
-}
-:root:not([data-theme="dark"]) .operations .dock a.active,
-:root:not([data-theme="dark"]) .operations .operator span {
-  background: #ffe08a;
-  color: #301b0c;
-}
-:root:not([data-theme="dark"]) :is(.panel, .box, .summary a) {
-  background: #fffdf8;
-}
-:root:not([data-theme="dark"]) .c0 {
-  background: #ffdf83;
-  color: #553201;
-}
-:root:not([data-theme="dark"]) .c1 {
-  background: #ffdbbd;
-  color: #90360d;
-}
-:root:not([data-theme="dark"]) .c2 {
-  background: #e0eac2;
-  color: #414f16;
-}
-:root:not([data-theme="dark"]) .c3 {
-  background: #ecdaca;
-  color: #603619;
 }
 .reading {
   position: fixed;
@@ -624,13 +553,13 @@ header {
 }
 @media (max-width: 760px) {
   :root:not([data-theme="dark"]) .story {
-    background: #fff1c6;
+    background: #ffeaab;
   }
   :root:not([data-theme="dark"]) .story:before {
     background: linear-gradient(
       0deg,
-      #fff1c6 0%,
-      #fff1c6e6 6%,
+      #ffeaab 0%,
+      #ffeaabe6 6%,
       transparent 36%
     );
   }
@@ -692,4 +621,112 @@ header {
       transform: translateY(0);
     }
   }
+}
+
+/* Ember surfaces and warm highlights */
+:root
+  :is(
+    .panel,
+    .box,
+    .summary a,
+    .fleetStats button,
+    .roleChoice button,
+    dialog
+  ) {
+  background-color: var(--card);
+}
+:root :is(.fleetStats, .roleChoice) button[aria-pressed="true"] {
+  background: var(--mint);
+}
+:root .stats {
+  background: linear-gradient(
+    110deg,
+    var(--card),
+    color-mix(in srgb, var(--card), var(--mint) 22%)
+  );
+  box-shadow: var(--shadow);
+}
+:root .stats > div {
+  border-color: var(--line);
+}
+:root .operations .dock a.active {
+  background: #ffda75;
+  color: #2b1a0b;
+}
+:root .operations .dock a:not(.active):hover {
+  background: #543620;
+}
+:root .summary a:first-child {
+  background: color-mix(in srgb, var(--mint), var(--card) 44%);
+}
+:root .summary a:hover {
+  background: var(--mint);
+}
+:root .story .controls {
+  color: #79593b;
+}
+:root[data-theme="dark"] .story .controls {
+  color: #eacf94;
+}
+[data-theme="dark"] .btn:not(.outline) {
+  background: #ffd16a;
+  color: #26170b;
+  box-shadow: 0 5px 20px #ffa91e18;
+}
+[data-theme="dark"] .btn:not(.outline):hover {
+  background: #ffe39d;
+  color: #241406;
+}
+[data-theme="dark"] .btn.outline:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+[data-theme="dark"] .operations.shift > aside {
+  background: #100e0b;
+  border-color: #483120;
+}
+[data-theme="dark"] .story:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 12% 45%, #b15e132b, transparent 50%);
+}
+[data-theme="dark"] .c0 {
+  background: #64451a;
+  color: #ffda79;
+}
+[data-theme="dark"] .c1 {
+  background: #62321a;
+  color: #ffb780;
+}
+[data-theme="dark"] .c2 {
+  background: #404923;
+  color: #dae698;
+}
+[data-theme="dark"] .c3 {
+  background: #543a24;
+  color: #f6cd95;
+}
+[data-theme="dark"] :is(.c4, .rose, [role="alert"]) {
+  background: #592c24;
+  color: #ffc4ae;
+}
+[data-theme="dark"] .amber {
+  background: #543415;
+  color: #ffd776;
+}
+[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: #c7ad90;
+}
+:root :is(input, textarea, select) {
+  accent-color: var(--teal);
+}
+:root .btn.shimmer:before {
+  background: conic-gradient(transparent, #ffe7a1 75deg, transparent 85deg);
+}
+::selection {
+  background: #ffcf57;
+  color: #241809;
 }
