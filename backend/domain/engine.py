@@ -69,9 +69,16 @@ def zones(s, sku, now):
     return list(rows.values())
 
 
+def travel_time(s, start, site):
+    def node(key):
+        return s["sites"].get(key, {}).get("hub", key)
+
+    return s["matrix"].get(node(start) + "-" + node(site))
+
+
 def finish(s, start, stops, now, end):
     for site in stops:
-        travel = s["matrix"].get(start + "-" + site)
+        travel = travel_time(s, start, site)
         window = s["sites"][site]
         if type(travel) != int or travel < 0:
             return None
@@ -129,9 +136,7 @@ def suggest(
             continue
         t = finish(s, p, [p, n["site"]], now, v["end"])
         if not t or s["sites"][p]["opens"] + 240 >= now + 1800:
-            skip(
-                "NO_ROUTE" if s["matrix"].get(p + "-" + n["site"]) is None else "WINDOW"
-            )
+            skip("NO_ROUTE" if travel_time(s, p, n["site"]) is None else "WINDOW")
             continue
         q = min(st["F"], n["G"], v["slots"] // cost)
         z = coverage[n["zone"]]
@@ -345,12 +350,56 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
 
     result = {}
     rid = None
-    if action == "availability":
+    if action == "collection-points":
+        permit(role == "COORD")
+        name = " ".join(b["name"].split())
+        require(
+            2 <= len(name) <= 40 and all(c.isalnum() or c in " .-'" for c in name),
+            "INVALID_NAME",
+            422,
+        )
+        require(
+            all(
+                row["name"].casefold() != name.casefold() for row in s["sites"].values()
+            ),
+            "NAME_TAKEN",
+        )
+        hub = b["point"]
+        require(
+            hub in {"P1", "P2", "P3", "P4", "P5"} and hub in s["sites"],
+            "UNKNOWN_HUB",
+            422,
+        )
+        require(s["sites"][hub]["closes"] > now, "WINDOW")
+        pid = next((f"P{i}" for i in range(6, 10) if f"P{i}" not in s["sites"]), None)
+        require(pid, "POINT_LIMIT")
+        result = s["sites"][pid] = dict(
+            s["sites"][hub], id=pid, name=name, hub=hub, v=0
+        )
+        for sku in s["catalog"]:
+            key = pid + "~" + sku
+            s["stocks"][key] = dict(
+                id=key,
+                point=pid,
+                sku=sku,
+                v=0,
+                frozen=False,
+                **dict.fromkeys("IFRCDQJL", 0),
+            )
+    elif action == "availability":
         permit(role == "VOL")
         v = s["volunteers"][a]
         version(v, "vv")
         require(not v["run"], "BUSY")
         require(type(b["available"]) == bool, "INVALID_FIELDS", 422)
+        if "point" in b:
+            require(
+                b["point"] in s["sites"] and b["point"].startswith("P"),
+                "UNKNOWN_POINT",
+                422,
+            )
+            v["point"] = b["point"]
+        require(not b["available"] or now < v["end"], "SHIFT_ENDED")
         v.update(available=b["available"], v=v["v"] + 1)
         result = v
     elif action in ("stock", "freeze"):
@@ -376,6 +425,15 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
         version(st, "sv")
         if action == "freeze":
             require(not st["frozen"], "FROZEN")
+            if "counted" in b:
+                require(
+                    role == "POINT"
+                    and type(b["counted"]) is int
+                    and 0 <= b["counted"] < st["F"] + st["R"],
+                    "INVALID_SHORTAGE",
+                    422,
+                )
+                st.update(counted=b["counted"], expected=st["F"] + st["R"])
             st["frozen"] = True
         else:
             require(not st["frozen"], "FROZEN")
@@ -501,7 +559,7 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
         k = next((key for key in r["visited"] if key in legs), None)
         require(state not in TERMINAL | {"INCIDENT"}, "TERMINAL")
         if action == "incident":
-            r.update(previousState=state, state="INCIDENT")
+            r.update(previousState=state, state="INCIDENT", reason=b["reason"])
         elif action in ("expire", "cancel", "pickup"):
             require(state == "CLAIMED", "ALREADY_PICKED")
             h = r["held"]
@@ -531,6 +589,7 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
                 r.update(held=0, c=q, picked=q, state="IN_TRANSIT")
             else:
                 require(action != "expire" or now >= r["expiry"], "NOT_DUE")
+                r["reason"] = b.get("reason", "EXPIRED")
                 detach(r, k, h)
                 result["released"] = h
                 if now >= r["expiry"]:
@@ -564,7 +623,11 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
             elif action == "return-plan":
                 for key in list(legs):
                     detach(r, key, legs[key])
-                r.update(state="RETURNING", returnDue=r["u"])
+                r.update(
+                    state="RETURNING",
+                    returnDue=r["u"],
+                    reason=b.get("reason", "SHIFT_END"),
+                )
             elif action in ("accept-route", "decline-route"):
                 require(b["routeRev"] == r["routeRev"], "ROUTE_STALE")
                 offer = next(
@@ -678,7 +741,9 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
         event=event,
         status=(
             201
-            if action in ("claim", "needs") or action == "stock" and b["sv"] == 0
+            if action in ("claim", "needs", "collection-points")
+            or action == "stock"
+            and b["sv"] == 0
             else 200
         ),
         result=result,

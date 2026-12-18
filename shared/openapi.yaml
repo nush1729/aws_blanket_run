@@ -54,6 +54,19 @@
             "title": "Available",
             "type": "boolean"
           },
+          "point": {
+            "anyOf": [
+              {
+                "pattern": "^P[1-9]$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Point"
+          },
           "vv": {
             "minimum": 0,
             "title": "Vv",
@@ -81,7 +94,7 @@
             "type": "integer"
           },
           "point": {
-            "pattern": "^P[1-5]$",
+            "pattern": "^P[1-9]$",
             "title": "Point",
             "type": "string"
           },
@@ -297,8 +310,22 @@
       "Freeze": {
         "additionalProperties": false,
         "properties": {
+          "counted": {
+            "anyOf": [
+              {
+                "maximum": 1000000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Counted"
+          },
           "point": {
-            "pattern": "^P[1-5]$",
+            "pattern": "^P[1-9]$",
             "title": "Point",
             "type": "string"
           },
@@ -339,7 +366,7 @@
         "additionalProperties": false,
         "properties": {
           "point": {
-            "pattern": "^P[1-5]$",
+            "pattern": "^P[1-9]$",
             "title": "Point",
             "type": "string"
           },
@@ -509,6 +536,28 @@
           "totalEditCount",
           "previousTotal"
         ],
+        "type": "object"
+      },
+      "NewPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 40,
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          },
+          "point": {
+            "pattern": "^P[1-5]$",
+            "title": "Point",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "point"
+        ],
+        "title": "NewPoint",
         "type": "object"
       },
       "Offer": {
@@ -708,6 +757,9 @@
           "point": {
             "type": "string"
           },
+          "reason": {
+            "type": "string"
+          },
           "received": {
             "type": "integer"
           },
@@ -773,6 +825,12 @@
             "type": "integer"
           },
           "R": {
+            "type": "integer"
+          },
+          "counted": {
+            "type": "integer"
+          },
+          "expected": {
             "type": "integer"
           },
           "frozen": {
@@ -862,7 +920,7 @@
   "info": {
     "description": "A any scoped user, C coordinator, S shelter, P collection point, V volunteer. Epoch seconds. Integer quantities. JSON only, at most 8192 bytes.",
     "title": "Blanket Run",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -953,6 +1011,101 @@
           }
         },
         "summary": "GET collection-points"
+      },
+      "post": {
+        "description": "Scoped roles C",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPoint"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "hub": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "v": {
+                          "type": "integer"
+                        },
+                        "zone": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "hub",
+                        "zone",
+                        "v"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST collection-points"
       }
     },
     "/commands/{key}": {
@@ -1097,8 +1250,23 @@
                                   "point": {
                                     "type": "string"
                                   },
+                                  "registered": {
+                                    "type": "boolean"
+                                  },
+                                  "run": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
                                   "slots": {
                                     "type": "integer"
+                                  },
+                                  "username": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
                                   },
                                   "v": {
                                     "type": "integer"
@@ -1339,6 +1507,12 @@
                   "properties": {
                     "data": {
                       "properties": {
+                        "profile": {
+                          "type": [
+                            "object",
+                            "null"
+                          ]
+                        },
                         "role": {
                           "enum": [
                             "COORD",
@@ -3304,13 +3478,17 @@
                         "available": {
                           "type": "boolean"
                         },
+                        "point": {
+                          "type": "string"
+                        },
                         "v": {
                           "type": "integer"
                         }
                       },
                       "required": [
                         "available",
-                        "v"
+                        "v",
+                        "point"
                       ],
                       "type": "object"
                     },

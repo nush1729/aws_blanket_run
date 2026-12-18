@@ -50,7 +50,7 @@ const roles = {
   SHELTER: { title: "Shelter", tabs: ["needs", "receipts"] },
   VOL: { title: "Volunteer", tabs: ["jobs", "run", "me"] },
 };
-const names: Record<string, string> = {
+const baseNames: Record<string, string> = {
   P1: "Lotus",
   P2: "Pine",
   P3: "Cedar",
@@ -97,6 +97,7 @@ type Change = {
 };
 type Body = Record<string, string | number | boolean>;
 type Run = {
+  reason?: string;
   visited?: string[];
   id: string;
   state: string;
@@ -130,6 +131,8 @@ export type Offer = {
   U: number;
 };
 type Stock = {
+  counted?: number;
+  expected?: number;
   I: number;
   J: number;
   L: number;
@@ -162,6 +165,8 @@ type Need = {
   stale: boolean;
 };
 export type Data = {
+  otherSku?: string;
+  points: { id: string; name: string }[];
   dashboard?: Dashboard;
   reasons?: Record<string, number>;
   profile?: Dashboard["fleet"][number];
@@ -278,7 +283,7 @@ export default function Workspace() {
           <div className="actions">
             {login && (
               <button className="btn" onClick={login}>
-                Sign in
+                {page === "sign-up" ? "Create account" : "Sign in"}
               </button>
             )}
             <button className="btn outline" onClick={() => location.reload()}>
@@ -322,6 +327,15 @@ function Shift({
     [busy, wait] = useState(false),
     [intent, ask] = useState<Intent>(),
     [qty, count] = useState(1);
+  const names = {
+    ...baseNames,
+    ...Object.fromEntries(
+      (data?.dashboard?.sites || data?.points || []).map((s) => [s.id, s.name]),
+    ),
+  };
+  const [siteName, setSiteName] = useState(""),
+    [hub, setHub] = useState("P1"),
+    [startPoint, setStartPoint] = useState("");
   const shift = useRef(""),
     reading = useRef(false),
     dialog = useRef<HTMLDialogElement>(null),
@@ -376,7 +390,7 @@ function Shift({
       shift.current = me.data.shift;
       const list = async <T,>(path: string) =>
         (await api<{ items: T[] }>(path + "?sku=" + sku)).data.items;
-      const [runs, stock, needs, assignments, events, dashboard] =
+      const [runs, stock, needs, assignments, events, dashboard, points] =
         await Promise.all([
           list<Run>("runs"),
           coord || point ? list<Stock>("stock") : [],
@@ -393,6 +407,10 @@ function Shift({
           coord
             ? (await api<Dashboard>("dashboard?sku=" + sku)).data
             : undefined,
+          point || vol
+            ? (await api<{ items: Data["points"] }>("collection-points")).data
+                .items
+            : [],
         ]);
       const r = runs.find(
         (r) => r.state === "IN_TRANSIT" && r.u && !r.returnDue,
@@ -406,7 +424,14 @@ function Shift({
             ).data.offers[0]
           : undefined;
       set({
+        otherSku:
+          vol &&
+          me.data.profile?.run &&
+          !runs.some((run) => run.id === me.data.profile?.run)
+            ? (await api<Run>("runs/" + me.data.profile.run)).data.sku
+            : undefined,
         time: me.time,
+        points,
         runs,
         stock,
         needs,
@@ -522,6 +547,7 @@ function Shift({
       remember();
       say(cmd.label + " · Confirmed");
       dialog.current?.close();
+      if (cmd.path === "collection-points") setSiteName("");
       if (cmd.path === "runs/claim") go("/run");
     } catch (e) {
       if (
@@ -570,7 +596,7 @@ function Shift({
                 r.u ||
                 r.state === "INCIDENT" ||
                 (r.state === "CLAIMED" && r.expiry <= data!.time),
-            ).length
+            ).length + (data?.stock.filter((s) => s.frozen).length || 0)
           }
           demo={!!client.transport.demo}
           logout={() =>
@@ -642,7 +668,12 @@ function Shift({
         {Accounts && coord && !client.transport.demo && page === "board" && (
           <div className="privateTeam">
             <strong>Private training shift</strong>
-            <Accounts mode="invite" />
+            <Accounts
+              mode="invite"
+              points={data?.dashboard?.sites
+                .filter((s) => /^P[6-9]$/.test(s.id))
+                .map((s) => s.id)}
+            />
           </div>
         )}
         {!data && !error && (
@@ -660,6 +691,26 @@ function Shift({
             names={names}
           />
         )}
+        {data?.otherSku && (
+          <p className="notice">
+            Your current run is for {items[data.otherSku]}.{" "}
+            <button
+              onClick={() => {
+                sessionStorage.sku = data.otherSku;
+                location.assign("/run");
+              }}
+            >
+              Open current run →
+            </button>
+          </p>
+        )}
+        {vol && member.solo && (
+          <div className="notice">
+            Solo practice · You can reserve and cancel a pickup.{" "}
+            <Link to="/me">Join a team</Link> for staff-confirmed handoffs.
+          </div>
+        )}
+        {Accounts && member.solo && page === "me" && <Accounts mode="join" />}
         {vol && page === "me" && data?.profile && (
           <article className="panel">
             <h3>
@@ -668,6 +719,30 @@ function Shift({
             <p>
               {data.profile.point} · Duty ends {time(data.profile.end)} IST
             </p>
+            {!data.profile.run && (
+              <div className="actions">
+                <label>
+                  Pickup point
+                  <select
+                    value={startPoint || data.profile.point}
+                    onChange={(e) => setStartPoint(e.target.value)}
+                  >
+                    {data.points.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.id} · {p.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {startPoint &&
+                  startPoint !== data.profile.point &&
+                  action("Change pickup point", "volunteers/me", {
+                    point: startPoint,
+                    vv: data.profile.v,
+                    available: data.profile.available,
+                  })}
+              </div>
+            )}
             {!data.profile.run &&
               action(
                 data.profile.available ? "Go off duty" : "Go on duty",
@@ -709,12 +784,56 @@ function Shift({
           <>
             {["inventory", "point"].includes(page) && (
               <>
+                {coord && (
+                  <details className="panel">
+                    <summary>Register collection point</summary>
+                    <p>
+                      Open a new counter at an existing training hub. It shares
+                      the hub’s hours and routes, with its own stock and staff.
+                      Invite its operator from Overview.
+                    </p>
+                    <div className="actions">
+                      <label>
+                        Counter name
+                        <input
+                          maxLength={40}
+                          placeholder="e.g. West gate"
+                          value={siteName}
+                          onChange={(e) => setSiteName(e.target.value)}
+                        />
+                      </label>
+                      <label>
+                        At hub
+                        <select
+                          value={hub}
+                          onChange={(e) => setHub(e.target.value)}
+                        >
+                          {["P1", "P2", "P3", "P4", "P5"].map((id) => (
+                            <option key={id} value={id}>
+                              {names[id]}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      {siteName.trim().length >= 2 &&
+                        action("Register counter", "collection-points", {
+                          name: siteName.trim(),
+                          point: hub,
+                        })}
+                    </div>
+                  </details>
+                )}
                 <div className="grid2">
                   {data.stock.map((s) => (
                     <article className="panel" key={s.point}>
                       <div className="kicker">
                         {s.point} · {names[s.point]}
                       </div>
+                      {s.counted != null && (
+                        <p>
+                          Counted {s.counted} of {s.expected} · Recount required
+                        </p>
+                      )}
                       <h3>{s.frozen ? "Frozen" : s.F + " available"}</h3>
                       <p>
                         {s.R} held · {s.C} on board · {s.D} received · {s.Q}{" "}
@@ -728,6 +847,23 @@ function Shift({
                             "stock",
                             { point: actor, sku, sv: s.v, qty: 1 },
                             "qty",
+                          )}
+                        {point &&
+                          !s.frozen &&
+                          s.F + s.R > 0 &&
+                          action(
+                            "Report shortage",
+                            "stock/freeze",
+                            {
+                              point: s.point,
+                              sku,
+                              sv: s.v,
+                              reason: "COUNT_MISMATCH",
+                              counted: s.F + s.R - 1,
+                            },
+                            "counted",
+                            0,
+                            s.F + s.R - 1,
                           )}
                         {!s.frozen &&
                           action(
@@ -882,6 +1018,9 @@ function Shift({
                       {ev.body.actual ??
                         ev.body.qty ??
                         ev.body.total ??
+                        ev.body.counted ??
+                        ev.body.name ??
+                        ev.body.point ??
                         ev.body.reason}
                     </summary>
                     <small>
@@ -940,6 +1079,24 @@ function Shift({
                     moving = r.state === "IN_TRANSIT";
                   return (
                     <article className="panel" key={r.id}>
+                      {r.reason && (
+                        <p>
+                          Reason · {r.reason.replaceAll("_", " ").toLowerCase()}
+                        </p>
+                      )}
+                      {vol && held && (
+                        <p>
+                          Can’t collect? Cancel the hold to release the items
+                          back to the point.
+                        </p>
+                      )}
+                      {vol && moving && (
+                        <p>
+                          Can’t deliver? Arrange a return if you can drive back.
+                          For a breakdown, report an incident and contact your
+                          coordinator.
+                        </p>
+                      )}
                       <div className="kicker">
                         {r.id.slice(0, 9)} · {r.owner} ·{" "}
                         {r.state.replace("_", " ")}
@@ -1028,10 +1185,14 @@ function Shift({
                           )}
                         {held &&
                           (vol || coord) &&
-                          action("Cancel hold", base + "cancel", {
-                            rv,
-                            reason: "UNAVAILABLE",
-                          })}
+                          action(
+                            vol ? "Can’t pick up · Cancel hold" : "Cancel hold",
+                            base + "cancel",
+                            {
+                              rv,
+                              reason: "UNAVAILABLE",
+                            },
+                          )}
                         {held &&
                           coord &&
                           r.expiry <= data.time &&
@@ -1078,7 +1239,7 @@ function Shift({
                             r.u,
                             true,
                           )}
-                        {(moving || held) &&
+                        {(moving || held || r.state === "RETURNING") &&
                           (!shelter || actor + "~" + sku in r.legs) &&
                           action(
                             "Report incident",
@@ -1128,6 +1289,50 @@ function Shift({
                 stock. This simulator cannot undo a freeze.
               </p>
             )}
+            {intent.path.endsWith("/cancel") && (
+              <p>
+                Release this reservation and reopen the request. Go off duty in
+                My shift if you need to stop volunteering.
+              </p>
+            )}
+            {intent.path === "collection-points" && (
+              <p>
+                {intent.body.name} · {names[String(intent.body.point)]} · Starts
+                with zero stock.
+              </p>
+            )}
+            {intent.path === "volunteers/me" && intent.body.point && (
+              <p>New starting point · {names[String(intent.body.point)]}</p>
+            )}
+            {!pending &&
+              ["/incident", "/return-plan", "/cancel"].some((s) =>
+                intent.path.endsWith(s),
+              ) && (
+                <label>
+                  Reason
+                  <select
+                    value={String(intent.body.reason)}
+                    onChange={(e) =>
+                      ask({
+                        ...intent,
+                        body: { ...intent.body, reason: e.target.value },
+                      })
+                    }
+                  >
+                    {Object.entries({
+                      UNAVAILABLE: "Unavailable",
+                      RECEIVER_CLOSED: "Receiver closed",
+                      BREAKDOWN: "Vehicle breakdown",
+                      COUNT_MISMATCH: "Count mismatch",
+                      SHIFT_END: "Shift ending",
+                    }).map(([key, title]) => (
+                      <option value={key} key={key}>
+                        {title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
             {intent.path.endsWith("/incident") && (
               <p>
                 Hold the current balances for investigation. This simulator
@@ -1180,11 +1385,13 @@ function Shift({
             {intent.field && (
               <>
                 <p>
-                  {intent.field === "total"
-                    ? "Total required this shift, including received"
-                    : intent.field === "actual"
-                      ? "Actual count. Report an incident for missing items."
-                      : "Quantity"}
+                  {intent.field === "counted"
+                    ? "Actual stock on site, including reservations"
+                    : intent.field === "total"
+                      ? "Total required this shift, including received"
+                      : intent.field === "actual"
+                        ? "Actual count. Report an incident for missing items."
+                        : "Quantity"}
                 </p>
                 <Stepper
                   value={qty}

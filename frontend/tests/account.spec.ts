@@ -16,6 +16,8 @@ test("account, join team, logout, login and role boundary", async ({
     await p.getByLabel("Username").fill(name);
     await p.getByLabel("Password", { exact: true }).fill(password);
     if (signup) await p.getByLabel("Confirm password").fill(password);
+    if (signup && !invite)
+      await p.getByRole("button", { name: "Coordinator", exact: true }).click();
     if (invite) await p.getByLabel(/Team invite code/).fill(invite);
     await p
       .getByRole("button", {
@@ -60,4 +62,77 @@ test("carousel, pause and source links", async ({ page: p }) => {
   await expect(p.getByText(/Street outreach/)).toBeVisible();
   await p.getByText(/Street outreach/).click();
   await expect(p.locator("#credits .row")).toHaveCount(4);
+});
+
+test("solo volunteer can release a hold, join a staffed shift and change pickup", async ({
+  page: p,
+  browser,
+}) => {
+  test.setTimeout(65000);
+  const uid = randomUUID().slice(0, 8),
+    pass = randomUUID();
+  async function register(page: typeof p, kind: string, code = "") {
+    await page.goto("/sign-up");
+    if (kind !== "Volunteer")
+      await page.getByRole("button", { name: kind, exact: true }).click();
+    await page.getByLabel("Username").fill(kind.split(" ")[0] + uid);
+    await page.getByLabel("Password", { exact: true }).fill(pass);
+    await page.getByLabel("Confirm password").fill(pass);
+    if (code) await page.getByLabel(/Team invite code/).fill(code);
+    await page.getByRole("button", { name: "Create account" }).click();
+  }
+  const confirm = async (page: typeof p) =>
+    page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Confirm", exact: true })
+      .click();
+  const c = await browser.newPage();
+  await register(c, "Coordinator");
+  await c.waitForURL("**/board");
+  await c.goto("/inventory");
+  await c.getByText("Register collection point").click();
+  await c.getByLabel("Counter name").fill("West gate");
+  await c.getByText("Register counter", { exact: true }).click();
+  await confirm(c);
+  await expect(c.getByText(/P6 · West gate/).first()).toBeVisible();
+  async function invite(id: string) {
+    await c.goto("/board");
+    await c.getByText("Invite team", { exact: true }).click();
+    await c.getByLabel("Assignment").selectOption(id);
+    await c.getByText("Generate code").click();
+    return c.getByLabel("Invite code", { exact: true }).inputValue();
+  }
+  const code = await invite("V2");
+  await p.setViewportSize({ width: 360, height: 820 });
+  await register(p, "Volunteer");
+  await p.getByText("Claim trip").first().click();
+  await confirm(p);
+  await p
+    .getByText(/Cancel hold/)
+    .first()
+    .click();
+  await confirm(p);
+  await expect(p.getByRole("status")).toContainText("Confirmed");
+  await p.goto("/me");
+  await p.getByLabel("Volunteer invite code").fill(code);
+  await p.getByRole("button", { name: "Join team" }).click();
+  await p.waitForURL("**/jobs");
+  await p.goto("/me");
+  await p.getByLabel("Pickup point").selectOption("P6");
+  await p.getByText("Change pickup point", { exact: true }).click();
+  await confirm(p);
+  await expect(p.getByText(/P6 · Duty ends/)).toBeVisible();
+  const point = await browser.newPage();
+  await register(point, "Team invite", await invite("P6"));
+  await point.getByText("Add stock", { exact: true }).click();
+  await confirm(point);
+  await point.getByText("Report shortage", { exact: true }).click();
+  await confirm(point);
+  await expect(point.getByText(/Counted 0 of 1/)).toBeVisible();
+  await c.goto("/exceptions");
+  await expect(c.getByText(/P6 frozen · Counted 0 of 1/)).toBeVisible();
+  await c.goto("/fleet");
+  await expect(c.getByText("volunteer" + uid, { exact: false })).toBeVisible();
+  await point.context().close();
+  await c.context().close();
 });

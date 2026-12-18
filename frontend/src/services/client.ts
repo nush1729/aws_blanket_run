@@ -1,5 +1,6 @@
 export type Role = "COORD" | "VOL" | "POINT" | "SHELTER";
 export type Member = {
+  solo?: boolean;
   role: Role;
   scope: string;
   shift: string;

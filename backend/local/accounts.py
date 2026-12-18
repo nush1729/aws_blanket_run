@@ -29,7 +29,32 @@ def db():
     con.execute(
         "CREATE TABLE IF NOT EXISTS members(name TEXT PRIMARY KEY,salt BLOB,verifier BLOB,org TEXT,alias TEXT,subject TEXT UNIQUE,UNIQUE(org,alias))"
     )
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS points(org TEXT, pid TEXT, name TEXT, hub TEXT, PRIMARY KEY(org,pid))"
+    )
     return con
+
+
+def register(org, site):
+    with closing(db()) as con, con:
+        con.execute(
+            "INSERT INTO points VALUES (?,?,?,?)",
+            (org, site["id"], site["name"], site["hub"]),
+        )
+
+
+def roster(org):
+    with closing(db()) as con:
+        return dict(con.execute("SELECT alias,name FROM members WHERE org=?", (org,)))
+
+
+def points(org):
+    with closing(db()) as con:
+        return list(
+            con.execute(
+                "SELECT pid,name,hub FROM points WHERE org=? ORDER BY pid", (org,)
+            )
+        )
 
 
 def lookup(token):
@@ -57,10 +82,14 @@ def handle(action, body, current):
             require(m["alias"] == "C1", "FORBIDDEN", 403)
             alias = body.get("alias")
             require(
-                isinstance(alias, str) and re.fullmatch("P[1-5]|S[1-5]|V[1-6]", alias),
+                isinstance(alias, str) and re.fullmatch("P[1-9]|S[1-5]|V[1-6]", alias),
                 "INVALID_ROLE",
                 422,
             )
+            if alias.startswith("P") and int(alias[1]) > 5:
+                require(
+                    any(p[0] == alias for p in points(m["org"])), "UNKNOWN_POINT", 422
+                )
             with closing(db()) as con:
                 require(
                     not con.execute(
@@ -78,9 +107,40 @@ def handle(action, body, current):
             code = secrets.token_urlsafe(18)
             invites[digest(code)] = dict(org=m["org"], alias=alias, expires=now + 1800)
             return dict(invite=code), None
+        if action == "join":
+            m = lookup(current)
+            require(
+                m["alias"] == "V1" and "C1" not in roster(m["org"]), "FORBIDDEN", 403
+            )
+            code = body.get("invite")
+            require(isinstance(code, str), "INVALID_FIELDS", 422)
+            ticket = invites.get(digest(code.strip()))
+            require(
+                ticket and ticket["alias"].startswith("V"),
+                "INVALID_OR_EXPIRED_INVITE",
+                422,
+            )
+            with closing(db()) as con, con:
+                con.execute(
+                    "UPDATE members SET org=?,alias=? WHERE subject=?",
+                    (ticket["org"], ticket["alias"], m["subject"]),
+                )
+            invites.pop(digest(code.strip()))
+            for key in [k for k, v in sessions.items() if v["subject"] == m["subject"]]:
+                sessions.pop(key)
+            token = secrets.token_urlsafe(32)
+            sessions[digest(token)] = dict(
+                m, org=ticket["org"], alias=ticket["alias"], expires=now + 28800
+            )
+            return dict(scope=ticket["alias"]), token
         require(action in ("signup", "login"), "NOT_FOUND", 404)
         require(
-            set(body) <= set(["username", "password", "invite"])
+            set(body)
+            <= (
+                {"username", "password", "invite", "kind"}
+                if action == "signup"
+                else {"username", "password"}
+            )
             and all(isinstance(v, str) for v in body.values()),
             "INVALID_FIELDS",
             422,
@@ -98,12 +158,25 @@ def handle(action, body, current):
         failures[name] = attempts + [now]
         with closing(db()) as con:
             if action == "signup":
-                require(len(password) >= 12, "USE_AT_LEAST_12_CHARACTERS", 422)
+                require(len(password.strip()) >= 12, "USE_AT_LEAST_12_CHARACTERS", 422)
                 code = body.get("invite", "").strip()
-                alias, org = "C1", secrets.token_hex(16)
+                kind = body.get("kind", "team" if code else "volunteer")
+                require(
+                    kind in ("volunteer", "coordinator", "team"), "INVALID_ROLE", 422
+                )
+                require(kind != "team" or code, "INVITE_REQUIRED", 422)
+                require(kind != "coordinator" or not code, "INVALID_FIELDS", 422)
+                alias, org = ("V1" if kind == "volunteer" else "C1"), secrets.token_hex(
+                    16
+                )
                 if code:
                     ticket = invites.get(digest(code))
                     require(ticket, "INVALID_OR_EXPIRED_INVITE", 422)
+                    require(
+                        kind != "volunteer" or ticket["alias"].startswith("V"),
+                        "VOLUNTEER_INVITE_REQUIRED",
+                        422,
+                    )
                     org, alias = ticket["org"], ticket["alias"]
                 salt = secrets.token_bytes(16)
                 subject = secrets.token_hex(16)

@@ -12,6 +12,8 @@ import {
   AnimatePresence,
   motion,
   MotionConfig,
+  useScroll,
+  useSpring,
   useReducedMotion,
 } from "motion/react";
 import {
@@ -52,9 +54,7 @@ function Brand() {
 }
 function Header() {
   const [dark, setDark] = useState(() =>
-    localStorage.theme
-      ? localStorage.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches,
+    localStorage.theme ? localStorage.theme === "dark" : false,
   );
   const [menu, setMenu] = useState(false);
   const [signed, setSigned] = useState(false);
@@ -87,7 +87,13 @@ function Header() {
     >
       <div className="wrap flex items-center justify-between">
         <Brand />
-        <nav className={menu ? "open" : ""}>
+        <motion.nav
+          initial={false}
+          animate={
+            menu ? { opacity: [0, 1], y: [-8, 0] } : { opacity: 1, y: 0 }
+          }
+          className={menu ? "open" : ""}
+        >
           <NavLink
             end
             to="/"
@@ -105,7 +111,7 @@ function Header() {
               Create account
             </Link>
           )}
-        </nav>
+        </motion.nav>
         <div className="flex items-center gap-3">
           <button
             aria-label={dark ? "Use light theme" : "Use dark theme"}
@@ -189,8 +195,14 @@ function Scene() {
   );
 }
 function Home() {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 145, damping: 27 });
+  const reduced = useReducedMotion();
   return (
     <>
+      {!reduced && (
+        <motion.div className="reading" style={{ scaleX: progress }} />
+      )}
       <Story />
       <div className="wrap">
         <div className="stats panel">
@@ -216,15 +228,21 @@ function Home() {
         <div className="caption">
           <i /> Demo shift · Synthetic data
         </div>
-        <div className="join">
+        <motion.div
+          className="join"
+          initial={reduced ? false : { y: 26, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true, amount: 0.14 }}
+          transition={{ duration: 0.5 }}
+        >
           <div>
             <div className="kicker">Start a shift</div>
             <h2>
               Bring your <em>team.</em>
             </h2>
             <p>
-              Set up a training workspace or join a team with an invitation.
-              Practice a night of deliveries using synthetic stock and requests.
+              Start as a volunteer, join a team or coordinate a shift. Practice
+              a night of deliveries using synthetic stock and requests.
             </p>
             <div className="actions">
               <Link className="btn" to="/sign-up">
@@ -234,7 +252,7 @@ function Home() {
             </div>
           </div>
           <Scene />
-        </div>
+        </motion.div>
         <section id="how">
           <div className="kicker">How it works</div>
           <h2>
@@ -264,6 +282,8 @@ function Home() {
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                whileHover={reduced ? {} : { y: -7 }}
+                transition={{ duration: 0.32, delay: reduced ? 0 : i * 0.06 }}
                 className="panel"
                 key={title}
               >
@@ -277,7 +297,7 @@ function Home() {
             ))}
           </div>
           <Link className="btn" to="/demo">
-            Try a route change <ArrowRight />
+            Route demo <ArrowRight />
           </Link>
         </section>
       </div>

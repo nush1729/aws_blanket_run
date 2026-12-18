@@ -2,12 +2,54 @@ import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Users, Eye, EyeOff } from "lucide-react";
 import { auth } from "./local";
-export default function Accounts({ mode }: { mode: string }) {
+export default function Accounts({
+  mode,
+  points = [],
+}: {
+  mode: string;
+  points?: string[];
+}) {
   const [busy, wait] = useState(false),
     [error, fail] = useState(""),
     [invite, set] = useState(""),
     [show, toggle] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [kind, choose] = useState("volunteer");
+  if (mode === "join")
+    return (
+      <form
+        className="panel accountForm"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          wait(true);
+          fail("");
+          try {
+            await auth("join", {
+              invite: String(new FormData(e.currentTarget).get("invite")),
+            });
+            sessionStorage.clear();
+            location.replace("/jobs");
+          } catch (err) {
+            fail((err as Error).message);
+            wait(false);
+          }
+        }}
+      >
+        <h3>Join a volunteer team</h3>
+        <p>
+          This replaces your practice shift with the team’s shift. Finish or
+          cancel any open run first.
+        </p>
+        <label>
+          Volunteer invite code
+          <input required name="invite" autoComplete="off" />
+        </label>
+        {error && <p role="alert">{error}</p>}
+        <button className="btn" disabled={busy}>
+          Join team
+        </button>
+      </form>
+    );
   const signup = mode === "sign-up";
   if (mode === "invite")
     return (
@@ -55,6 +97,7 @@ export default function Accounts({ mode }: { mode: string }) {
                   "P3",
                   "P4",
                   "P5",
+                  ...points,
                   "S1",
                   "S2",
                   "S3",
@@ -117,7 +160,7 @@ export default function Accounts({ mode }: { mode: string }) {
         <h2>{signup ? "Create an account" : "Welcome back"}</h2>
         <p>
           {signup
-            ? "Start a private shift as coordinator, or enter a code to join your team. Use a training username and a unique passphrase."
+            ? "Choose how you want to help. Use a training username and a unique passphrase."
             : "Sign in to your team’s workspace. Accounts are local to this computer."}
         </p>
         <form
@@ -135,10 +178,11 @@ export default function Accounts({ mode }: { mode: string }) {
               await auth(signup ? "signup" : "login", {
                 username: String(form.get("username")),
                 password: String(form.get("password")),
-                ...(signup ? { invite: String(form.get("invite")) } : {}),
+                ...(signup
+                  ? { kind, invite: String(form.get("invite") || "").trim() }
+                  : {}),
               });
-              sessionStorage.removeItem("actor");
-              sessionStorage.removeItem("sku");
+              sessionStorage.clear();
               location.replace("/workspace");
             } catch (e) {
               fail((e as Error).message);
@@ -146,6 +190,49 @@ export default function Accounts({ mode }: { mode: string }) {
             }
           }}
         >
+          {signup && (
+            <fieldset>
+              <legend>How will you take part?</legend>
+              <div className="roleChoice">
+                {[
+                  ["volunteer", "Volunteer"],
+                  ["coordinator", "Coordinator"],
+                  ["team", "Team invite"],
+                ].map(([value, label]) => (
+                  <button
+                    type="button"
+                    key={value}
+                    aria-pressed={kind === value}
+                    onClick={() => {
+                      choose(value);
+                      fail("");
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p>
+                {kind === "volunteer"
+                  ? "Use a volunteer code to join a team, or start solo and join later from My shift. Solo practice stops at pickup until you join a staffed team."
+                  : kind === "team"
+                    ? "Your coordinator’s code assigns a collection point, shelter or volunteer slot."
+                    : "Create a separate training workspace. Invite volunteers, collection points and shelters from Overview."}
+              </p>
+              {kind !== "coordinator" && (
+                <label>
+                  Team invite code {kind === "volunteer" ? "(optional)" : ""}
+                  <input
+                    key={kind}
+                    required={kind === "team"}
+                    name="invite"
+                    autoComplete="off"
+                    placeholder="Code from your coordinator"
+                  />
+                </label>
+              )}
+            </fieldset>
+          )}
           <label>
             Username
             <input
@@ -188,14 +275,6 @@ export default function Accounts({ mode }: { mode: string }) {
                   name="repeat"
                   autoComplete="new-password"
                   required
-                />
-              </label>
-              <label>
-                Team invite code (optional)
-                <input
-                  name="invite"
-                  autoComplete="off"
-                  placeholder="Leave blank for a new workspace"
                 />
               </label>
             </>

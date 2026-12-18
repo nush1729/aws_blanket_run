@@ -93,10 +93,13 @@ export function Story() {
           src={"/stories/" + s.id + ".jpg"}
           alt={s.alt}
           fetchPriority="high"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{ opacity: 0, scale: reduced ? 1 : 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduced ? 0 : 0.65 }}
+          transition={{
+            duration: reduced ? 0 : 0.6,
+            scale: { duration: reduced ? 0 : 1.3 },
+          }}
         />
       </AnimatePresence>
       <div className="wrap storyBody">
@@ -113,16 +116,34 @@ export function Story() {
           <h1>
             {s.heading}
             <br />
-            <em>{s.accent}</em>
+            <em>
+              {s.accent}
+              <svg
+                viewBox="0 0 340 15"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <motion.path
+                  d="M3 12 Q151 -3 336 7"
+                  stroke="currentColor"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  fill="none"
+                  initial={{ pathLength: reduced ? 1 : 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: reduced ? 0 : 0.65, delay: 0.1 }}
+                />
+              </svg>
+            </em>
           </h1>
           <p>{s.text}</p>
         </motion.div>
         <div className="actions">
-          <Link className="btn shimmer" to="/dashboards">
-            Open dashboards <ArrowRight />
+          <Link className="btn shimmer" to="/sign-up">
+            Volunteer <ArrowRight />
           </Link>
-          <Link className="btn outline" to="/demo">
-            <CirclePlay /> Route demo
+          <Link className="btn outline" to="/dashboards">
+            <CirclePlay /> Open dashboards
           </Link>
         </div>
         <div className="slideRow">

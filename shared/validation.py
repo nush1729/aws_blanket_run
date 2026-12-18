@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 Count = Annotated[int, Field(ge=1, le=500)]
 Version = Annotated[int, Field(ge=0)]
 Sku = Literal["BLK", "AD-M", "AD-L", "CH-8Y", "CAP", "SOCK-M", "SOCK-L"]
-Point = Annotated[str, Field(pattern="^P[1-5]$")]
+Point = Annotated[str, Field(pattern="^P[1-9]$")]
 NeedId = Annotated[
     str, Field(pattern="^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$")
 ]
@@ -26,6 +26,13 @@ class Intake(Stock):
 
 class Freeze(Stock):
     reason: Literal["COUNT_MISMATCH"]
+
+    counted: Annotated[int, Field(ge=0, le=1000000)] | None = None
+
+
+class NewPoint(Strict):
+    name: Annotated[str, Field(min_length=2, max_length=40)]
+    point: Annotated[str, Field(pattern="^P[1-5]$")]
 
 
 class Need(Strict):
@@ -98,11 +105,13 @@ class Reason(Run):
 
 
 class Availability(Strict):
+    point: Point | None = None
     available: bool
     vv: Version
 
 
 models = {
+    "collection-points": NewPoint,
     "volunteers/me": Availability,
     "stock": Intake,
     "stock/freeze": Freeze,

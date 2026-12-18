@@ -436,3 +436,260 @@ header {
     display: block;
   }
 }
+
+/* Saffron and parchment */
+:root:not([data-theme="dark"]) {
+  --paper: #fffbf3;
+  --ink: #2d1d15;
+  --muted: #6b5747;
+  --teal: #904012;
+  --mint: #ffe9a1;
+  --soft: #fff2d6;
+  --line: #e9d9c3;
+  --canvas: #f7efdf;
+  --map: #f3e6ce;
+  --river: #b1d6da;
+  --park: #cad7ac;
+  --shadow: 0 12px 35px #71441312, 0 2px 5px #643d1710;
+}
+:root:not([data-theme="dark"]) .story {
+  background: radial-gradient(ellipse at 23% 20%, #fff7dd, #fff0bd);
+  color: var(--ink);
+}
+:root:not([data-theme="dark"]) .story:before {
+  background: linear-gradient(
+    90deg,
+    #fff1c6 0%,
+    #fff1c6 32%,
+    #fff1c6eb 40%,
+    #fff1c673 51%,
+    transparent 65%
+  );
+}
+:root:not([data-theme="dark"]) .story p {
+  color: #463325;
+  max-width: min(425px, 80%);
+}
+:root:not([data-theme="dark"]) .story em,
+:root:not([data-theme="dark"]) .eyeline {
+  color: #9e4313;
+}
+.story em {
+  position: relative;
+  display: inline-block;
+}
+.story em svg {
+  position: absolute;
+  width: 98%;
+  height: 14%;
+  bottom: -8%;
+  left: 1%;
+  color: #efa926;
+}
+.story .location {
+  background: #281708cc;
+  color: white;
+  backdrop-filter: blur(12px);
+}
+.story .location:hover {
+  background: #211309;
+}
+:root:not([data-theme="dark"]) .story .btn.outline,
+:root:not([data-theme="dark"]) .controls button,
+:root:not([data-theme="dark"]) .controls strong {
+  color: var(--ink);
+  border-color: #52341665;
+}
+:root:not([data-theme="dark"]) .controls .storyDots span {
+  background: #44251040;
+}
+:root:not([data-theme="dark"])
+  .controls
+  .storyDots
+  button[aria-pressed="true"]
+  span {
+  background: #81350d;
+}
+:root:not([data-theme="dark"]) .controls button:hover,
+:root:not([data-theme="dark"]) .story .btn.outline:hover {
+  background: #fffaf0;
+}
+:root:not([data-theme="dark"]) .btn:not(.outline),
+:root:not([data-theme="dark"]) .story .btn.shimmer {
+  background: #342015;
+  color: #fffaf0;
+  box-shadow: 0 6px 16px #64350b24;
+}
+:root:not([data-theme="dark"]) .btn:not(.outline):hover {
+  background: #884012;
+}
+:root:not([data-theme="dark"]) .btn.outline:hover {
+  background: var(--mint);
+}
+:root:not([data-theme="dark"]) .operations.shift > aside {
+  background: #302017;
+  color: #fff4dc;
+}
+:root:not([data-theme="dark"]) .operations .dock :is(a, button),
+:root:not([data-theme="dark"]) .operator small {
+  color: #f5e5cd;
+}
+:root:not([data-theme="dark"]) .operations .dock a.active,
+:root:not([data-theme="dark"]) .operations .operator span {
+  background: #ffe08a;
+  color: #301b0c;
+}
+:root:not([data-theme="dark"]) :is(.panel, .box, .summary a) {
+  background: #fffdf8;
+}
+:root:not([data-theme="dark"]) .c0 {
+  background: #ffdf83;
+  color: #553201;
+}
+:root:not([data-theme="dark"]) .c1 {
+  background: #ffdbbd;
+  color: #90360d;
+}
+:root:not([data-theme="dark"]) .c2 {
+  background: #e0eac2;
+  color: #414f16;
+}
+:root:not([data-theme="dark"]) .c3 {
+  background: #ecdaca;
+  color: #603619;
+}
+.reading {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 4px;
+  transform-origin: left;
+  background: #dc8c16;
+  pointer-events: none;
+}
+.roleChoice,
+.fleetStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 10px 0;
+}
+.roleChoice button,
+.fleetStats button {
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 14px;
+  min-height: 48px;
+  background: var(--paper);
+}
+.roleChoice button[aria-pressed="true"],
+.fleetStats button[aria-pressed="true"] {
+  background: var(--mint);
+  border-color: var(--teal);
+}
+.fleetStats {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+.fleetStats button {
+  padding: 16px 6px;
+}
+.fleetStats strong {
+  display: block;
+  font-size: 28px;
+}
+.accountForm fieldset {
+  min-width: 0;
+}
+.accountForm fieldset p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+.accountPage img {
+  position: sticky;
+  top: 20px;
+  max-height: 75vh;
+}
+.operations .box h3 {
+  overflow-wrap: anywhere;
+}
+.operations details.panel summary {
+  font-weight: 750;
+  cursor: pointer;
+}
+.operations details.panel .actions {
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  :root:not([data-theme="dark"]) .story {
+    background: #fff1c6;
+  }
+  :root:not([data-theme="dark"]) .story:before {
+    background: linear-gradient(
+      0deg,
+      #fff1c6 0%,
+      #fff1c6e6 6%,
+      transparent 36%
+    );
+  }
+  :root:not([data-theme="dark"]) .story p {
+    max-width: 100%;
+  }
+  .fleetStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .roleChoice button {
+    font-size: 12px;
+  }
+  .accountPage img {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .summary a,
+  .roleChoice button,
+  .fleetStats button,
+  .dock a,
+  .stats .tile,
+  .controls button,
+  .btn svg {
+    transition:
+      transform 0.23s ease,
+      background-color 0.23s ease,
+      box-shadow 0.23s ease;
+  }
+  .summary a:hover,
+  .fleetStats button:hover,
+  .roleChoice button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .stats > div:hover .tile {
+    transform: rotate(-9deg) scale(1.13);
+  }
+  .btn:hover svg,
+  .dock a:hover {
+    transform: translateX(3px);
+  }
+  .controls button:active,
+  .btn:active {
+    transform: scale(0.95);
+  }
+  .expanded .dock a:nth-child(n + 5),
+  details.panel[open] > .actions,
+  dialog[open] {
+    animation: unfold 0.24s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

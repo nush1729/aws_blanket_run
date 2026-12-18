@@ -79,9 +79,18 @@ async def authenticate(action: str, req: Request):
     except (ValueError, UnicodeError):
         raise DomainError(400, "MALFORMED")
     require(type(body) == dict, "INVALID_FIELDS", 422)
-    result, token = await run_in_threadpool(
-        accounts.handle, action, body, req.cookies.get("br_session", "")
-    )
+    token_in = req.cookies.get("br_session", "")
+
+    def authenticate_local():
+        if action == "join":
+            with lock:
+                m = accounts.member(token_in)
+                require(m["alias"] == "V1", "FORBIDDEN", 403)
+                require(not current(m)["volunteers"]["V1"]["run"], "FINISH_RUN_FIRST")
+                return accounts.handle(action, body, token_in)
+        return accounts.handle(action, body, token_in)
+
+    result, token = await run_in_threadpool(authenticate_local)
     response = reply(result, 201 if action == "signup" else 200)
     if token:
         response.set_cookie(
@@ -105,7 +114,12 @@ def actor(req: Request):
             require(req.headers.get("origin") in origins, "ORIGIN", 403)
         m = accounts.member(req.cookies.get("br_session", ""))
         a = m["alias"]
-    require(re.fullmatch("C1|P[1-5]|S[1-5]|V[1-6]", a), "SIGN_IN", 401)
+    require(
+        re.fullmatch("C1|P[1-9]|S[1-5]|V[1-6]", a)
+        and (m or not a.startswith("P") or a in store["sites"]),
+        "SIGN_IN",
+        401,
+    )
     return dict(
         role=dict(C="COORD", S="SHELTER", P="POINT", V="VOL")[a[0]],
         scopeId=a,
@@ -120,8 +134,32 @@ def current(a):
     if not org:
         return store
     if org not in private:
-        private[org] = seed(int(time.time()))
-    return private[org]
+        now = int(time.time())
+        state = seed(now)
+        for pid, name, hub in accounts.points(org):
+            plan = decide(
+                state,
+                dict(
+                    path="collection-points",
+                    method="POST",
+                    shift=state["shift"],
+                    body=dict(name=name, point=hub),
+                ),
+                dict(role="COORD", scopeId="C1", enabled=True),
+                now,
+            )
+            require(plan["result"]["id"] == pid, "INVALID_REGISTRY")
+            for w in plan["writes"]:
+                state[w["entity"]][w["id"]] = w["row"]
+        private[org] = state
+    state = private[org]
+    members = accounts.roster(org)
+    for key, v in state["volunteers"].items():
+        if key not in members:
+            v.update(available=False, registered=False)
+        elif not v.get("registered"):
+            v.update(available=True, registered=True, v=v["v"] + 1)
+    return state
 
 
 def shift(req, store):
@@ -144,10 +182,19 @@ def get(path: str, req: Request, a=Depends(actor)):
                 now, os.getenv("BLANKET_CASE") if not a.get("org") else "standard"
             )
             if a.get("org"):
-                private[a["org"]] = state
+                private.pop(a["org"])
+                state = current(a)
             else:
                 store = state
-        return reply(read(state, path, a, req.query_params, now))
+        data = read(state, path, a, req.query_params, now)
+        if a.get("org"):
+            if path == "dashboard":
+                members = accounts.roster(a["org"])
+                for driver in data["fleet"]:
+                    driver["username"] = members.get(driver["id"])
+            elif path == "me" and a["role"] == "VOL":
+                data["solo"] = "C1" not in accounts.roster(a["org"])
+        return reply(data)
 
 
 def commit(a, path, method, key, b):
@@ -176,7 +223,9 @@ def commit(a, path, method, key, b):
         raise
     new = deepcopy(snapshot)
     plan["event"]["sku"] = (
-        b.get("sku") or plan["result"].get("sku") or path.split("~")[-1]
+        "ALL"
+        if path in ("collection-points", "volunteers/me")
+        else b.get("sku") or plan["result"].get("sku") or path.split("~")[-1]
     )
     for w in plan["writes"]:
         new[w["entity"]][w["id"]] = w["row"]
@@ -184,6 +233,8 @@ def commit(a, path, method, key, b):
     new["receipts"][token] = (digest, plan["status"], plan["result"])
     response = reply(plan["result"], plan["status"])
     if a.get("org"):
+        if path == "collection-points":
+            accounts.register(a["org"], plan["result"])
         private[a["org"]] = new
     else:
         store = new
@@ -234,5 +285,13 @@ async def post(path: str, req: Request, a=Depends(actor)):
     except ValueError:
         raise DomainError(400, "KEY_REQUIRED")
     with lock:
+        if a["org"]:
+            # A solo-to-team move or sign-out can revoke a session while the body is read.
+            member = accounts.member(req.cookies.get("br_session", ""))
+            require(
+                member["org"] == a["org"] and member["subject"] == a["sub"],
+                "SIGN_IN",
+                401,
+            )
         shift(req, current(a))
         return commit(a, path, req.method, key, b)

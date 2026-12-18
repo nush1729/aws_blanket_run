@@ -49,6 +49,8 @@ export type Dashboard = {
   fleet: {
     id: string;
     point: string;
+    registered?: boolean;
+    username?: string;
     slots: number;
     vehicle: string;
     end: number;
@@ -64,7 +66,13 @@ export type Dashboard = {
       remaining: number;
     }
   >;
-  sites: { id: string; name: string; zone: string; closes: number }[];
+  sites: {
+    hub?: string;
+    id: string;
+    name: string;
+    zone: string;
+    closes: number;
+  }[];
 };
 const fmt = (t: number) =>
   new Date(t * 1000).toLocaleTimeString("en-IN", {
@@ -251,7 +259,7 @@ function City({
                 key={line}
                 d={line}
                 fill="none"
-                stroke="#008f83"
+                stroke="#b95119"
                 strokeWidth={8}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -273,7 +281,7 @@ function City({
                 <title>{names[id]}</title>
                 <circle
                   r={selected ? 23 : 17}
-                  fill={id.startsWith("P") ? "#007c71" : "#c64e26"}
+                  fill={id.startsWith("P") ? "#54311e" : "#b94a19"}
                   stroke="white"
                   strokeWidth="3"
                 />
@@ -411,20 +419,23 @@ export function Dashboards({
   function choose(site: string) {
     inspect(site);
     const match = routes.find(
-      (r) => r.point === site || r.need.split("~")[0] === site,
+      (r) =>
+        b.sites?.find((s) => s.id === r.point)?.hub === site ||
+        r.point === site ||
+        r.need.split("~")[0] === site,
     );
     if (match) select(match.driver.id + match.need);
   }
   const need = offer && d.needs.find((n) => n.id === offer.need);
+  function status(v: Dashboard["fleet"][number]) {
+    if (v.registered === false) return "Unfilled";
+    if (v.run) return "Assigned";
+    return v.available && v.end > d.time ? "Available" : "Off duty";
+  }
   const drivers = fleet.filter(
     (v) =>
-      (filter === "All" ||
-        (filter === "Available"
-          ? v.available && !v.run
-          : filter === "Assigned"
-            ? v.run
-            : !v.available)) &&
-      [v.id, v.vehicle, names[v.point]]
+      (filter === "All" || status(v) === filter) &&
+      [v.id, v.username, v.vehicle, names[v.point]]
         .join(" ")
         .toLowerCase()
         .includes(search.toLowerCase()),
@@ -477,7 +488,10 @@ export function Dashboards({
                 <span className="chip">{routes.length} options</span>
               </div>
               <City
-                origin={offer?.point}
+                origin={
+                  b.sites?.find((s) => s.id === offer?.point)?.hub ||
+                  offer?.point
+                }
                 target={offer?.need.split("~")[0]}
                 choose={choose}
                 names={names}
@@ -679,7 +693,7 @@ export function Dashboards({
                     {names[s.point]} · {s.point}
                   </strong>
                   <small>
-                    {s.F} free / {s.I} counted
+                    {s.frozen ? "Frozen" : s.F + " free"} / {s.I} recorded
                   </small>
                 </div>
                 <div className="bars">
@@ -688,10 +702,18 @@ export function Dashboards({
                   ))}
                 </div>
                 <small>
-                  {s.F + s.R + s.Q} physically here ·{" "}
-                  {s.I + s.J === s.F + s.R + s.C + s.D + s.Q + s.L
-                    ? "Balanced"
-                    : "Check count"}
+                  {s.frozen
+                    ? (s.counted == null
+                        ? "Count pending"
+                        : "Counted " + s.counted + " of " + s.expected) +
+                      " · Recount required"
+                    : s.F +
+                      s.R +
+                      s.Q +
+                      " on site · " +
+                      (s.I + s.J === s.F + s.R + s.C + s.D + s.Q + s.L
+                        ? "Balanced"
+                        : "Check count")}
                 </small>
                 {launch(s.point, "point", "Manage " + s.point)}
               </div>
@@ -821,7 +843,19 @@ export function Dashboards({
       )}
       {page === "fleet" && (
         <>
-          {filterBar(["All", "Available", "Assigned", "Off duty"])}
+          <div className="fleetStats">
+            {["Available", "Assigned", "Off duty", "Unfilled"].map((k) => (
+              <button
+                aria-pressed={filter === k}
+                key={k}
+                onClick={() => change(filter === k ? "All" : k)}
+              >
+                <strong>{fleet.filter((v) => status(v) === k).length}</strong>
+                {k}
+              </button>
+            ))}
+          </div>
+          {filterBar(["All", "Available", "Assigned", "Off duty", "Unfilled"])}
           <div className="cards">
             {drivers.map((v) => (
               <div className="box" key={v.id}>
@@ -829,15 +863,10 @@ export function Dashboards({
                   <span className="tile c3">
                     <Truck />
                   </span>
-                  <span className="chip">
-                    {v.run
-                      ? "Assigned"
-                      : v.available
-                        ? "Available"
-                        : "Off duty"}
-                  </span>
+                  <span className="chip">{status(v)}</span>
                 </div>
                 <h3>
+                  {v.username && v.username + " · "}
                   {v.id} · {v.vehicle}
                 </h3>
                 <p>
@@ -970,7 +999,12 @@ export function Dashboards({
           {d.stock
             .filter((s) => s.frozen)
             .map((s) => (
-              <p key={s.point}>{s.point} frozen · Recount required</p>
+              <p key={s.point}>
+                {s.point} frozen ·{" "}
+                {s.counted != null &&
+                  "Counted " + s.counted + " of " + s.expected + " · "}
+                Recount required
+              </p>
             ))}
         </div>
       )}

@@ -193,7 +193,7 @@ try {
   const st = (await read("stock?point=P1&sku=BLK")).items[0];
   assert.deepEqual([st.F, st.R], [10, 20]);
   await stock.getByLabel("Refresh").click();
-  await stock.getByText("10 free / 30 counted").waitFor();
+  await stock.getByText("10 free / 30 recorded").waitFor();
   await shot(
     stock,
     "Ten remain available. Twenty are held at Lotus. No blankets have left yet.",

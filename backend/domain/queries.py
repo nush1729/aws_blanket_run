@@ -83,7 +83,11 @@ def read(s, path, a, q, now):
                 k: pool(s, k, now) for k, n in s["needs"].items() if n["sku"] == sku
             },
             sites=[
-                {k: row[k] for k in ("name", "id", "zone", "opens", "closes")}
+                {
+                    k: row[k]
+                    for k in ("name", "id", "zone", "opens", "closes", "hub")
+                    if k in row
+                }
                 for row in s["sites"].values()
             ],
             free=sum(st["F"] for st in stocks if not st["frozen"]),
@@ -124,7 +128,9 @@ def read(s, path, a, q, now):
         limit = q.get("limit", "20")
         require(limit.isdigit() and 1 <= int(limit) <= 50, "LIMIT", 400)
         require("cursor" not in q, "INVALID_CURSOR", 400)
-        events = [e for e in s["events"] if "sku" not in q or e.get("sku") == sku]
+        events = [
+            e for e in s["events"] if "sku" not in q or e.get("sku") in (sku, "ALL")
+        ]
         return dict(items=events[: int(limit)], next=None)
     if path.startswith("commands/"):
         receipt = s["receipts"].get((a["sub"], path[9:]))

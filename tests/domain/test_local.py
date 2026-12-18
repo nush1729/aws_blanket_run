@@ -449,3 +449,33 @@ def test_stale_demo_refresh_only_when_empty():
         before = api.store["shift"]
         assert c.get("/v1/me", headers=headers).json()["data"]["shift"] == before
         assert api.store["stocks"]["P2~BLK"]["R"] == 8
+
+
+def test_return_breakdown_cannot_erase_custody():
+    path = run30()
+    send("V4", path + "cancel", dict(rv=2, reason="UNAVAILABLE"), status=409)
+    send("V4", path + "return-plan", dict(rv=2, reason="RECEIVER_CLOSED"))
+    assert api.store["needs"]["S1~BLK"]["G"] == 30
+    send("V4", path + "incident", dict(rv=3, reason="BREAKDOWN"))
+    send("P1", path + "return", dict(rv=4, qty=30, condition="GOOD"), status=409)
+    assert api.store["stocks"]["P1~BLK"]["C"] == 30
+    run = api.store["runs"][api.store["volunteers"]["V4"]["run"]]
+    assert (run["previousState"], run["state"], run["reason"]) == (
+        "RETURNING",
+        "INCIDENT",
+        "BREAKDOWN",
+    )
+
+
+def test_claim_against_shortage():
+    with ThreadPoolExecutor(2) as pool:
+        a = pool.submit(claim, status=None)
+        b = pool.submit(
+            send,
+            "P1",
+            "stock/freeze",
+            dict(sku="BLK", point="P1", sv=1, counted=0, reason="COUNT_MISMATCH"),
+            status=None,
+        )
+    assert (a.result().status_code, b.result().status_code) in {(201, 409), (409, 200)}
+    assert len(api.store["events"]) == 1
