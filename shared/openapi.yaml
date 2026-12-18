@@ -1,0 +1,3360 @@
+{
+  "components": {
+    "schemas": {
+      "Accept": {
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "pattern": "^S[1-5]$",
+            "title": "From",
+            "type": "string"
+          },
+          "nv": {
+            "minimum": 0,
+            "title": "Nv",
+            "type": "integer"
+          },
+          "qty": {
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Qty",
+            "type": "integer"
+          },
+          "routeRev": {
+            "minimum": 0,
+            "title": "Routerev",
+            "type": "integer"
+          },
+          "rv": {
+            "minimum": 0,
+            "title": "Rv",
+            "type": "integer"
+          },
+          "target": {
+            "pattern": "^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rv",
+          "routeRev",
+          "target",
+          "qty",
+          "nv",
+          "from"
+        ],
+        "title": "Accept",
+        "type": "object"
+      },
+      "Availability": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "vv": {
+            "minimum": 0,
+            "title": "Vv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "available",
+          "vv"
+        ],
+        "title": "Availability",
+        "type": "object"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "need": {
+            "pattern": "^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
+            "title": "Need",
+            "type": "string"
+          },
+          "nv": {
+            "minimum": 0,
+            "title": "Nv",
+            "type": "integer"
+          },
+          "point": {
+            "pattern": "^P[1-5]$",
+            "title": "Point",
+            "type": "string"
+          },
+          "qty": {
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Qty",
+            "type": "integer"
+          },
+          "sv": {
+            "minimum": 0,
+            "title": "Sv",
+            "type": "integer"
+          },
+          "vv": {
+            "minimum": 0,
+            "title": "Vv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "point",
+          "need",
+          "qty",
+          "sv",
+          "nv",
+          "vv"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "Decline": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "const": "SHIFT_END",
+            "title": "Reason",
+            "type": "string"
+          },
+          "routeRev": {
+            "minimum": 0,
+            "title": "Routerev",
+            "type": "integer"
+          },
+          "rv": {
+            "minimum": 0,
+            "title": "Rv",
+            "type": "integer"
+          },
+          "target": {
+            "pattern": "^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rv",
+          "routeRev",
+          "target",
+          "reason"
+        ],
+        "title": "Decline",
+        "type": "object"
+      },
+      "Delivery": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "maximum": 500,
+            "minimum": 0,
+            "title": "Actual",
+            "type": "integer"
+          },
+          "need": {
+            "pattern": "^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
+            "title": "Need",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "REFUSED",
+                  "INCOMPATIBLE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Reason"
+          },
+          "rv": {
+            "minimum": 0,
+            "title": "Rv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rv",
+          "actual",
+          "need"
+        ],
+        "title": "Delivery",
+        "type": "object"
+      },
+      "Detour": {
+        "properties": {
+          "extraMin": {
+            "type": "integer"
+          },
+          "nv": {
+            "type": "integer"
+          },
+          "qty": {
+            "type": "integer"
+          },
+          "routeRev": {
+            "type": "integer"
+          },
+          "rv": {
+            "type": "integer"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "qty",
+          "nv",
+          "rv",
+          "routeRev",
+          "extraMin"
+        ],
+        "type": "object"
+      },
+      "Edit": {
+        "additionalProperties": false,
+        "properties": {
+          "nv": {
+            "minimum": 0,
+            "title": "Nv",
+            "type": "integer"
+          },
+          "reason": {
+            "enum": [
+              "EXTERNAL_SUPPLY",
+              "RECONFIRM",
+              "UPDATED_COUNT"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "total": {
+            "maximum": 500,
+            "minimum": 0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "nv",
+          "reason"
+        ],
+        "title": "Edit",
+        "type": "object"
+      },
+      "Error": {
+        "properties": {
+          "error": {
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "retryable"
+            ],
+            "type": "object"
+          },
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/Offer"
+            },
+            "type": "array"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "serverTime": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requestId",
+          "serverTime",
+          "error"
+        ],
+        "type": "object"
+      },
+      "Freeze": {
+        "additionalProperties": false,
+        "properties": {
+          "point": {
+            "pattern": "^P[1-5]$",
+            "title": "Point",
+            "type": "string"
+          },
+          "reason": {
+            "const": "COUNT_MISMATCH",
+            "title": "Reason",
+            "type": "string"
+          },
+          "sku": {
+            "enum": [
+              "BLK",
+              "AD-M",
+              "AD-L",
+              "CH-8Y",
+              "CAP",
+              "SOCK-M",
+              "SOCK-L"
+            ],
+            "title": "Sku",
+            "type": "string"
+          },
+          "sv": {
+            "minimum": 0,
+            "title": "Sv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "point",
+          "sku",
+          "sv",
+          "reason"
+        ],
+        "title": "Freeze",
+        "type": "object"
+      },
+      "Intake": {
+        "additionalProperties": false,
+        "properties": {
+          "point": {
+            "pattern": "^P[1-5]$",
+            "title": "Point",
+            "type": "string"
+          },
+          "qty": {
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Qty",
+            "type": "integer"
+          },
+          "sku": {
+            "enum": [
+              "BLK",
+              "AD-M",
+              "AD-L",
+              "CH-8Y",
+              "CAP",
+              "SOCK-M",
+              "SOCK-L"
+            ],
+            "title": "Sku",
+            "type": "string"
+          },
+          "sv": {
+            "minimum": 0,
+            "title": "Sv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "point",
+          "sku",
+          "sv",
+          "qty"
+        ],
+        "title": "Intake",
+        "type": "object"
+      },
+      "Need": {
+        "additionalProperties": false,
+        "properties": {
+          "E": {
+            "enum": [
+              0,
+              0.6,
+              1
+            ],
+            "title": "E"
+          },
+          "V": {
+            "default": 0.5,
+            "maximum": 1,
+            "minimum": 0,
+            "title": "V",
+            "type": "number"
+          },
+          "site": {
+            "pattern": "^S[1-5]$",
+            "title": "Site",
+            "type": "string"
+          },
+          "sku": {
+            "enum": [
+              "BLK",
+              "AD-M",
+              "AD-L",
+              "CH-8Y",
+              "CAP",
+              "SOCK-M",
+              "SOCK-L"
+            ],
+            "title": "Sku",
+            "type": "string"
+          },
+          "total": {
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "site",
+          "sku",
+          "total",
+          "E"
+        ],
+        "title": "Need",
+        "type": "object"
+      },
+      "NeedRow": {
+        "properties": {
+          "B": {
+            "type": "integer"
+          },
+          "E": {
+            "type": "number"
+          },
+          "G": {
+            "type": "integer"
+          },
+          "H": {
+            "type": "integer"
+          },
+          "T": {
+            "type": "integer"
+          },
+          "U": {
+            "type": "number"
+          },
+          "V": {
+            "type": "number"
+          },
+          "Y": {
+            "type": "integer"
+          },
+          "confirmedAt": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "opened": {
+            "type": "integer"
+          },
+          "previousTotal": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "site": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "totalEditCount": {
+            "type": "integer"
+          },
+          "v": {
+            "type": "integer"
+          },
+          "zone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "site",
+          "sku",
+          "v",
+          "T",
+          "Y",
+          "H",
+          "B",
+          "G",
+          "U",
+          "stale",
+          "E",
+          "V",
+          "zone",
+          "opened",
+          "confirmedAt",
+          "totalEditCount",
+          "previousTotal"
+        ],
+        "type": "object"
+      },
+      "Offer": {
+        "properties": {
+          "U": {
+            "type": "number"
+          },
+          "approvedSlots": {
+            "type": "integer"
+          },
+          "finishAt": {
+            "type": "integer"
+          },
+          "max": {
+            "type": "integer"
+          },
+          "minutes": {
+            "type": "integer"
+          },
+          "need": {
+            "type": "string"
+          },
+          "nv": {
+            "type": "integer"
+          },
+          "plannedSlots": {
+            "type": "integer"
+          },
+          "point": {
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "steps": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "sv": {
+            "type": "integer"
+          },
+          "timeSource": {
+            "type": "string"
+          },
+          "vv": {
+            "type": "integer"
+          },
+          "zone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "point",
+          "need",
+          "max",
+          "nv",
+          "sv",
+          "vv",
+          "U",
+          "minutes",
+          "steps",
+          "plannedSlots",
+          "approvedSlots",
+          "finishAt",
+          "timeSource",
+          "reasons",
+          "zone"
+        ],
+        "type": "object"
+      },
+      "Pickup": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Actual",
+            "type": "integer"
+          },
+          "rv": {
+            "minimum": 0,
+            "title": "Rv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rv",
+          "actual"
+        ],
+        "title": "Pickup",
+        "type": "object"
+      },
+      "Reason": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "enum": [
+              "UNAVAILABLE",
+              "RECEIVER_CLOSED",
+              "BREAKDOWN",
+              "COUNT_MISMATCH",
+              "SHIFT_END"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "rv": {
+            "minimum": 0,
+            "title": "Rv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rv",
+          "reason"
+        ],
+        "title": "Reason",
+        "type": "object"
+      },
+      "Return": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "enum": [
+              "GOOD",
+              "DAMAGED"
+            ],
+            "title": "Condition",
+            "type": "string"
+          },
+          "qty": {
+            "maximum": 500,
+            "minimum": 1,
+            "title": "Qty",
+            "type": "integer"
+          },
+          "rv": {
+            "minimum": 0,
+            "title": "Rv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rv",
+          "qty",
+          "condition"
+        ],
+        "title": "Return",
+        "type": "object"
+      },
+      "Run": {
+        "additionalProperties": false,
+        "properties": {
+          "rv": {
+            "minimum": 0,
+            "title": "Rv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "rv"
+        ],
+        "title": "Run",
+        "type": "object"
+      },
+      "RunView": {
+        "properties": {
+          "anchor": {
+            "type": "string"
+          },
+          "c": {
+            "type": "integer"
+          },
+          "expiry": {
+            "type": "integer"
+          },
+          "held": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "legs": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "point": {
+            "type": "string"
+          },
+          "received": {
+            "type": "integer"
+          },
+          "returnDue": {
+            "type": "integer"
+          },
+          "returned": {
+            "type": "integer"
+          },
+          "routeRev": {
+            "type": "integer"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "u": {
+            "type": "integer"
+          },
+          "v": {
+            "type": "integer"
+          },
+          "visited": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "point",
+          "sku",
+          "v",
+          "legs"
+        ],
+        "type": "object"
+      },
+      "Stock": {
+        "properties": {
+          "C": {
+            "type": "integer"
+          },
+          "D": {
+            "type": "integer"
+          },
+          "F": {
+            "type": "integer"
+          },
+          "I": {
+            "type": "integer"
+          },
+          "J": {
+            "type": "integer"
+          },
+          "L": {
+            "type": "integer"
+          },
+          "Q": {
+            "type": "integer"
+          },
+          "R": {
+            "type": "integer"
+          },
+          "frozen": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "point": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "v": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "point",
+          "sku",
+          "v",
+          "I",
+          "J",
+          "L",
+          "F",
+          "R",
+          "C",
+          "D",
+          "Q",
+          "frozen"
+        ],
+        "type": "object"
+      },
+      "Zone": {
+        "properties": {
+          "activeRuns": {
+            "type": "integer"
+          },
+          "held": {
+            "type": "integer"
+          },
+          "onboardAssigned": {
+            "type": "integer"
+          },
+          "open": {
+            "type": "integer"
+          },
+          "received": {
+            "type": "integer"
+          },
+          "reportedNeeds": {
+            "type": "integer"
+          },
+          "staleCount": {
+            "type": "integer"
+          },
+          "target": {
+            "type": "integer"
+          },
+          "zone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "zone",
+          "target",
+          "received",
+          "held",
+          "onboardAssigned",
+          "open",
+          "reportedNeeds",
+          "activeRuns",
+          "staleCount"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "accessToken": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "A any scoped user, C coordinator, S shelter, P collection point, V volunteer. Epoch seconds. Integer quantities. JSON only, at most 8192 bytes.",
+    "title": "Blanket Run",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/collection-points": {
+      "get": {
+        "description": "Scoped roles A",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "zone",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "zone": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "zone"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET collection-points"
+      }
+    },
+    "/commands/{key}": {
+      "get": {
+        "description": "Scoped roles A",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "committed": {
+                          "type": "boolean"
+                        },
+                        "result": {
+                          "type": "object"
+                        },
+                        "status": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "committed",
+                        "status",
+                        "result"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET commands/{key}"
+      }
+    },
+    "/dashboard": {
+      "get": {
+        "description": "Scoped roles C",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sku",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "poolNeed",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "properties": {
+                            "carried": {
+                              "type": "integer"
+                            },
+                            "fleet": {
+                              "items": {
+                                "properties": {
+                                  "available": {
+                                    "type": "boolean"
+                                  },
+                                  "end": {
+                                    "type": "integer"
+                                  },
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "offers": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/Offer"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "point": {
+                                    "type": "string"
+                                  },
+                                  "slots": {
+                                    "type": "integer"
+                                  },
+                                  "v": {
+                                    "type": "integer"
+                                  },
+                                  "vehicle": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "vehicle",
+                                  "point",
+                                  "available",
+                                  "slots",
+                                  "end",
+                                  "v",
+                                  "offers"
+                                ],
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "free": {
+                              "type": "integer"
+                            },
+                            "incidents": {
+                              "type": "integer"
+                            },
+                            "pools": {
+                              "type": "object"
+                            },
+                            "received": {
+                              "type": "integer"
+                            },
+                            "reserved": {
+                              "type": "integer"
+                            },
+                            "sites": {
+                              "items": {
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "sku": {
+                              "type": "string"
+                            },
+                            "unassigned": {
+                              "type": "integer"
+                            },
+                            "zones": {
+                              "items": {
+                                "$ref": "#/components/schemas/Zone"
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "sku",
+                            "free",
+                            "reserved",
+                            "carried",
+                            "received",
+                            "unassigned",
+                            "incidents",
+                            "zones",
+                            "fleet",
+                            "pools",
+                            "sites"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "proposed": {
+                              "items": {
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "remaining": {
+                              "type": "integer"
+                            },
+                            "reservedByPreview": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "proposed",
+                            "remaining",
+                            "reservedByPreview"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET dashboard"
+      }
+    },
+    "/events": {
+      "get": {
+        "description": "Scoped roles C",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sku",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {
+                            "properties": {
+                              "actor": {
+                                "type": "string"
+                              },
+                              "at": {
+                                "type": "integer"
+                              },
+                              "body": {
+                                "type": "object"
+                              },
+                              "type": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "at",
+                              "actor",
+                              "body"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET events"
+      }
+    },
+    "/me": {
+      "get": {
+        "description": "Scoped roles A",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "COORD",
+                            "POINT",
+                            "SHELTER",
+                            "VOL"
+                          ]
+                        },
+                        "scope": {
+                          "type": "string"
+                        },
+                        "shift": {
+                          "type": "string"
+                        },
+                        "subject": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "role",
+                        "scope",
+                        "shift",
+                        "subject"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET me"
+      }
+    },
+    "/needs": {
+      "get": {
+        "description": "Scoped roles CS",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "site",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sku",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {
+                            "$ref": "#/components/schemas/NeedRow"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET needs"
+      },
+      "post": {
+        "description": "Scoped roles S",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Need"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "G": {
+                          "type": "integer"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "v": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "G",
+                        "v"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST needs"
+      }
+    },
+    "/needs/{id}": {
+      "patch": {
+        "description": "Scoped roles S",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Edit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "T": {
+                          "type": "integer"
+                        },
+                        "detached": {
+                          "type": "integer"
+                        },
+                        "v": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "T",
+                        "detached",
+                        "v"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "PATCH needs/{id}"
+      }
+    },
+    "/runs": {
+      "get": {
+        "description": "Scoped roles A",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sku",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {
+                            "$ref": "#/components/schemas/RunView"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET runs"
+      }
+    },
+    "/runs/claim": {
+      "post": {
+        "description": "Scoped roles V",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Claim"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/claim"
+      }
+    },
+    "/runs/{id}": {
+      "get": {
+        "description": "Scoped roles A",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/RunView"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET runs/{id}"
+      }
+    },
+    "/runs/{id}/accept-route": {
+      "post": {
+        "description": "Scoped roles V",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Accept"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/{id}/accept-route"
+      }
+    },
+    "/runs/{id}/cancel": {
+      "post": {
+        "description": "Scoped roles VC",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/{id}/cancel"
+      }
+    },
+    "/runs/{id}/decline-route": {
+      "post": {
+        "description": "Scoped roles V",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decline"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/{id}/decline-route"
+      }
+    },
+    "/runs/{id}/deliver": {
+      "post": {
+        "description": "Scoped roles S",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Delivery"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/{id}/deliver"
+      }
+    },
+    "/runs/{id}/expire": {
+      "post": {
+        "description": "Scoped roles C",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Run"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/{id}/expire"
+      }
+    },
+    "/runs/{id}/incident": {
+      "post": {
+        "description": "Scoped roles A",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/{id}/incident"
+      }
+    },
+    "/runs/{id}/pickup": {
+      "post": {
+        "description": "Scoped roles P",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pickup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/{id}/pickup"
+      }
+    },
+    "/runs/{id}/replan": {
+      "get": {
+        "description": "Scoped roles V",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "offers": {
+                          "items": {
+                            "$ref": "#/components/schemas/Detour"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "offers"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET runs/{id}/replan"
+      }
+    },
+    "/runs/{id}/return": {
+      "post": {
+        "description": "Scoped roles P",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Return"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/{id}/return"
+      }
+    },
+    "/runs/{id}/return-plan": {
+      "post": {
+        "description": "Scoped roles V",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "run": {
+                          "type": "string"
+                        },
+                        "rv": {
+                          "type": "integer"
+                        },
+                        "state": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "run",
+                        "state",
+                        "rv"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST runs/{id}/return-plan"
+      }
+    },
+    "/shelters": {
+      "get": {
+        "description": "Scoped roles A",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "zone",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "zone": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "zone"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET shelters"
+      }
+    },
+    "/stock": {
+      "get": {
+        "description": "Scoped roles CP",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "point",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sku",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "items": {
+                          "items": {
+                            "$ref": "#/components/schemas/Stock"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "items"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET stock"
+      },
+      "post": {
+        "description": "Scoped roles P",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Intake"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Stock"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Stock"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST stock"
+      }
+    },
+    "/stock/freeze": {
+      "post": {
+        "description": "Scoped roles PC",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Freeze"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Stock"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST stock/freeze"
+      }
+    },
+    "/volunteers/assignments": {
+      "get": {
+        "description": "Scoped roles V",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sku",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "offers": {
+                          "items": {
+                            "$ref": "#/components/schemas/Offer"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "offers"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "GET volunteers/assignments"
+      }
+    },
+    "/volunteers/me": {
+      "patch": {
+        "description": "Scoped roles V",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Availability"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "available": {
+                          "type": "boolean"
+                        },
+                        "v": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "available",
+                        "v"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "PATCH volunteers/me"
+      }
+    }
+  },
+  "security": [
+    {
+      "accessToken": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "/v1"
+    }
+  ]
+}

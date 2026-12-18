@@ -1,0 +1,11 @@
+{
+  "apiBaseUrl":"https://api.example.invalid/v1",
+  "region":"replace-me",
+  "issuer":"https://issuer.example.invalid/pool",
+  "clientId":"replace-me",
+  "authDomain":"https://login.example.invalid",
+  "callbackUrl":"https://app.example.invalid/sign-in",
+  "logoutUrl":"https://app.example.invalid/",
+  "scope":"openid profile",
+  "initialShift":"T1"
+}

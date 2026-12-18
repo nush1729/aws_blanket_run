@@ -1,0 +1,247 @@
+{
+  "actor": {
+    "enabled": true,
+    "role": "VOL",
+    "scopeId": "V1",
+    "sub": "V1"
+  },
+  "command": {
+    "body": {
+      "need": "S1~BLK",
+      "nv": 1,
+      "point": "P1",
+      "qty": 20,
+      "sv": 1,
+      "vv": 1
+    },
+    "key": "653a46b8-2425-44e6-9c25-270ec1438921",
+    "method": "POST",
+    "path": "runs/claim",
+    "runId": "r1",
+    "shift": "T1"
+  },
+  "now": 1797517800,
+  "plan": {
+    "event": {
+      "actor": "V1",
+      "after": {
+        "S1~BLK": 20
+      },
+      "at": 1797517800,
+      "before": null,
+      "body": {
+        "need": "S1~BLK",
+        "nv": 1,
+        "point": "P1",
+        "qty": 20,
+        "sv": 1,
+        "vv": 1
+      },
+      "changes": [
+        {
+          "after": {
+            "C": 0,
+            "D": 0,
+            "F": 10,
+            "R": 20
+          },
+          "before": {
+            "C": 0,
+            "D": 0,
+            "F": 30,
+            "R": 0
+          },
+          "entity": "stocks",
+          "id": "P1~BLK",
+          "v": 2
+        },
+        {
+          "after": {
+            "T": 30
+          },
+          "before": {
+            "T": 30
+          },
+          "entity": "needs",
+          "id": "S1~BLK",
+          "v": 2
+        },
+        {
+          "after": {},
+          "before": {},
+          "entity": "volunteers",
+          "id": "V1",
+          "v": 2
+        },
+        {
+          "after": {
+            "c": 0,
+            "legs": {
+              "S1~BLK": 20
+            },
+            "state": "CLAIMED",
+            "u": 0
+          },
+          "before": {},
+          "entity": "runs",
+          "id": "r1",
+          "v": 1
+        }
+      ],
+      "routeRev": 1,
+      "run": "r1",
+      "type": "CLAIM"
+    },
+    "expected": [
+      {
+        "entity": "sites",
+        "id": "P1",
+        "v": 1
+      },
+      {
+        "entity": "sites",
+        "id": "S1",
+        "v": 1
+      },
+      {
+        "entity": "stocks",
+        "id": "P1~BLK",
+        "v": 1
+      },
+      {
+        "entity": "needs",
+        "id": "S1~BLK",
+        "v": 1
+      },
+      {
+        "entity": "volunteers",
+        "id": "V1",
+        "v": 1
+      },
+      {
+        "entity": "runs",
+        "id": "r1",
+        "v": 0
+      }
+    ],
+    "result": {
+      "anchor": "S1",
+      "c": 0,
+      "created": 1797517800,
+      "expiry": 1797519600,
+      "free": 10,
+      "held": 20,
+      "id": "r1",
+      "legs": {
+        "S1~BLK": 20
+      },
+      "owner": "V1",
+      "picked": 0,
+      "point": "P1",
+      "received": 0,
+      "returnDue": 0,
+      "returned": 0,
+      "routeRev": 1,
+      "run": "r1",
+      "rv": 1,
+      "sku": "BLK",
+      "state": "CLAIMED",
+      "stock": "P1~BLK",
+      "u": 0,
+      "v": 1,
+      "visited": [
+        "S1~BLK"
+      ]
+    },
+    "status": 201,
+    "writes": [
+      {
+        "entity": "stocks",
+        "id": "P1~BLK",
+        "row": {
+          "C": 0,
+          "D": 0,
+          "F": 10,
+          "I": 30,
+          "J": 0,
+          "L": 0,
+          "Q": 0,
+          "R": 20,
+          "frozen": false,
+          "id": "P1~BLK",
+          "point": "P1",
+          "sku": "BLK",
+          "v": 2
+        }
+      },
+      {
+        "entity": "needs",
+        "id": "S1~BLK",
+        "row": {
+          "B": 0,
+          "E": 1,
+          "G": 10,
+          "H": 20,
+          "T": 30,
+          "V": 0.4,
+          "Y": 0,
+          "confirmedAt": 1797517800,
+          "id": "S1~BLK",
+          "links": {
+            "r1": 20
+          },
+          "opened": 1797496200,
+          "previousTotal": null,
+          "site": "S1",
+          "sku": "BLK",
+          "totalEditCount": 0,
+          "v": 2,
+          "zone": "Central"
+        }
+      },
+      {
+        "entity": "volunteers",
+        "id": "V1",
+        "row": {
+          "available": true,
+          "end": 1797525000,
+          "point": "P1",
+          "run": "r1",
+          "slots": 20,
+          "v": 2,
+          "vehicle": "Car"
+        }
+      },
+      {
+        "entity": "runs",
+        "id": "r1",
+        "row": {
+          "anchor": "S1",
+          "c": 0,
+          "created": 1797517800,
+          "expiry": 1797519600,
+          "held": 20,
+          "id": "r1",
+          "legs": {
+            "S1~BLK": 20
+          },
+          "owner": "V1",
+          "picked": 0,
+          "point": "P1",
+          "received": 0,
+          "returnDue": 0,
+          "returned": 0,
+          "routeRev": 1,
+          "sku": "BLK",
+          "state": "CLAIMED",
+          "stock": "P1~BLK",
+          "u": 0,
+          "v": 1,
+          "visited": [
+            "S1~BLK"
+          ]
+        }
+      }
+    ]
+  }
+}

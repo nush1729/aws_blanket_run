@@ -1,0 +1,40 @@
+{
+  "actors": {
+    "COORD": [
+      "C1"
+    ],
+    "POINT": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "SHELTER": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "VOL": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ]
+  },
+  "blankets": 82,
+  "demand": 98,
+  "epoch": 1797517800,
+  "scenarios": {
+    "area": "area",
+    "no-show": "expired",
+    "pool": "standard",
+    "race": "standard",
+    "reroute": "standard"
+  },
+  "shift": "T1"
+}

@@ -1,0 +1,1954 @@
+[
+  {
+    "method": "get",
+    "path": "/me",
+    "response": {
+      "data": {
+        "profile": {
+          "available": true,
+          "end": 1797525000,
+          "point": "P1",
+          "run": null,
+          "slots": 20,
+          "v": 1,
+          "vehicle": "Car"
+        },
+        "role": "VOL",
+        "scope": "V1",
+        "shift": "T1",
+        "subject": "V1"
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "200"
+  },
+  {
+    "method": "get",
+    "path": "/volunteers/assignments",
+    "response": {
+      "data": {
+        "offers": [
+          {
+            "U": 79.0,
+            "approvedSlots": 20,
+            "finishAt": 1797518880,
+            "fraction": 0.0,
+            "max": 20,
+            "minutes": 18,
+            "need": "S1~BLK",
+            "nv": 1,
+            "opened": 1797496200,
+            "plannedSlots": 20,
+            "point": "P1",
+            "reasons": [
+              "Outdoor",
+              "6 h waiting",
+              "30 open"
+            ],
+            "served": false,
+            "steps": [
+              {
+                "kind": "PICKUP",
+                "qty": 20,
+                "site": "P1"
+              },
+              {
+                "kind": "DROP",
+                "qty": 20,
+                "site": "S1"
+              }
+            ],
+            "sv": 1,
+            "timeSource": "SYNTHETIC",
+            "vv": 1,
+            "zone": "Central"
+          },
+          {
+            "U": 64.16666666666667,
+            "approvedSlots": 20,
+            "finishAt": 1797519720,
+            "fraction": 0.0,
+            "max": 15,
+            "minutes": 32,
+            "need": "S3~BLK",
+            "nv": 1,
+            "opened": 1797499800,
+            "plannedSlots": 15,
+            "point": "P1",
+            "reasons": [
+              "Partly sheltered",
+              "5 h waiting",
+              "15 open"
+            ],
+            "served": false,
+            "steps": [
+              {
+                "kind": "PICKUP",
+                "qty": 15,
+                "site": "P1"
+              },
+              {
+                "kind": "DROP",
+                "qty": 15,
+                "site": "S3"
+              }
+            ],
+            "sv": 1,
+            "timeSource": "SYNTHETIC",
+            "vv": 1,
+            "zone": "East"
+          },
+          {
+            "U": 64.58333333333333,
+            "approvedSlots": 20,
+            "finishAt": 1797519240,
+            "fraction": 0.0,
+            "max": 20,
+            "minutes": 24,
+            "need": "S2~BLK",
+            "nv": 1,
+            "opened": 1797503400,
+            "plannedSlots": 20,
+            "point": "P1",
+            "reasons": [
+              "Partly sheltered",
+              "4 h waiting",
+              "25 open"
+            ],
+            "served": false,
+            "steps": [
+              {
+                "kind": "PICKUP",
+                "qty": 20,
+                "site": "P1"
+              },
+              {
+                "kind": "DROP",
+                "qty": 20,
+                "site": "S2"
+              }
+            ],
+            "sv": 1,
+            "timeSource": "SYNTHETIC",
+            "vv": 1,
+            "zone": "Central"
+          }
+        ],
+        "reasons": {
+          "NO_ROUTE": 2
+        }
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "200"
+  },
+  {
+    "method": "get",
+    "path": "/dashboard",
+    "response": {
+      "data": {
+        "carried": 0,
+        "fleet": [
+          {
+            "available": true,
+            "end": 1797525000,
+            "id": "V1",
+            "offers": [
+              {
+                "U": 79.0,
+                "approvedSlots": 20,
+                "finishAt": 1797518880,
+                "fraction": 0.0,
+                "max": 20,
+                "minutes": 18,
+                "need": "S1~BLK",
+                "nv": 1,
+                "opened": 1797496200,
+                "plannedSlots": 20,
+                "point": "P1",
+                "reasons": [
+                  "Outdoor",
+                  "6 h waiting",
+                  "30 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 20,
+                    "site": "P1"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 20,
+                    "site": "S1"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              },
+              {
+                "U": 64.16666666666667,
+                "approvedSlots": 20,
+                "finishAt": 1797519720,
+                "fraction": 0.0,
+                "max": 15,
+                "minutes": 32,
+                "need": "S3~BLK",
+                "nv": 1,
+                "opened": 1797499800,
+                "plannedSlots": 15,
+                "point": "P1",
+                "reasons": [
+                  "Partly sheltered",
+                  "5 h waiting",
+                  "15 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 15,
+                    "site": "P1"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 15,
+                    "site": "S3"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "East"
+              },
+              {
+                "U": 64.58333333333333,
+                "approvedSlots": 20,
+                "finishAt": 1797519240,
+                "fraction": 0.0,
+                "max": 20,
+                "minutes": 24,
+                "need": "S2~BLK",
+                "nv": 1,
+                "opened": 1797503400,
+                "plannedSlots": 20,
+                "point": "P1",
+                "reasons": [
+                  "Partly sheltered",
+                  "4 h waiting",
+                  "25 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 20,
+                    "site": "P1"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 20,
+                    "site": "S2"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              }
+            ],
+            "point": "P1",
+            "run": null,
+            "slots": 20,
+            "v": 1,
+            "vehicle": "Car"
+          },
+          {
+            "available": true,
+            "end": 1797523200,
+            "id": "V2",
+            "offers": [
+              {
+                "U": 79.0,
+                "approvedSlots": 12,
+                "finishAt": 1797519120,
+                "fraction": 0.0,
+                "max": 12,
+                "minutes": 22,
+                "need": "S1~BLK",
+                "nv": 1,
+                "opened": 1797496200,
+                "plannedSlots": 12,
+                "point": "P2",
+                "reasons": [
+                  "Outdoor",
+                  "6 h waiting",
+                  "30 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 12,
+                    "site": "P2"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 12,
+                    "site": "S1"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              },
+              {
+                "U": 64.16666666666667,
+                "approvedSlots": 12,
+                "finishAt": 1797519420,
+                "fraction": 0.0,
+                "max": 12,
+                "minutes": 27,
+                "need": "S3~BLK",
+                "nv": 1,
+                "opened": 1797499800,
+                "plannedSlots": 12,
+                "point": "P2",
+                "reasons": [
+                  "Partly sheltered",
+                  "5 h waiting",
+                  "15 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 12,
+                    "site": "P2"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 12,
+                    "site": "S3"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "East"
+              },
+              {
+                "U": 64.58333333333333,
+                "approvedSlots": 12,
+                "finishAt": 1797518760,
+                "fraction": 0.0,
+                "max": 12,
+                "minutes": 16,
+                "need": "S2~BLK",
+                "nv": 1,
+                "opened": 1797503400,
+                "plannedSlots": 12,
+                "point": "P2",
+                "reasons": [
+                  "Partly sheltered",
+                  "4 h waiting",
+                  "25 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 12,
+                    "site": "P2"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 12,
+                    "site": "S2"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              }
+            ],
+            "point": "P2",
+            "run": null,
+            "slots": 12,
+            "v": 1,
+            "vehicle": "Compact"
+          },
+          {
+            "available": true,
+            "end": 1797525000,
+            "id": "V3",
+            "offers": [
+              {
+                "U": 79.0,
+                "approvedSlots": 15,
+                "finishAt": 1797519420,
+                "fraction": 0.0,
+                "max": 15,
+                "minutes": 27,
+                "need": "S1~BLK",
+                "nv": 1,
+                "opened": 1797496200,
+                "plannedSlots": 15,
+                "point": "P3",
+                "reasons": [
+                  "Outdoor",
+                  "6 h waiting",
+                  "30 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 15,
+                    "site": "P3"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 15,
+                    "site": "S1"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              },
+              {
+                "U": 64.16666666666667,
+                "approvedSlots": 15,
+                "finishAt": 1797518820,
+                "fraction": 0.0,
+                "max": 15,
+                "minutes": 17,
+                "need": "S3~BLK",
+                "nv": 1,
+                "opened": 1797499800,
+                "plannedSlots": 15,
+                "point": "P3",
+                "reasons": [
+                  "Partly sheltered",
+                  "5 h waiting",
+                  "15 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 15,
+                    "site": "P3"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 15,
+                    "site": "S3"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "East"
+              },
+              {
+                "U": 64.58333333333333,
+                "approvedSlots": 15,
+                "finishAt": 1797519000,
+                "fraction": 0.0,
+                "max": 15,
+                "minutes": 20,
+                "need": "S2~BLK",
+                "nv": 1,
+                "opened": 1797503400,
+                "plannedSlots": 15,
+                "point": "P3",
+                "reasons": [
+                  "Partly sheltered",
+                  "4 h waiting",
+                  "25 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 15,
+                    "site": "P3"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 15,
+                    "site": "S2"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              }
+            ],
+            "point": "P3",
+            "run": null,
+            "slots": 15,
+            "v": 1,
+            "vehicle": "Car"
+          },
+          {
+            "available": true,
+            "end": 1797528600,
+            "id": "V4",
+            "offers": [
+              {
+                "U": 79.0,
+                "approvedSlots": 30,
+                "finishAt": 1797518880,
+                "fraction": 0.0,
+                "max": 30,
+                "minutes": 18,
+                "need": "S1~BLK",
+                "nv": 1,
+                "opened": 1797496200,
+                "plannedSlots": 30,
+                "point": "P1",
+                "reasons": [
+                  "Outdoor",
+                  "6 h waiting",
+                  "30 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 30,
+                    "site": "P1"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 30,
+                    "site": "S1"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              },
+              {
+                "U": 64.16666666666667,
+                "approvedSlots": 30,
+                "finishAt": 1797519720,
+                "fraction": 0.0,
+                "max": 15,
+                "minutes": 32,
+                "need": "S3~BLK",
+                "nv": 1,
+                "opened": 1797499800,
+                "plannedSlots": 15,
+                "point": "P1",
+                "reasons": [
+                  "Partly sheltered",
+                  "5 h waiting",
+                  "15 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 15,
+                    "site": "P1"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 15,
+                    "site": "S3"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "East"
+              },
+              {
+                "U": 64.58333333333333,
+                "approvedSlots": 30,
+                "finishAt": 1797519240,
+                "fraction": 0.0,
+                "max": 25,
+                "minutes": 24,
+                "need": "S2~BLK",
+                "nv": 1,
+                "opened": 1797503400,
+                "plannedSlots": 25,
+                "point": "P1",
+                "reasons": [
+                  "Partly sheltered",
+                  "4 h waiting",
+                  "25 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 25,
+                    "site": "P1"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 25,
+                    "site": "S2"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              }
+            ],
+            "point": "P1",
+            "run": null,
+            "slots": 30,
+            "v": 1,
+            "vehicle": "Van"
+          },
+          {
+            "available": true,
+            "end": 1797521400,
+            "id": "V5",
+            "offers": [
+              {
+                "U": 80.16666666666666,
+                "approvedSlots": 3,
+                "finishAt": 1797518700,
+                "fraction": 0.0,
+                "max": 3,
+                "minutes": 15,
+                "need": "S5~BLK",
+                "nv": 1,
+                "opened": 1797489000,
+                "plannedSlots": 3,
+                "point": "P5",
+                "reasons": [
+                  "Outdoor",
+                  "8 h waiting",
+                  "10 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 3,
+                    "site": "P5"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 3,
+                    "site": "S5"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "West"
+              }
+            ],
+            "point": "P5",
+            "run": null,
+            "slots": 3,
+            "v": 1,
+            "vehicle": "Bike"
+          },
+          {
+            "available": true,
+            "end": 1797525000,
+            "id": "V6",
+            "offers": [
+              {
+                "U": 79.0,
+                "approvedSlots": 20,
+                "finishAt": 1797518880,
+                "fraction": 0.0,
+                "max": 20,
+                "minutes": 18,
+                "need": "S1~BLK",
+                "nv": 1,
+                "opened": 1797496200,
+                "plannedSlots": 20,
+                "point": "P1",
+                "reasons": [
+                  "Outdoor",
+                  "6 h waiting",
+                  "30 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 20,
+                    "site": "P1"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 20,
+                    "site": "S1"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              },
+              {
+                "U": 64.16666666666667,
+                "approvedSlots": 20,
+                "finishAt": 1797519720,
+                "fraction": 0.0,
+                "max": 15,
+                "minutes": 32,
+                "need": "S3~BLK",
+                "nv": 1,
+                "opened": 1797499800,
+                "plannedSlots": 15,
+                "point": "P1",
+                "reasons": [
+                  "Partly sheltered",
+                  "5 h waiting",
+                  "15 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 15,
+                    "site": "P1"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 15,
+                    "site": "S3"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "East"
+              },
+              {
+                "U": 64.58333333333333,
+                "approvedSlots": 20,
+                "finishAt": 1797519240,
+                "fraction": 0.0,
+                "max": 20,
+                "minutes": 24,
+                "need": "S2~BLK",
+                "nv": 1,
+                "opened": 1797503400,
+                "plannedSlots": 20,
+                "point": "P1",
+                "reasons": [
+                  "Partly sheltered",
+                  "4 h waiting",
+                  "25 open"
+                ],
+                "served": false,
+                "steps": [
+                  {
+                    "kind": "PICKUP",
+                    "qty": 20,
+                    "site": "P1"
+                  },
+                  {
+                    "kind": "DROP",
+                    "qty": 20,
+                    "site": "S2"
+                  }
+                ],
+                "sv": 1,
+                "timeSource": "SYNTHETIC",
+                "vv": 1,
+                "zone": "Central"
+              }
+            ],
+            "point": "P1",
+            "run": null,
+            "slots": 20,
+            "v": 1,
+            "vehicle": "Car"
+          }
+        ],
+        "free": 82,
+        "incidents": 0,
+        "pools": {
+          "S1~BLK": {
+            "proposed": [
+              {
+                "point": "P2",
+                "qty": 12,
+                "volunteer": "V2"
+              },
+              {
+                "point": "P3",
+                "qty": 15,
+                "volunteer": "V3"
+              },
+              {
+                "point": "P1",
+                "qty": 3,
+                "volunteer": "V1"
+              }
+            ],
+            "remaining": 0,
+            "reservedByPreview": 0
+          },
+          "S2~BLK": {
+            "proposed": [
+              {
+                "point": "P2",
+                "qty": 12,
+                "volunteer": "V2"
+              },
+              {
+                "point": "P3",
+                "qty": 13,
+                "volunteer": "V3"
+              }
+            ],
+            "remaining": 0,
+            "reservedByPreview": 0
+          },
+          "S3~BLK": {
+            "proposed": [
+              {
+                "point": "P2",
+                "qty": 12,
+                "volunteer": "V2"
+              },
+              {
+                "point": "P3",
+                "qty": 3,
+                "volunteer": "V3"
+              }
+            ],
+            "remaining": 0,
+            "reservedByPreview": 0
+          },
+          "S4~BLK": {
+            "proposed": [],
+            "remaining": 18,
+            "reservedByPreview": 0
+          },
+          "S5~BLK": {
+            "proposed": [
+              {
+                "point": "P5",
+                "qty": 3,
+                "volunteer": "V5"
+              }
+            ],
+            "remaining": 7,
+            "reservedByPreview": 0
+          }
+        },
+        "received": 0,
+        "reserved": 0,
+        "sites": [
+          {
+            "closes": 1797523200,
+            "id": "P1",
+            "name": "Lotus",
+            "opens": 1797514200,
+            "zone": "Central"
+          },
+          {
+            "closes": 1797523200,
+            "id": "P2",
+            "name": "Pine",
+            "opens": 1797514200,
+            "zone": "North"
+          },
+          {
+            "closes": 1797523200,
+            "id": "P3",
+            "name": "Cedar",
+            "opens": 1797514200,
+            "zone": "East"
+          },
+          {
+            "closes": 1797523200,
+            "id": "P4",
+            "name": "Neem",
+            "opens": 1797514200,
+            "zone": "South"
+          },
+          {
+            "closes": 1797523200,
+            "id": "P5",
+            "name": "Ash",
+            "opens": 1797514200,
+            "zone": "West"
+          },
+          {
+            "closes": 1797525000,
+            "id": "S1",
+            "name": "Dawn",
+            "opens": 1797496200,
+            "zone": "Central"
+          },
+          {
+            "closes": 1797525000,
+            "id": "S2",
+            "name": "Lake",
+            "opens": 1797503400,
+            "zone": "Central"
+          },
+          {
+            "closes": 1797525000,
+            "id": "S3",
+            "name": "Hill",
+            "opens": 1797499800,
+            "zone": "East"
+          },
+          {
+            "closes": 1797525000,
+            "id": "S4",
+            "name": "Reed",
+            "opens": 1797510600,
+            "zone": "South"
+          },
+          {
+            "closes": 1797525000,
+            "id": "S5",
+            "name": "Kite",
+            "opens": 1797489000,
+            "zone": "West"
+          }
+        ],
+        "sku": "BLK",
+        "unassigned": 0,
+        "zones": [
+          {
+            "activeRuns": 0,
+            "held": 0,
+            "onboardAssigned": 0,
+            "open": 55,
+            "received": 0,
+            "reportedNeeds": 2,
+            "sku": "BLK",
+            "staleCount": 0,
+            "target": 55,
+            "zone": "Central"
+          },
+          {
+            "activeRuns": 0,
+            "held": 0,
+            "onboardAssigned": 0,
+            "open": 15,
+            "received": 0,
+            "reportedNeeds": 1,
+            "sku": "BLK",
+            "staleCount": 0,
+            "target": 15,
+            "zone": "East"
+          },
+          {
+            "activeRuns": 0,
+            "held": 0,
+            "onboardAssigned": 0,
+            "open": 18,
+            "received": 0,
+            "reportedNeeds": 1,
+            "sku": "BLK",
+            "staleCount": 0,
+            "target": 18,
+            "zone": "South"
+          },
+          {
+            "activeRuns": 0,
+            "held": 0,
+            "onboardAssigned": 0,
+            "open": 10,
+            "received": 0,
+            "reportedNeeds": 1,
+            "sku": "BLK",
+            "staleCount": 0,
+            "target": 10,
+            "zone": "West"
+          },
+          {
+            "activeRuns": 0,
+            "held": 0,
+            "onboardAssigned": 0,
+            "open": 0,
+            "received": 0,
+            "reportedNeeds": 0,
+            "sku": "BLK",
+            "staleCount": 0,
+            "target": 0,
+            "zone": "North"
+          }
+        ]
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "200"
+  },
+  {
+    "method": "get",
+    "path": "/stock",
+    "response": {
+      "data": {
+        "items": [
+          {
+            "C": 0,
+            "D": 0,
+            "F": 30,
+            "I": 30,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P1~BLK",
+            "point": "P1",
+            "sku": "BLK",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 6,
+            "I": 6,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P1~AD-M",
+            "point": "P1",
+            "sku": "AD-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 2,
+            "I": 2,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P1~AD-L",
+            "point": "P1",
+            "sku": "AD-L",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P1~CH-8Y",
+            "point": "P1",
+            "sku": "CH-8Y",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P1~CAP",
+            "point": "P1",
+            "sku": "CAP",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P1~SOCK-M",
+            "point": "P1",
+            "sku": "SOCK-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P1~SOCK-L",
+            "point": "P1",
+            "sku": "SOCK-L",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 12,
+            "I": 12,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P2~BLK",
+            "point": "P2",
+            "sku": "BLK",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P2~AD-M",
+            "point": "P2",
+            "sku": "AD-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 4,
+            "I": 4,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P2~AD-L",
+            "point": "P2",
+            "sku": "AD-L",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 5,
+            "I": 5,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P2~CH-8Y",
+            "point": "P2",
+            "sku": "CH-8Y",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P2~CAP",
+            "point": "P2",
+            "sku": "CAP",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P2~SOCK-M",
+            "point": "P2",
+            "sku": "SOCK-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P2~SOCK-L",
+            "point": "P2",
+            "sku": "SOCK-L",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 15,
+            "I": 15,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P3~BLK",
+            "point": "P3",
+            "sku": "BLK",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 8,
+            "I": 8,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P3~AD-M",
+            "point": "P3",
+            "sku": "AD-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P3~AD-L",
+            "point": "P3",
+            "sku": "AD-L",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 3,
+            "I": 3,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P3~CH-8Y",
+            "point": "P3",
+            "sku": "CH-8Y",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P3~CAP",
+            "point": "P3",
+            "sku": "CAP",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P3~SOCK-M",
+            "point": "P3",
+            "sku": "SOCK-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P3~SOCK-L",
+            "point": "P3",
+            "sku": "SOCK-L",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 18,
+            "I": 18,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P4~BLK",
+            "point": "P4",
+            "sku": "BLK",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P4~AD-M",
+            "point": "P4",
+            "sku": "AD-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 9,
+            "I": 9,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P4~AD-L",
+            "point": "P4",
+            "sku": "AD-L",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 4,
+            "I": 4,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P4~CH-8Y",
+            "point": "P4",
+            "sku": "CH-8Y",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P4~CAP",
+            "point": "P4",
+            "sku": "CAP",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P4~SOCK-M",
+            "point": "P4",
+            "sku": "SOCK-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P4~SOCK-L",
+            "point": "P4",
+            "sku": "SOCK-L",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 7,
+            "I": 7,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P5~BLK",
+            "point": "P5",
+            "sku": "BLK",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 3,
+            "I": 3,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P5~AD-M",
+            "point": "P5",
+            "sku": "AD-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P5~AD-L",
+            "point": "P5",
+            "sku": "AD-L",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 8,
+            "I": 8,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P5~CH-8Y",
+            "point": "P5",
+            "sku": "CH-8Y",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P5~CAP",
+            "point": "P5",
+            "sku": "CAP",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P5~SOCK-M",
+            "point": "P5",
+            "sku": "SOCK-M",
+            "v": 1
+          },
+          {
+            "C": 0,
+            "D": 0,
+            "F": 0,
+            "I": 0,
+            "J": 0,
+            "L": 0,
+            "Q": 0,
+            "R": 0,
+            "frozen": false,
+            "id": "P5~SOCK-L",
+            "point": "P5",
+            "sku": "SOCK-L",
+            "v": 1
+          }
+        ]
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "200"
+  },
+  {
+    "method": "get",
+    "path": "/needs",
+    "response": {
+      "data": {
+        "items": [
+          {
+            "B": 0,
+            "E": 1,
+            "G": 6,
+            "H": 0,
+            "T": 6,
+            "U": 83.66666666666666,
+            "V": 0.6,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S5~CH-8Y",
+            "links": {},
+            "opened": 1797489000,
+            "previousTotal": null,
+            "site": "S5",
+            "sku": "CH-8Y",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "West"
+          },
+          {
+            "B": 0,
+            "E": 1,
+            "G": 10,
+            "H": 0,
+            "T": 10,
+            "U": 80.16666666666666,
+            "V": 0.6,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S5~BLK",
+            "links": {},
+            "opened": 1797489000,
+            "previousTotal": null,
+            "site": "S5",
+            "sku": "BLK",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "West"
+          },
+          {
+            "B": 0,
+            "E": 1,
+            "G": 30,
+            "H": 0,
+            "T": 30,
+            "U": 79.0,
+            "V": 0.4,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S1~BLK",
+            "links": {},
+            "opened": 1797496200,
+            "previousTotal": null,
+            "site": "S1",
+            "sku": "BLK",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "Central"
+          },
+          {
+            "B": 0,
+            "E": 1,
+            "G": 5,
+            "H": 0,
+            "T": 5,
+            "U": 76.5,
+            "V": 0.4,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S1~AD-M",
+            "links": {},
+            "opened": 1797496200,
+            "previousTotal": null,
+            "site": "S1",
+            "sku": "AD-M",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "Central"
+          },
+          {
+            "B": 0,
+            "E": 0.6,
+            "G": 25,
+            "H": 0,
+            "T": 25,
+            "U": 64.58333333333333,
+            "V": 0.5,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S2~BLK",
+            "links": {},
+            "opened": 1797503400,
+            "previousTotal": null,
+            "site": "S2",
+            "sku": "BLK",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "Central"
+          },
+          {
+            "B": 0,
+            "E": 0.6,
+            "G": 15,
+            "H": 0,
+            "T": 15,
+            "U": 64.16666666666667,
+            "V": 0.5,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S3~BLK",
+            "links": {},
+            "opened": 1797499800,
+            "previousTotal": null,
+            "site": "S3",
+            "sku": "BLK",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "East"
+          },
+          {
+            "B": 0,
+            "E": 0.6,
+            "G": 3,
+            "H": 0,
+            "T": 3,
+            "U": 63.41666666666667,
+            "V": 0.5,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S3~AD-L",
+            "links": {},
+            "opened": 1797499800,
+            "previousTotal": null,
+            "site": "S3",
+            "sku": "AD-L",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "East"
+          },
+          {
+            "B": 0,
+            "E": 0.6,
+            "G": 4,
+            "H": 0,
+            "T": 4,
+            "U": 62.33333333333333,
+            "V": 0.5,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S2~CH-8Y",
+            "links": {},
+            "opened": 1797503400,
+            "previousTotal": null,
+            "site": "S2",
+            "sku": "CH-8Y",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "Central"
+          },
+          {
+            "B": 0,
+            "E": 0,
+            "G": 7,
+            "H": 0,
+            "T": 7,
+            "U": 43.166666666666664,
+            "V": 0.2,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S4~AD-M",
+            "links": {},
+            "opened": 1797510600,
+            "previousTotal": null,
+            "site": "S4",
+            "sku": "AD-M",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "South"
+          },
+          {
+            "B": 0,
+            "E": 0,
+            "G": 18,
+            "H": 0,
+            "T": 18,
+            "U": 40.666666666666664,
+            "V": 0.2,
+            "Y": 0,
+            "confirmedAt": 1797517800,
+            "id": "S4~BLK",
+            "links": {},
+            "opened": 1797510600,
+            "previousTotal": null,
+            "site": "S4",
+            "sku": "BLK",
+            "stale": false,
+            "totalEditCount": 0,
+            "v": 1,
+            "zone": "South"
+          }
+        ]
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "200"
+  },
+  {
+    "method": "get",
+    "path": "/runs",
+    "response": {
+      "data": {
+        "items": []
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "200"
+  },
+  {
+    "method": "get",
+    "path": "/events",
+    "response": {
+      "data": {
+        "items": [],
+        "next": null
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "200"
+  },
+  {
+    "method": "get",
+    "path": "/collection-points",
+    "response": {
+      "data": {
+        "items": [
+          {
+            "closes": 1797523200,
+            "id": "P1",
+            "name": "Lotus",
+            "opens": 1797514200,
+            "zone": "Central"
+          },
+          {
+            "closes": 1797523200,
+            "id": "P2",
+            "name": "Pine",
+            "opens": 1797514200,
+            "zone": "North"
+          },
+          {
+            "closes": 1797523200,
+            "id": "P3",
+            "name": "Cedar",
+            "opens": 1797514200,
+            "zone": "East"
+          },
+          {
+            "closes": 1797523200,
+            "id": "P4",
+            "name": "Neem",
+            "opens": 1797514200,
+            "zone": "South"
+          },
+          {
+            "closes": 1797523200,
+            "id": "P5",
+            "name": "Ash",
+            "opens": 1797514200,
+            "zone": "West"
+          }
+        ]
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "200"
+  },
+  {
+    "method": "get",
+    "path": "/shelters",
+    "response": {
+      "data": {
+        "items": [
+          {
+            "closes": 1797525000,
+            "id": "S1",
+            "name": "Dawn",
+            "opens": 1797496200,
+            "zone": "Central"
+          },
+          {
+            "closes": 1797525000,
+            "id": "S2",
+            "name": "Lake",
+            "opens": 1797503400,
+            "zone": "Central"
+          },
+          {
+            "closes": 1797525000,
+            "id": "S3",
+            "name": "Hill",
+            "opens": 1797499800,
+            "zone": "East"
+          },
+          {
+            "closes": 1797525000,
+            "id": "S4",
+            "name": "Reed",
+            "opens": 1797510600,
+            "zone": "South"
+          },
+          {
+            "closes": 1797525000,
+            "id": "S5",
+            "name": "Kite",
+            "opens": 1797489000,
+            "zone": "West"
+          }
+        ]
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "200"
+  },
+  {
+    "body": {
+      "need": "S1~BLK",
+      "nv": 1,
+      "point": "P1",
+      "qty": 20,
+      "sv": 1,
+      "vv": 1
+    },
+    "method": "post",
+    "path": "/runs/claim",
+    "response": {
+      "data": {
+        "anchor": "S1",
+        "c": 0,
+        "created": 1797517800,
+        "expiry": 1797519600,
+        "free": 10,
+        "held": 20,
+        "id": "r1",
+        "legs": {
+          "S1~BLK": 20
+        },
+        "owner": "V1",
+        "picked": 0,
+        "point": "P1",
+        "received": 0,
+        "returnDue": 0,
+        "returned": 0,
+        "routeRev": 1,
+        "run": "r1",
+        "rv": 1,
+        "sku": "BLK",
+        "state": "CLAIMED",
+        "stock": "P1~BLK",
+        "u": 0,
+        "v": 1,
+        "visited": [
+          "S1~BLK"
+        ]
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "201"
+  },
+  {
+    "body": {
+      "need": "S1~BLK",
+      "nv": 1,
+      "point": "P1",
+      "qty": 20,
+      "sv": 1,
+      "vv": 1
+    },
+    "method": "post",
+    "path": "/runs/claim",
+    "response": {
+      "error": {
+        "code": "STOCK_CHANGED",
+        "message": "Review new quantity",
+        "retryable": false
+      },
+      "requestId": "example",
+      "serverTime": 1797517800
+    },
+    "status": "409"
+  }
+]
