@@ -101,7 +101,7 @@ async function shot(p, caption, duration, other) {
     viewport: { width: 1280, height: 900 },
   });
   await frame.setContent(
-    '<style>body{margin:0;background:#102e38;color:white;font:24px system-ui}main{display:flex;height:780px}img{min-width:0;flex:1}footer{padding:14px 38px}small{display:block;color:#80dfcb;letter-spacing:2px;font-size:15px;margin-bottom:6px}</style><main><img src="' +
+    '<style>body{margin:0;background:#342015;color:white;font:24px system-ui}main{display:flex;height:780px}img{min-width:0;flex:1}footer{padding:14px 38px}small{display:block;color:#ffdf83;letter-spacing:2px;font-size:15px;margin-bottom:6px}</style><main><img src="' +
       (await src(p)) +
       '">' +
       (other ? '<img src="' + (await src(other)) + '">' : "") +

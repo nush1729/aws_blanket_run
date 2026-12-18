@@ -583,3 +583,77 @@ def test_recount_protects_reservations():
     send("P1", "stock/recount", dict(base, sv=5))
     send("C1", "stock/reconcile", dict(approve, sv=6))
     assert api.store["stocks"]["P1~BLK"]["F"] == 10
+
+
+def test_delayed_retry_same_receipt(monkeypatch):
+    from types import SimpleNamespace
+
+    now = int(time.time())
+    key = str(uuid4())
+    first = claim(key=key, status=201).json()["data"]
+    for elapsed in [1, 2, 3, 4, 601]:
+        monkeypatch.setattr(api, "time", SimpleNamespace(time=lambda: now + elapsed))
+        assert claim(key=key, status=201).json()["data"] == first
+    claim(q=10, key=key, status=409)
+    assert len(api.store["events"]) == len(api.store["receipts"]) == 1
+
+
+def test_expiry_restores_coverage_with_unknown_zone(monkeypatch):
+    from types import SimpleNamespace
+
+    actor = dict(role="COORD", scopeId="C1", enabled=True)
+    rid = claim("V1", 20, status=201).json()["data"]["run"]
+    api.store["sites"]["P2"]["zone"] = "Unreported"
+
+    def dashboard():
+        return {
+            z["zone"]: z
+            for z in api.read(api.store, "dashboard", actor, {}, int(api.time.time()))[
+                "zones"
+            ]
+        }
+
+    before = dashboard()
+    assert before["Central"]["held"] == 20 and before["Central"]["received"] == 0
+    monkeypatch.setattr(
+        api, "time", SimpleNamespace(time=lambda: api.store["runs"][rid]["expiry"])
+    )
+    send("C1", f"runs/{rid}/expire", dict(rv=1))
+    after = dashboard()
+    assert after["Central"]["held"] == after["Central"]["received"] == 0
+    assert (
+        before["Unreported"]["reportedNeeds"]
+        == after["Unreported"]["reportedNeeds"]
+        == 0
+    )
+
+
+def test_withdraw_after_pool_preview():
+    actor = dict(role="COORD", scopeId="C1", enabled=True)
+
+    def preview():
+        return api.read(
+            api.store, "dashboard", actor, dict(poolNeed="S2~BLK"), int(time.time())
+        )
+
+    assert [p["volunteer"] for p in preview()["proposed"]] == ["V2", "V3"]
+    assert not api.store["events"]
+    with TestClient(api.app) as c:
+        response = c.patch(
+            "/v1/volunteers/me",
+            json=dict(available=False, vv=1),
+            headers={
+                "X-Shift-Id": api.store["shift"],
+                "X-Demo-Actor": "V3",
+                "Idempotency-Key": str(uuid4()),
+            },
+        )
+        assert response.status_code == 200
+    assert all(p["volunteer"] != "V3" for p in preview()["proposed"])
+    send(
+        "V2",
+        "runs/claim",
+        dict(need="S2~BLK", point="P2", qty=12, sv=1, nv=1, vv=1),
+        status=201,
+    )
+    assert api.store["needs"]["S2~BLK"]["G"] == 13 and len(api.store["runs"]) == 1

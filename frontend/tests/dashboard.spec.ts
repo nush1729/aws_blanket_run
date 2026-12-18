@@ -69,6 +69,7 @@ test("200 percent CSS zoom keeps header and shift in view", async ({
     "/history",
     "/",
     "/about",
+    "/contact",
     "/sign-in",
     "/sign-up",
   ]) {

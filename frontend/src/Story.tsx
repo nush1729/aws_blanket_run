@@ -226,12 +226,16 @@ export function About() {
       <Link className="btn outline" to="/demo">
         Try the 30-to-10 scenario <ArrowRight />
       </Link>
+      <Link className="contactLink" to="/contact">
+        Contact us <ArrowRight size={18} />
+      </Link>
       <section id="credits">
         <h3>Photography and context</h3>
         <p>
           These independent photographs illustrate winter relief and public
           spaces in India. The people and organisations shown are not presented
-          as participants or endorsers. All dashboard data is synthetic.
+          as participants or endorsers. Demo counts are illustrative.
+          Coordinators can add public facility locations.
         </p>
         {scenes.map((s) => (
           <a

@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g stroke-linejoin="round" stroke-linecap="round"><path d="M5 23v10l18 10 20-11V21" fill="#3c2316" stroke="#3c2316" stroke-width="5"/><path d="M5 23l18 10 20-11" stroke="white" stroke-width="3" fill="none"/><path d="M5 15L24 5l19 10-20 11Z" fill="#d77a19" stroke="#d77a19" stroke-width="5"/><path d="M24 21Q10 13 18 11q3-1 6 2 3-3 6-2 8 2-6 10" fill="white"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Blanket Run</title>
+  <g stroke="#df781b" stroke-width="3.6" stroke-linecap="round">
+    <path d="M32 4v5M17.6 8.1l2.8 4.4M46.4 8.1l-2.8 4.4M7 18.4l4.4 2.4M57 18.4l-4.4 2.4"/>
+  </g>
+  <circle cx="32" cy="27" r="13.5" fill="#ffbc36"/>
+  <path d="M3 27Q20 23 40 43L27 56Q2 45 3 27Z" fill="#d96123"/>
+  <path d="M61 27C41 21 28 44 16 48L30 59Q32 60.5 34 59C48 51 62 42 61 27Z" fill="#462312"/>
+  <path d="M17 49C31 44 40 24 61 26" stroke="#fff4d4" stroke-width="3.3" stroke-linecap="round"/>
+  <path d="M29 51Q48 34 55 34" stroke="#ffda80" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 4"/>
+</svg>

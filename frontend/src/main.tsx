@@ -42,13 +42,17 @@ import "@fontsource-variable/manrope/wght.css";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "./style.css";
 import "./winter.css";
+import "./brand.css";
+const Contact = lazy(() => import("./Contact"));
 import { Story, About } from "./Story";
 const Workspace = lazy(() => import("./Workspace"));
 function Brand() {
   return (
-    <Link className="brand" to="/">
-      <img src="/logo.svg" alt="" width="40" />
-      Blanket Run
+    <Link className="brand" to="/" aria-label="Blanket Run home">
+      <img src="/logo.svg" alt="" width="48" height="48" />
+      <span>
+        Blanket <em>Run</em>
+      </span>
     </Link>
   );
 }
@@ -57,6 +61,19 @@ function Header() {
     localStorage.theme ? localStorage.theme === "dark" : false,
   );
   const [menu, setMenu] = useState(false);
+  const reduced = useReducedMotion();
+  useEffect(() => {
+    if (!menu) return;
+    const close = (event: Event) => {
+      if (!(event.target as Element)?.closest?.("header")) setMenu(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("focusin", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("focusin", close);
+    };
+  }, [menu]);
   const [signed, setSigned] = useState(false);
   useEffect(() => {
     const change = (event: Event) =>
@@ -82,15 +99,24 @@ function Header() {
   return (
     <header
       onKeyDown={(e) => {
-        if (e.key === "Escape") setMenu(false);
+        if (menu && e.key === "Escape") {
+          setMenu(false);
+          e.currentTarget
+            .querySelector<HTMLButtonElement>(".hamburger")
+            ?.focus();
+        }
       }}
     >
       <div className="wrap flex items-center justify-between">
         <Brand />
         <motion.nav
+          id="primary"
+          aria-label="Main navigation"
           initial={false}
           animate={
-            menu ? { opacity: [0, 1], y: [-8, 0] } : { opacity: 1, y: 0 }
+            menu && !reduced
+              ? { opacity: [0, 1], y: [-8, 0] }
+              : { opacity: 1, y: 0 }
           }
           className={menu ? "open" : ""}
         >
@@ -103,9 +129,19 @@ function Header() {
           >
             Home
           </NavLink>
-          <Link to="/#how">How it works</Link>
+          <Link
+            className={
+              location.pathname === "/" && location.hash === "#how"
+                ? "active"
+                : ""
+            }
+            to="/#how"
+          >
+            How it works
+          </Link>
           <NavLink to="/dashboards">Dashboards</NavLink>
           <NavLink to="/about">About</NavLink>
+          <NavLink to="/contact">Contact us</NavLink>
           {!signed && (
             <Link className="mobileJoin" to="/sign-up">
               Create account
@@ -139,9 +175,18 @@ function Header() {
           )}
           <button
             aria-label="Navigation"
+            aria-controls="primary"
             aria-expanded={menu}
             className="hamburger icon"
-            onClick={() => setMenu(!menu)}
+            onClick={(e) => {
+              if (!menu && e.detail === 0)
+                requestAnimationFrame(() =>
+                  document
+                    .querySelector<HTMLAnchorElement>("#primary.open a")
+                    ?.focus(),
+                );
+              setMenu(!menu);
+            }}
           >
             {menu ? <X /> : <Menu />}
           </button>
@@ -305,6 +350,7 @@ function Home() {
         <div className="wrap flex justify-between items-center flex-wrap gap-4">
           <Brand />
           <Link to="/about#credits">Photo credits</Link>
+          <Link to="/contact">Contact us</Link>
           <small>Winter relief simulation · Synthetic data only</small>
         </div>
       </footer>
@@ -540,6 +586,7 @@ function App() {
             <Routes location={loc}>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="/demo" element={<Demo />} />
               <Route path="*" element={<Workspace />} />
             </Routes>
