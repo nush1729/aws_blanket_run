@@ -4,4 +4,4 @@ Use the logical maps in [standard.json](../fixtures/standard.json), [claim plan]
 
 v1.2 · The local points table stores both kinds by organisation and scoped ID. A mapped row uses a null parent hub and a joined mapped record with zone, lat and lng. Write both in one SQLite transaction. Restore by numeric ID order. Frozen stock carries optional counted, expected, recount and recountVersion. Approval clears them and increments J or L for gains or losses. [Cloud requirements](MAPPED_SITES.md).
 
-UI update a342e1c · Public /contact prepares a local demo draft. No change to the v1.2 contract, site data or AWS storage.
+[Ember f665583](BRAND.md) · The display name has no effect on table names, tenant keys or stored balances. Contact drafts stay local.

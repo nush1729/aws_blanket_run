@@ -27,3 +27,6 @@ v1.2 · Direct-distance travel estimates for mapped pairs only. Verified recount
 <!-- 3289d412-b7e8-5d34-a3dd-1eeb0334e8f1 -->
 
 a342e1c · Added regression checks for R4, R19 and R20. No change to the domain contract.
+<!-- f5fe4cf5-61ac-50b0-a6b7-79d801e6ca5f -->
+
+Ember · Client branding in f665583 preserves the v1.2 schema, balance rules and tenant mappings. See [API contracts](API_CONTRACTS.md).

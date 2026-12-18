@@ -9,3 +9,5 @@
 * **Maps** · Public sites only. No site editing, address lookup, road-time guarantee or live traffic. Mapped sites use two-hour training windows. Directions share coordinates with Google Maps on click. Tile outages leave numeric entry available. No physical GPS or field route verification. See [routing assumptions](MAPPED_SITES.md).
 
 * **Demo contact** · The reserved example inbox never receives mail. Opening a draft depends on the device’s email app. Copy and manual selection are available. Operational reports belong in My run.
+
+[Ember brand revision](BRAND.md) · The client branding and demo contact address have changed. Existing AWS configuration names and the v1.2 schema stay unchanged.

@@ -10,3 +10,5 @@
 18 December · 3df2e5a implemented [mapped registration and reconciliation](MAPPED_SITES.md). The private mobile test isolates its site directory from the synthetic scenarios. The hosted package excludes local role switching.
 
 18 December · a342e1c introduced the sunrise and stitched blanket mark, matching app icons, animated navigation and a public [Contact Us page](contact1366.png). Drafts remain client-side. Added local retry, expiry and withdrawal checks.
+
+18 December · f665583 adopted Ember and “Keep the warmth going.” The [theme guide](BRAND.md) records the warmer palette, new flame mark and refreshed icons. Service paths and storage contracts are unchanged.

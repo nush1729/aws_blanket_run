@@ -1,10 +1,77 @@
-# Blanket Run
+<div align="center">
+  <img src="frontend/public/logo.svg" width="88" alt="Ember flame and stitched blanket">
+  <h1>Ember</h1>
+  <strong>Keep the warmth going.</strong>
+  <p>Plan a winter relief run, adapt when needs change, and account for every blanket.</p>
 
-Coordinate donated winter supplies from pickup to confirmed receipt. The [web app](http://127.0.0.1:5173/) includes a mobile layout and installable web manifest. This is a local training release. The seeded demo uses fictional sites. Coordinators can register public facility coordinates separately. Training counts and travel times are illustrative.
+  <a href="#start-locally">Quick start</a> ·
+  <a href="demo/ember.mp4">Watch the 2m 45s demo</a> ·
+  <a href="#follow-a-delivery">Delivery flow</a> ·
+  <a href="docs/DEVELOPER_2_HANDOFF.md">AWS integration</a>
+</div>
 
-![Blanket Run homepage](docs/home1366.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark1366.png">
+  <img src="docs/home1366.png" width="100%" alt="Ember winter relief homepage">
+</picture>
+
+## Follow a delivery
+
+A volunteer leaves Lotus with **30 blankets**. On the way, Dawn shelter updates its request. It can take **10**. Where do the other **20** go?
+
+Ember keeps those 20 on the volunteer’s load while they decide whether to take a second stop. The shift ends with a receipt from Lake or a confirmed return to Lotus. The coordinator can follow both outcomes in Inventory and Activity.
+
+```mermaid
+flowchart TD
+    A["Lotus verifies 30 blankets"] --> B["Volunteer reserves 30"]
+    B -->|Cancel before pickup| C["Release the hold"]
+    B -->|Pickup confirmed| D["Dawn revises its request to 10"]
+    D --> E{"Accept a stop at Lake?"}
+    E -->|Yes| F["Dawn receives 10 · Lake receives 20"]
+    E -->|No| G["Dawn receives 10 · Lotus checks in 20"]
+    F --> H["30 delivered · 0 carried"]
+    G --> I["10 delivered · 20 returned · 0 carried"]
+    classDef warm fill:#ffefc7,stroke:#a05020,color:#26180f
+    classDef outcome fill:#33261c,stroke:#ffd16a,color:#ffedc7
+    class A,B,C,D,E,F,G warm
+    class H,I outcome
+```
+
+[Try this scenario step by step](#try-a-route-change) · [Explore the map](docs/sites1366.png) · [See both themes](docs/BRAND.md)
+
+## Four roles, one shift
+
+| Role | What they do | Preview |
+| --- | --- | --- |
+| Coordinator | Register sites on the map, monitor availability and approve independent recounts | [Fleet](docs/fleet1366.png) |
+| Collection point | Verify stock, confirm handoffs and report shortages | [Inventory](docs/inventory1366.png) |
+| Volunteer | Set availability, claim an offer, accept a detour or arrange a return | [Dispatch](docs/dispatch1366.png) |
+| Shelter | Revise requests and confirm actual quantities received | [Demand](docs/demand1366.png) |
+
+<p align="center">
+  <img src="docs/dashboards360.png" width="31%" alt="Mobile operations overview">
+  <img src="docs/sites390.png" width="33%" alt="Mobile site registration map">
+  <img src="docs/dashboards-dark360.png" width="31%" alt="Mobile operations in dark mode">
+</p>
+
+## Core objects
+
+| Object | What it tracks | Rule |
+| --- | --- | --- |
+| Shift and membership | Who can act and where | A team assignment limits each member’s access |
+| Site and stock | On-site units by item and location | A recount includes held units |
+| Request | How much a shelter needs | A smaller request leaves excess cargo with the volunteer |
+| Offer and hold | A suggested route and its reservation | Only a confirmed claim reserves stock |
+| Receipt and return | Where the load ended up | A receiving team confirms each handoff |
+
+The responsive React app talks to a local Python API through the [OpenAPI contract](shared/openapi.yaml). The [domain engine](backend/domain/engine.py) applies the same inventory rules across roles. The [local test record](docs/TEST_RESULTS.md) covers 47 Python tests, 16 browser tests and five scenarios.
+
+> **Training release** · The demo uses fictional sites and illustrative travel times. AWS deployment and physical phone verification remain open. See the [release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Start locally
+
+Open [Ember](http://127.0.0.1:5173/) once both servers are running.
+
 
 Tested with Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome on macOS. From the repository root run
 
@@ -25,7 +92,7 @@ Use 127.0.0.1 in the browser. Keep both servers on loopback. Desktop and mobile 
 
 ## Contact and release status
 
-The [Contact Us page](http://127.0.0.1:5173/contact) prepares a local draft for hello@blanketrun.example. This demo inbox does not receive mail. Use My run for operational incidents. See [what remains for Developer 1](docs/RELEASE_CHECKLIST.md).
+The [Contact Us page](http://127.0.0.1:5173/contact) prepares a local draft for hello@ember.example. This demo inbox does not receive mail. Use My run for operational incidents. See [what remains for Developer 1](docs/RELEASE_CHECKLIST.md).
 
 ## Choose how to enter
 
@@ -67,7 +134,7 @@ npm --prefix frontend run test:hosted
 .venv/bin/python scripts/package.py
 ```
 
-Playwright uses installed Chrome. The UI tests use ports 8071 and 4173. The five scenarios use disposable workers on 8099. Run from frontend with `node scenarios.mjs --film` to regenerate the [captioned local walkthrough](demo/blanket-run.mp4) using ffmpeg. Keep the standard build available first. The hosted smoke test intercepts every URL and uses a synthetic identity provider.
+Playwright uses installed Chrome. The UI tests use ports 8071 and 4173. The five scenarios use disposable workers on 8099. Run from frontend with `node scenarios.mjs --film` to regenerate the [captioned local walkthrough](demo/ember.mp4) using ffmpeg. Keep the standard build available first. The hosted smoke test intercepts every URL and uses a synthetic identity provider.
 
 ## Handoff
 
@@ -76,3 +143,7 @@ Start with [v1.2 routing and reconciliation](docs/MAPPED_SITES.md) and [team onb
 ## Credits
 
 The [About page](http://127.0.0.1:5173/about#credits) links each photograph. [Photo credits](docs/PHOTOS.md) apply independently of the software license. The folded blanket illustration was generated for this project. The main button adapts [Magic UI Shimmer Button on 21st.dev](https://21st.dev/community/components/magicui/shimmer-button/default) under the [Magic UI license](frontend/MAGICUI_LICENSE.md).
+
+## Maintainer
+
+[nush1729](https://github.com/nush1729) · [MIT License](LICENSE)

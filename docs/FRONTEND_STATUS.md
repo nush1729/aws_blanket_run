@@ -1,36 +1,36 @@
-<!-- 3289d412-b7e8-5d34-a3dd-1eeb0334e8f1 -->
-## Stage 09 · branding and contact · PARTIAL
+<!-- f5fe4cf5-61ac-50b0-a6b7-79d801e6ca5f -->
+## Stage 09 · Ember identity · PARTIAL
 
 **owner** "app"
 
-**stage** "09 · branding and contact"
+**stage** "09 · Ember identity"
 
 **status** "PARTIAL"
 
-**startedIST** "2026-12-18T07:45:35.771324+05:30"
+**startedIST** "2026-12-18T12:58:11.619148+05:30"
 
-**done** ["UI and local release review"]
+**done** ["Ember branding, theme previews and walkthrough"]
 
-**decisions** ["Contact draft only, no change to v1.2 API"]
+**decisions** ["Preserve v1.2 API and resource identifiers"]
 
 **commands** ["npm --prefix frontend run build", "npm --prefix frontend run test:e2e", ".venv/bin/python -m pytest -q"]
 
-**tests** [{"name": "47 Python", "environment": "local", "outcome": "PASS"}, {"name": "15 browser", "environment": "local", "outcome": "PASS"}, {"name": "5 scenarios", "environment": "local", "outcome": "PASS"}, {"name": "hosted smoke and scan", "environment": "local", "outcome": "PASS"}]
+**tests** [{"name": "47 Python", "environment": "local", "outcome": "PASS"}, {"name": "16 browser", "environment": "local", "outcome": "PASS"}, {"name": "5 scenarios", "environment": "local", "outcome": "PASS"}, {"name": "intercepted hosted smoke and scan", "environment": "local", "outcome": "PASS"}]
 
 **issues** ["No live AWS or physical device evidence"]
 
 **remaining** ["See docs/RELEASE_CHECKLIST.md"]
 
-**handoff** "Serve /contact publicly with SPA routing."
+**handoff** "See docs/DEVELOPER_2_HANDOFF.md"
 
-**evidence** "Local commands passed. See docs/TEST_RESULTS.md"
+**evidence** "See docs/TEST_RESULTS.md"
 
-**artifacts** ["docs/RELEASE_CHECKLIST.md"]
+**artifacts** ["docs/BRAND.md", "demo/ember.mp4"]
 
-**domainSummary** "a342e1c · Added regression checks for R4, R19 and R20. No change to the domain contract."
+**domainSummary** "Ember · Client branding in f665583 preserves the v1.2 schema, balance rules and tenant mappings. See [API contracts](API_CONTRACTS.md)."
 
-**finishedIST** "2026-12-18T07:45:35.835749+05:30"
+**finishedIST** "2026-12-18T12:58:11.671289+05:30"
 
-**headBeforeLog** "a342e1c"
+**headBeforeLog** "f665583"
 
 **workingPaths** ""

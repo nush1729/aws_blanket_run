@@ -1,4 +1,4 @@
-# Resume from a342e1c
+# Resume from f665583
 
 **Developer 1** · From a prepared checkout run `.venv/bin/python -m pytest -q` and `npm --prefix frontend run test:e2e`. Repeat the real sign-in, browser and transaction checks with Developer 2 after the cloud prerequisites are met. Run R17 independently and verify a real phone over HTTPS.
 

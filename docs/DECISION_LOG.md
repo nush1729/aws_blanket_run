@@ -15,3 +15,5 @@
 A10 · v1.2 extends A7. Use separate coordinate and synthetic networks until a verified road service is available. A11 · Retain A8 freezes until the owning point recounts and a different role approves the same version. Preserve all custody and reservation balances.
 
 A12 · Use a client-side draft and a labelled demo address. No message storage or email service. Revisit only if a monitored inbox is approved.
+
+18 December · f665583 adopted Ember and “Keep the warmth going.” The [theme guide](BRAND.md) records the warmer palette, new flame mark and refreshed icons. Service paths and storage contracts are unchanged.

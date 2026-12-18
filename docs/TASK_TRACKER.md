@@ -18,3 +18,5 @@
 v1.2 · Developer 1 completed [local checks](TEST_RESULTS.md) for mapped sites, directions, registration persistence and supervised stock reconciliation. Developer 2 owns the hosted registry, transactional replay and access tests under [the amendment](MAPPED_SITES.md).
 
 [Developer 1 release checklist](RELEASE_CHECKLIST.md) · Five stages remain open, including live integration and independent usability testing.
+
+[Ember brand revision](BRAND.md) · The client branding and demo contact address have changed. Existing AWS configuration names and the v1.2 schema stay unchanged.

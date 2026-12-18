@@ -11,3 +11,5 @@ Volunteer-first signup and later team joining, scoped counter registration, flee
 Added public facility pins, dynamic point and shelter scopes, coordinate-based travel estimates, directions links, registered-site maps, and versioned point recounts with coordinator approval.
 
 18 December · a342e1c introduced the sunrise and stitched blanket mark, matching app icons, animated navigation and a public [Contact Us page](contact1366.png). Drafts remain client-side. Added local retry, expiry and withdrawal checks.
+
+18 December · f665583 adopted Ember and “Keep the warmth going.” The [theme guide](BRAND.md) records the warmer palette, new flame mark and refreshed icons. Service paths and storage contracts are unchanged.

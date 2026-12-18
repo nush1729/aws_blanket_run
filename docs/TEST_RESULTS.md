@@ -2,6 +2,10 @@
 
 Local macOS, Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome 159.0.8154.107. No cloud resources used. The results describe synthetic runs.
 
+## Ember client f665583
+
+47 Python tests, 16 browser tests and five local scenarios passed. The browser suite includes mobile theme persistence and text contrast checks. Reviewed the homepage and dashboard in both themes at 360 and 1366 pixels. The production build, intercepted adapter smoke test and 33-file hosted package scan passed. [Walkthrough](../demo/ember.mp4) runs 165 seconds. Physical device and live AWS verification remain open.
+
 ## UI revision a342e1c
 
 47 Python and 15 browser tests passed locally. A separate checkout repeated npm ci, the production build, contract regeneration, all Python tests, Contact Us and 200% CSS zoom including /contact. The keyboard focus change was included in this separate run. The five scenario rehearsals, intercepted identity and hosted scan passed. The captioned local video is 165 seconds.

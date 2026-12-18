@@ -6,7 +6,7 @@ This amendment supersedes earlier signup, fixed pickup site, theme and verificat
 
 ## Practical roles
 
-[iVolunteer India](https://www.ivolunteer.in/volunteer-sign-up) uses a volunteer account to express interest. [Better Impact](https://support.betterimpact.com/en/articles/18325614-comprehensive-guide-to-recruitment) distinguishes applicants from accepted volunteers. Blanket Run uses a coordinator's private invitation as team approval for this training build. Practise alone without access to another team. Never accept a form field as proof of a role. Apply [OWASP authorization checks](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) to each operation, including reads and command receipts.
+[iVolunteer India](https://www.ivolunteer.in/volunteer-sign-up) uses a volunteer account to express interest. [Better Impact](https://support.betterimpact.com/en/articles/18325614-comprehensive-guide-to-recruitment) distinguishes applicants from accepted volunteers. Ember uses a coordinator's private invitation as team approval for this training build. Practise alone without access to another team. Never accept a form field as proof of a role. Apply [OWASP authorization checks](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) to each operation, including reads and command receipts.
 
 | Role | Responsibility | Boundary |
 | --- | --- | --- |
@@ -30,4 +30,4 @@ Solo volunteer practice uses V1 in an isolated workspace. A volunteer code at si
 
 Cream, butter yellow and espresso are the light defaults. The dark option is retained. Use [Motion for React](https://motion.dev/docs/react-scroll-animations) with reduced-motion support. The responsive browser app and installable web manifest share one codebase. See [test evidence](TEST_RESULTS.md), [limitations](KNOWN_ISSUES.md) and [handoff](DEVELOPER_2_HANDOFF.md).
 
-UI update a342e1c · Public /contact prepares a local demo draft. No change to the v1.2 contract, site data or AWS storage.
+[Ember f665583](BRAND.md) · Use the new theme guide for the mobile and desktop entry screens. Contact drafts stay local.

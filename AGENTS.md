@@ -1,4 +1,4 @@
-# Blanket Run collaboration
+# Ember collaboration
 
 Keep the user’s Git attribution instructions. Developer 1 owns frontend, domain logic, local simulator, fixtures, shared contract proposals, application tests and handoff documentation. Developer 2 owns AWS, infrastructure, hosted identity and cloud evidence. Do not infer approval to deploy or incur costs from a local test.
 
