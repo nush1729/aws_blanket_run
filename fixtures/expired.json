@@ -30,13 +30,19 @@
             "C": 0,
             "D": 0,
             "F": 4,
-            "R": 8
+            "J": 0,
+            "L": 0,
+            "R": 8,
+            "frozen": false
           },
           "before": {
             "C": 0,
             "D": 0,
             "F": 12,
-            "R": 0
+            "J": 0,
+            "L": 0,
+            "R": 0,
+            "frozen": false
           },
           "entity": "stocks",
           "id": "P2~BLK",

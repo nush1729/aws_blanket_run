@@ -35,7 +35,17 @@ def read(s, path, a, q, now):
         )
         return dict(
             items=[
-                {field: x[field] for field in ("name", "id", "zone", "opens", "closes")}
+                {
+                    field: x[field]
+                    for field in ("name", "id", "zone", "opens", "closes", "lat", "lng")
+                    if field in x
+                    and (
+                        field not in ("lat", "lng")
+                        or coord
+                        or a["role"] == "VOL"
+                        or scope == k
+                    )
+                }
                 for k, x in s["sites"].items()
                 if k.startswith("P" if path == "collection-points" else "S")
                 and ("zone" not in q or q["zone"] == x["zone"])
@@ -85,7 +95,16 @@ def read(s, path, a, q, now):
             sites=[
                 {
                     k: row[k]
-                    for k in ("name", "id", "zone", "opens", "closes", "hub")
+                    for k in (
+                        "name",
+                        "id",
+                        "zone",
+                        "opens",
+                        "closes",
+                        "hub",
+                        "lat",
+                        "lng",
+                    )
                     if k in row
                 }
                 for row in s["sites"].values()

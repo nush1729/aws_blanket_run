@@ -115,8 +115,8 @@ def actor(req: Request):
         m = accounts.member(req.cookies.get("br_session", ""))
         a = m["alias"]
     require(
-        re.fullmatch("C1|P[1-9]|S[1-5]|V[1-6]", a)
-        and (m or not a.startswith("P") or a in store["sites"]),
+        re.fullmatch("C1|[PS][1-9][0-9]{0,2}|V[1-6]", a)
+        and (m or not a.startswith(("P", "S")) or a in store["sites"]),
         "SIGN_IN",
         401,
     )
@@ -136,14 +136,22 @@ def current(a):
     if org not in private:
         now = int(time.time())
         state = seed(now)
-        for pid, name, hub in accounts.points(org):
+        for pid, name, hub, zone, lat, lng in accounts.points(org):
             plan = decide(
                 state,
                 dict(
-                    path="collection-points",
+                    path=(
+                        "collection-points"
+                        if hub
+                        else "shelters" if pid.startswith("S") else "mapped-points"
+                    ),
                     method="POST",
                     shift=state["shift"],
-                    body=dict(name=name, point=hub),
+                    body=(
+                        dict(name=name, point=hub)
+                        if hub
+                        else dict(name=name, zone=zone, lat=lat, lng=lng)
+                    ),
                 ),
                 dict(role="COORD", scopeId="C1", enabled=True),
                 now,
@@ -224,7 +232,7 @@ def commit(a, path, method, key, b):
     new = deepcopy(snapshot)
     plan["event"]["sku"] = (
         "ALL"
-        if path in ("collection-points", "volunteers/me")
+        if path in ("collection-points", "mapped-points", "shelters", "volunteers/me")
         else b.get("sku") or plan["result"].get("sku") or path.split("~")[-1]
     )
     for w in plan["writes"]:
@@ -233,7 +241,7 @@ def commit(a, path, method, key, b):
     new["receipts"][token] = (digest, plan["status"], plan["result"])
     response = reply(plan["result"], plan["status"])
     if a.get("org"):
-        if path == "collection-points":
+        if path in ("collection-points", "mapped-points", "shelters"):
             accounts.register(a["org"], plan["result"])
         private[a["org"]] = new
     else:
@@ -269,7 +277,9 @@ async def post(path: str, req: Request, a=Depends(actor)):
     )
     if path.startswith("needs/"):
         require(
-            re.fullmatch("needs/S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)", path),
+            re.fullmatch(
+                "needs/S[1-9][0-9]{0,2}~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)", path
+            ),
             "INVALID_ID",
             400,
         )

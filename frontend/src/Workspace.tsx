@@ -24,6 +24,8 @@ import {
 } from "./services/client";
 import { Dashboards, DashboardNav, type Dashboard, Timer } from "./Dashboards";
 import { lazy } from "react";
+const SiteRegistry = lazy(() => import("./Geo"));
+const GeoMap = lazy(() => import("./Geo").then((m) => ({ default: m.GeoMap })));
 const Accounts =
   import.meta.env.MODE === "aws" || import.meta.env.VITE_API_MODE === "aws"
     ? null
@@ -116,6 +118,7 @@ type Run = {
   returned: number;
 };
 export type Offer = {
+  distanceKm?: number;
   finishAt: number;
   plannedSlots: number;
   zone: string;
@@ -131,6 +134,8 @@ export type Offer = {
   U: number;
 };
 type Stock = {
+  recount?: number;
+  recountVersion?: number;
   counted?: number;
   expected?: number;
   I: number;
@@ -166,7 +171,7 @@ type Need = {
 };
 export type Data = {
   otherSku?: string;
-  points: { id: string; name: string }[];
+  points: import("./Geo").Site[];
   dashboard?: Dashboard;
   reasons?: Record<string, number>;
   profile?: Dashboard["fleet"][number];
@@ -334,6 +339,7 @@ function Shift({
     ),
   };
   const [siteName, setSiteName] = useState(""),
+    [registryRev, resetRegistry] = useState(0),
     [hub, setHub] = useState("P1"),
     [startPoint, setStartPoint] = useState("");
   const shift = useRef(""),
@@ -407,9 +413,18 @@ function Shift({
           coord
             ? (await api<Dashboard>("dashboard?sku=" + sku)).data
             : undefined,
-          point || vol
-            ? (await api<{ items: Data["points"] }>("collection-points")).data
-                .items
+          point || vol || shelter
+            ? (
+                await Promise.all(
+                  (vol
+                    ? ["collection-points", "shelters"]
+                    : [point ? "collection-points" : "shelters"]
+                  ).map(
+                    async (path) =>
+                      (await api<{ items: Data["points"] }>(path)).data.items,
+                  ),
+                )
+              ).flat()
             : [],
         ]);
       const r = runs.find(
@@ -547,6 +562,8 @@ function Shift({
       remember();
       say(cmd.label + " · Confirmed");
       dialog.current?.close();
+      if (["mapped-points", "shelters"].includes(cmd.path))
+        resetRegistry((v) => v + 1);
       if (cmd.path === "collection-points") setSiteName("");
       if (cmd.path === "runs/claim") go("/run");
     } catch (e) {
@@ -671,7 +688,7 @@ function Shift({
             <Accounts
               mode="invite"
               points={data?.dashboard?.sites
-                .filter((s) => /^P[6-9]$/.test(s.id))
+                .filter((s) => /^[PS]([6-9]|[1-9][0-9]{1,2})$/.test(s.id))
                 .map((s) => s.id)}
             />
           </div>
@@ -680,6 +697,15 @@ function Shift({
           <p className="loading" role="status">
             Loading shift…
           </p>
+        )}
+        {coord && data?.dashboard && ["inventory", "demand"].includes(page) && (
+          <SiteRegistry
+            key={registryRev}
+            action={action}
+            shelter={page === "demand"}
+            demo={!!client.transport.demo}
+            sites={data.dashboard.sites}
+          />
         )}
         {coord && data?.dashboard && (
           <Dashboards
@@ -727,11 +753,13 @@ function Shift({
                     value={startPoint || data.profile.point}
                     onChange={(e) => setStartPoint(e.target.value)}
                   >
-                    {data.points.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.id} · {p.name}
-                      </option>
-                    ))}
+                    {data.points
+                      .filter((p) => p.id.startsWith("P"))
+                      .map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.id} · {p.name}
+                        </option>
+                      ))}
                   </select>
                 </label>
                 {startPoint &&
@@ -834,12 +862,69 @@ function Shift({
                           Counted {s.counted} of {s.expected} · Recount required
                         </p>
                       )}
+                      {(s.J > 0 || s.L > 0) && (
+                        <p>
+                          Reconciled this shift · {s.J} added · {s.L} removed
+                        </p>
+                      )}
                       <h3>{s.frozen ? "Frozen" : s.F + " available"}</h3>
                       <p>
                         {s.R} held · {s.C} on board · {s.D} received · {s.Q}{" "}
                         quarantined
                       </p>
                       <div className="actions">
+                        {s.frozen && (
+                          <div>
+                            <p>
+                              Count usable units on site, including holds.
+                              Exclude damaged and in-transit units.
+                            </p>
+                            {s.recount != null && (
+                              <p>
+                                Recount · {s.recount} of {s.F + s.R} recorded{" "}
+                                {s.recountVersion !== s.v
+                                  ? "· Stock changed. Count again."
+                                  : s.recount < s.R
+                                    ? "· Release conflicting holds in Dispatch, then recount."
+                                    : "· Awaiting coordinator approval."}
+                              </p>
+                            )}
+                            {point &&
+                              action(
+                                "Submit recount",
+                                "stock/recount",
+                                {
+                                  point: s.point,
+                                  sku,
+                                  sv: s.v,
+                                  counted: s.counted ?? s.F + s.R,
+                                },
+                                "counted",
+                                0,
+                                1000000,
+                              )}
+                            {coord &&
+                              (s.recountVersion === s.v &&
+                              s.recount != null &&
+                              s.recount >= s.R ? (
+                                action(
+                                  "Approve reconciliation",
+                                  "stock/reconcile",
+                                  {
+                                    point: s.point,
+                                    sku,
+                                    sv: s.v,
+                                    counted: s.recount,
+                                    reason: "VERIFIED_RECOUNT",
+                                  },
+                                )
+                              ) : (
+                                <small>
+                                  Waiting for a valid point recount.
+                                </small>
+                              ))}
+                          </div>
+                        )}
                         {!s.frozen &&
                           point &&
                           action(
@@ -962,7 +1047,9 @@ function Shift({
               <>
                 {!data.offers.length && (
                   <p>
-                    No available trips for this item.{" "}
+                    No available trips for this item. Check stock and duty, or
+                    choose a different pickup point in My shift. Mapped
+                    locations pair only with other mapped locations.{" "}
                     {Object.keys(data.reasons || {})
                       .map((k) => k.toLowerCase().replaceAll("_", " "))
                       .join(" · ")}{" "}
@@ -982,6 +1069,19 @@ function Shift({
                       {o.minutes} min incl. handling · {o.plannedSlots}/
                       {o.approvedSlots} slots · Finish {time(o.finishAt)} IST
                     </p>
+                    {o.distanceKm != null && (
+                      <details>
+                        <summary>
+                          {o.distanceKm} km direct · Estimated time · View map
+                        </summary>
+                        <GeoMap
+                          sites={data.points.filter((s) =>
+                            [o.point, o.need.split("~")[0]].includes(s.id),
+                          )}
+                          route={[o.point, o.need.split("~")[0]]}
+                        />
+                      </details>
+                    )}
                     <progress
                       max={o.approvedSlots}
                       value={o.plannedSlots}
@@ -1079,6 +1179,40 @@ function Shift({
                     moving = r.state === "IN_TRANSIT";
                   return (
                     <article className="panel" key={r.id}>
+                      {(vol || coord) &&
+                        ["CLAIMED", "IN_TRANSIT", "RETURNING"].includes(
+                          r.state,
+                        ) &&
+                        (data.dashboard?.sites || data.points).some(
+                          (s) => s.id === r.point && s.lat != null,
+                        ) && (
+                          <GeoMap
+                            sites={(
+                              data.dashboard?.sites || data.points
+                            ).filter(
+                              (s) =>
+                                s.id === r.point ||
+                                s.id === r.anchor ||
+                                s.id + "~" + sku in r.legs,
+                            )}
+                            route={
+                              r.state === "RETURNING"
+                                ? [r.anchor, r.point]
+                                : [
+                                    r.visited?.some(
+                                      (k) =>
+                                        k.split("~")[0] === r.anchor &&
+                                        !(k in r.legs),
+                                    )
+                                      ? r.anchor
+                                      : r.point,
+                                    ...(r.visited || Object.keys(r.legs))
+                                      .filter((k) => k in r.legs)
+                                      .map((k) => k.split("~")[0]),
+                                  ]
+                            }
+                          />
+                        )}
                       {r.reason && (
                         <p>
                           Reason · {r.reason.replaceAll("_", " ").toLowerCase()}
@@ -1286,7 +1420,8 @@ function Shift({
             {intent.path === "stock/freeze" && (
               <p>
                 Block new claims and pickups until the point can reconcile its
-                stock. This simulator cannot undo a freeze.
+                stock. Point staff submit a recount, then a coordinator approves
+                it.
               </p>
             )}
             {intent.path.endsWith("/cancel") && (
@@ -1295,6 +1430,26 @@ function Shift({
                 My shift if you need to stop volunteering.
               </p>
             )}
+            {["mapped-points", "shelters"].includes(intent.path) && (
+              <p>
+                {intent.body.name} · {intent.body.zone} · {intent.body.lat},{" "}
+                {intent.body.lng}. Confirm this public site. Staff must enter{" "}
+                {intent.path === "shelters" ? "demand" : "stock"} before
+                routing.
+              </p>
+            )}
+            {intent.path === "stock/reconcile" &&
+              data?.stock
+                .filter((s) => s.point === intent.body.point)
+                .map((s) => (
+                  <p key={s.point}>
+                    {s.point} · Recorded {s.F + s.R}, verified{" "}
+                    {intent.body.counted}. Adjustment{" "}
+                    {Number(intent.body.counted) - s.F - s.R}. Keep {s.R}{" "}
+                    reserved and reopen {Number(intent.body.counted) - s.R}{" "}
+                    free.
+                  </p>
+                ))}
             {intent.path === "collection-points" && (
               <p>
                 {intent.body.name} · {names[String(intent.body.point)]} · Starts
@@ -1386,7 +1541,7 @@ function Shift({
               <>
                 <p>
                   {intent.field === "counted"
-                    ? "Actual stock on site, including reservations"
+                    ? "Usable stock on site, including reservations. Exclude damaged items."
                     : intent.field === "total"
                       ? "Total required this shift, including received"
                       : intent.field === "actual"

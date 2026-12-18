@@ -1,0 +1,54 @@
+.geoWrap {
+  isolation: isolate;
+  margin: 12px 0;
+  min-width: 0;
+}
+.geo {
+  height: clamp(270px, 39vh, 440px);
+  border-radius: 18px;
+  background: #eee5d7;
+  z-index: 0;
+  color: #312114;
+}
+.geo .siteTag {
+  border: 2px solid #fff;
+  border-radius: 14px 14px 14px 2px;
+  box-shadow: 0 3px 9px #32180544;
+  color: white;
+  text-align: center;
+  font: 700 13px/28px system-ui;
+  background: #422916;
+}
+.geo .drop {
+  background: #ad4410;
+}
+.geoWrap a:not(.leaflet-container a) {
+  font-weight: 700;
+  color: var(--teal);
+}
+.registry {
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.siteFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.siteFields input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.registry .line {
+  flex-wrap: wrap;
+}
+.geo .leaflet-control-attribution {
+  font-size: 10px;
+}
+@media (max-width: 520px) {
+  .siteFields label:nth-child(-n + 2) {
+    grid-column: 1/-1;
+  }
+}

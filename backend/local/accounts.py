@@ -32,6 +32,9 @@ def db():
     con.execute(
         "CREATE TABLE IF NOT EXISTS points(org TEXT, pid TEXT, name TEXT, hub TEXT, PRIMARY KEY(org,pid))"
     )
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS mapped(org TEXT, pid TEXT, zone TEXT, lat REAL, lng REAL, PRIMARY KEY(org,pid))"
+    )
     return con
 
 
@@ -39,8 +42,13 @@ def register(org, site):
     with closing(db()) as con, con:
         con.execute(
             "INSERT INTO points VALUES (?,?,?,?)",
-            (org, site["id"], site["name"], site["hub"]),
+            (org, site["id"], site["name"], site.get("hub")),
         )
+        if "lat" in site:
+            con.execute(
+                "INSERT INTO mapped VALUES (?,?,?,?,?)",
+                (org, site["id"], site["zone"], site["lat"], site["lng"]),
+            )
 
 
 def roster(org):
@@ -52,7 +60,8 @@ def points(org):
     with closing(db()) as con:
         return list(
             con.execute(
-                "SELECT pid,name,hub FROM points WHERE org=? ORDER BY pid", (org,)
+                "SELECT pid,name,hub,zone,lat,lng FROM points LEFT JOIN mapped USING(org,pid) WHERE org=? ORDER BY substr(pid,1,1),CAST(substr(pid,2) AS INTEGER)",
+                (org,),
             )
         )
 
@@ -82,11 +91,12 @@ def handle(action, body, current):
             require(m["alias"] == "C1", "FORBIDDEN", 403)
             alias = body.get("alias")
             require(
-                isinstance(alias, str) and re.fullmatch("P[1-9]|S[1-5]|V[1-6]", alias),
+                isinstance(alias, str)
+                and re.fullmatch("[PS][1-9][0-9]{0,2}|V[1-6]", alias),
                 "INVALID_ROLE",
                 422,
             )
-            if alias.startswith("P") and int(alias[1]) > 5:
+            if alias.startswith(("P", "S")) and int(alias[1:]) > 5:
                 require(
                     any(p[0] == alias for p in points(m["org"])), "UNKNOWN_POINT", 422
                 )

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { motion } from "motion/react";
 import {
@@ -67,6 +67,8 @@ export type Dashboard = {
     }
   >;
   sites: {
+    lat?: number;
+    lng?: number;
     hub?: string;
     id: string;
     name: string;
@@ -155,6 +157,7 @@ export function DashboardNav({
     </aside>
   );
 }
+const GeoMap = lazy(() => import("./Geo").then((m) => ({ default: m.GeoMap })));
 const points: Record<string, number[]> = {
   P1: [225, 195],
   S1: [355, 113],
@@ -370,8 +373,16 @@ export function Dashboards({
   const routes = fleet.flatMap((driver) =>
     driver.offers.map((o) => ({ ...o, driver })),
   );
-  const offer =
-    routes.find((o) => o.driver.id + o.need === selected) || routes[0];
+  const [view, switchView] = useState<"mapped" | "demo" | undefined>();
+  const mapped = b.sites?.some((s) => s.lat != null);
+  const selectedRoute = routes.find((o) => o.driver.id + o.need === selected);
+  const real =
+    mapped &&
+    (view
+      ? view === "mapped"
+      : !selectedRoute || selectedRoute.distanceKm != null);
+  const choices = routes.filter((o) => (o.distanceKm != null) === !!real);
+  const offer = choices.find((o) => o === selectedRoute) || choices[0];
   const low = d.stock.filter((s) => s.F < 10 || s.frozen);
 
   const active = d.runs.filter((r) =>
@@ -485,17 +496,52 @@ export function Dashboards({
             <div className="box">
               <div className="boxTitle">
                 <h3>Route planner</h3>
-                <span className="chip">{routes.length} options</span>
+                <span className="chip">
+                  {choices.length} {choices.length === 1 ? "option" : "options"}
+                </span>
               </div>
-              <City
-                origin={
-                  b.sites?.find((s) => s.id === offer?.point)?.hub ||
-                  offer?.point
-                }
-                target={offer?.need.split("~")[0]}
-                choose={choose}
-                names={names}
-              />
+              {mapped && (
+                <div className="filters">
+                  {(["mapped", "demo"] as const).map((k) => (
+                    <button
+                      key={k}
+                      aria-pressed={(k === "mapped") === !!real}
+                      onClick={() => {
+                        switchView(k);
+                        inspect("");
+                        select("");
+                      }}
+                    >
+                      {k === "mapped" ? "Registered sites" : "Demo routes"}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {real ? (
+                <>
+                  <GeoMap
+                    sites={b.sites}
+                    route={offer ? [offer.point, offer.need.split("~")[0]] : []}
+                    onSelect={choose}
+                  />
+                  {!offer && (
+                    <p>
+                      Set a volunteer’s pickup point in My shift, add stock and
+                      request the same item at a mapped shelter.
+                    </p>
+                  )}
+                </>
+              ) : (
+                <City
+                  origin={
+                    b.sites?.find((s) => s.id === offer?.point)?.hub ||
+                    offer?.point
+                  }
+                  target={offer?.need.split("~")[0]}
+                  choose={choose}
+                  names={names}
+                />
+              )}
               <div className="mapSelector">
                 <MapPin />
                 <select
@@ -504,13 +550,14 @@ export function Dashboards({
                   onChange={(e) => select(e.target.value)}
                 >
                   {!offer && <option>No feasible routes</option>}
-                  {routes.map((o) => (
+                  {choices.map((o) => (
                     <option
                       key={o.driver.id + o.need}
                       value={o.driver.id + o.need}
                     >
                       {o.driver.id} · {names[o.point]} →{" "}
-                      {names[o.need.split("~")[0]]} · {o.max} units
+                      {names[o.need.split("~")[0]]} · {o.max}{" "}
+                      {o.max === 1 ? "unit" : "units"}
                     </option>
                   ))}
                 </select>
@@ -519,10 +566,16 @@ export function Dashboards({
                 <small>
                   {names[focus]} · {b.sites?.find((s) => s.id === focus)?.zone}{" "}
                   ·{" "}
-                  {d.stock.find((s) => s.point === focus)?.F ??
-                    d.needs.find((n) => n.site === focus)?.G ??
-                    0}{" "}
-                  {focus.startsWith("P") ? "free" : "open"}
+                  {d.stock.find((s) => s.point === focus)?.frozen
+                    ? "Frozen"
+                    : (d.stock.find((s) => s.point === focus)?.F ??
+                      d.needs.find((n) => n.site === focus)?.G ??
+                      0)}{" "}
+                  {focus.startsWith("P")
+                    ? d.stock.find((s) => s.point === focus)?.frozen
+                      ? ""
+                      : "free"
+                    : "open"}
                 </small>
               )}
             </div>
@@ -547,7 +600,9 @@ export function Dashboards({
                       </strong>
                       <small>
                         {offer.plannedSlots}/{offer.approvedSlots} slots ·{" "}
-                        {offer.minutes} min
+                        {offer.minutes} min{" "}
+                        {offer.distanceKm != null &&
+                          "estimated · " + offer.distanceKm + " km direct"}
                       </small>
                     </div>
                   </div>
@@ -566,7 +621,10 @@ export function Dashboards({
                       <div>
                         {names[need.site]} · {need.site}
                         <small>
-                          Arrive and unload by {fmt(offer.finishAt)} IST
+                          {offer.distanceKm != null
+                            ? "Estimated finish"
+                            : "Arrive and unload by"}{" "}
+                          {fmt(offer.finishAt)} IST
                         </small>
                       </div>
                     </div>
@@ -661,7 +719,7 @@ export function Dashboards({
                 offer.
               </p>
               <div className="optionList">
-                {routes.map((o) => (
+                {choices.map((o) => (
                   <button
                     key={o.driver.id + o.need}
                     aria-pressed={offer === o}
@@ -672,8 +730,8 @@ export function Dashboards({
                   >
                     {o.driver.id} · {o.point} → {o.need.split("~")[0]}
                     <small>
-                      {o.max} units · {o.minutes} min · Band{" "}
-                      {Math.floor(o.U / 10)}
+                      {o.max} {o.max === 1 ? "unit" : "units"} · {o.minutes} min
+                      · Band {Math.floor(o.U / 10)}
                     </small>
                   </button>
                 ))}
@@ -693,12 +751,16 @@ export function Dashboards({
                     {names[s.point]} · {s.point}
                   </strong>
                   <small>
-                    {s.frozen ? "Frozen" : s.F + " free"} / {s.I} recorded
+                    {s.frozen ? "Frozen" : s.F + " free"} / {s.I + s.J - s.L}{" "}
+                    recorded
                   </small>
                 </div>
                 <div className="bars">
                   {[s.F, s.R, s.C, s.D, s.Q].map((v, i) => (
-                    <span key={i} style={{ width: pct(v, s.I || 1) }} />
+                    <span
+                      key={i}
+                      style={{ width: pct(v, s.I + s.J - s.L || 1) }}
+                    />
                   ))}
                 </div>
                 <small>
@@ -1003,7 +1065,10 @@ export function Dashboards({
                 {s.point} frozen ·{" "}
                 {s.counted != null &&
                   "Counted " + s.counted + " of " + s.expected + " · "}
-                Recount required
+                {s.recountVersion === s.v
+                  ? "Recount submitted"
+                  : "Recount required"}{" "}
+                · <Link to="/inventory">Review inventory →</Link>
               </p>
             ))}
         </div>

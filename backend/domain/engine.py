@@ -1,6 +1,7 @@
 """Pure shift decisions. All times are UTC seconds supplied by the caller."""
 
 from copy import deepcopy
+import math, unicodedata
 
 TERMINAL = {"CLOSED", "CANCELLED", "EXPIRED"}
 
@@ -69,7 +70,26 @@ def zones(s, sku, now):
     return list(rows.values())
 
 
+def distance_km(a, b):
+    lat1, lat2 = map(math.radians, (a["lat"], b["lat"]))
+    h = (
+        math.sin((lat2 - lat1) / 2) ** 2
+        + math.cos(lat1)
+        * math.cos(lat2)
+        * math.sin(math.radians(b["lng"] - a["lng"]) / 2) ** 2
+    )
+    return 12742 * math.asin(math.sqrt(min(1, h)))
+
+
 def travel_time(s, start, site):
+    a, b = s["sites"].get(start, {}), s["sites"].get(site, {})
+    if "lat" in a or "lat" in b:
+        if "lat" not in a or "lat" not in b:
+            return None
+        if start == site:
+            return 0
+        return max(1, math.ceil(distance_km(a, b) * 1.35 * 60 / 20))
+
     def node(key):
         return s["sites"].get(key, {}).get("hub", key)
 
@@ -158,7 +178,16 @@ def suggest(
                 plannedSlots=q * cost,
                 approvedSlots=v["slots"],
                 finishAt=t,
-                timeSource="SYNTHETIC",
+                timeSource="PIN_ESTIMATE" if "lat" in s["sites"][p] else "SYNTHETIC",
+                **(
+                    dict(
+                        distanceKm=round(
+                            distance_km(s["sites"][p], s["sites"][n["site"]]), 2
+                        )
+                    )
+                    if "lat" in s["sites"][p]
+                    else {}
+                ),
                 zone=n["zone"],
                 served=z["target"] > z["open"],
                 fraction=1 - n["G"] / n["T"],
@@ -241,7 +270,7 @@ def check_invariants(snapshot: dict) -> None:
     for st in s["stocks"].values():
         runs = [r for r in s["runs"].values() if r["stock"] == st["id"]]
         valid(
-            all(type(st[i]) == int and st[i] >= 0 for i in "IFRCDQL")
+            all(type(st[i]) == int and st[i] >= 0 for i in "IFRCDQJL")
             and st["I"] + st["J"] == sum(st[i] for i in "FRCDQL")
         )
         for key, field in zip("RCD", ["held", "c", "received"]):
@@ -308,7 +337,7 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
         if path == ["volunteers", "me"]
         else (
             path[-1]
-            if path[0] == "runs" or len(path) == 1
+            if path[0] in ("runs", "stock") or len(path) == 1
             else "edit" if path[0] == "needs" else "freeze"
         )
     )
@@ -350,7 +379,81 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
 
     result = {}
     rid = None
-    if action == "collection-points":
+    if action in ("mapped-points", "shelters"):
+        permit(role == "COORD")
+
+        def clean(value, limit):
+            text = unicodedata.normalize("NFC", " ".join(value.split()))
+            require(
+                2 <= len(text) <= limit
+                and text[0].isalnum()
+                and all(
+                    c.isalnum()
+                    or unicodedata.category(c).startswith("M")
+                    or c in " .,-'()&/"
+                    for c in text
+                ),
+                "INVALID_SITE_LABEL",
+                422,
+            )
+            return text
+
+        name, zone = clean(b["name"], 60), clean(b["zone"], 40)
+        require(
+            all(
+                site["name"].casefold() != name.casefold()
+                for site in s["sites"].values()
+            ),
+            "NAME_TAKEN",
+        )
+        require(
+            all(
+                type(b[k]) in (float, int) and abs(b[k]) <= limit
+                for k, limit in [("lat", 85), ("lng", 180)]
+            )
+            and (b["lat"] or b["lng"]),
+            "INVALID_COORDINATES",
+            422,
+        )
+        prefix = "P" if action == "mapped-points" else "S"
+        require(
+            not any(
+                k.startswith(prefix) and "lat" in row and distance_km(row, b) < 0.001
+                for k, row in s["sites"].items()
+            ),
+            "DUPLICATE_LOCATION",
+        )
+        pid = next(
+            (
+                prefix + str(i)
+                for i in range(6, 1000)
+                if prefix + str(i) not in s["sites"]
+            ),
+            None,
+        )
+        require(pid, "SITE_LIMIT")
+        result = s["sites"][pid] = dict(
+            id=pid,
+            name=name,
+            zone=zone,
+            lat=b["lat"],
+            lng=b["lng"],
+            opens=now,
+            closes=now + 7200,
+            v=0,
+        )
+        if prefix == "P":
+            for sku in s["catalog"]:
+                key = pid + "~" + sku
+                s["stocks"][key] = dict(
+                    id=key,
+                    point=pid,
+                    sku=sku,
+                    v=0,
+                    frozen=False,
+                    **dict.fromkeys("IFRCDQJL", 0),
+                )
+    elif action == "collection-points":
         permit(role == "COORD")
         name = " ".join(b["name"].split())
         require(
@@ -402,6 +505,34 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
         require(not b["available"] or now < v["end"], "SHIFT_ENDED")
         v.update(available=b["available"], v=v["v"] + 1)
         result = v
+    elif action in ("recount", "reconcile"):
+        permit(
+            (action == "recount" and role == "POINT" and a == b["point"])
+            or (action == "reconcile" and role == "COORD")
+        )
+        st = s["stocks"].get(b["point"] + "~" + b["sku"])
+        require(st, "NOT_FOUND", 404)
+        version(st, "sv")
+        require(st["frozen"], "NOT_FROZEN")
+        count = b["counted"]
+        require(type(count) == int and 0 <= count <= 1000000, "INVALID_COUNT", 422)
+        if action == "recount":
+            st.update(recount=count, recountVersion=st["v"] + 1)
+        else:
+            require(
+                st.get("recountVersion") == st["v"]
+                and st.get("recount") == count
+                and b.get("reason") == "VERIFIED_RECOUNT",
+                "RECOUNT_REQUIRED",
+            )
+            require(count >= st["R"], "RELEASE_HOLDS_FIRST")
+            change = count - st["F"] - st["R"]
+            st["J"] += max(change, 0)
+            st["L"] += max(-change, 0)
+            st.update(F=count - st["R"], frozen=False)
+            for key in ("counted", "expected", "recount", "recountVersion"):
+                st.pop(key, None)
+        result = st
     elif action in ("stock", "freeze"):
         permit(
             role == "POINT"
@@ -722,12 +853,42 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
                 before={
                     k: v
                     for k, v in snapshot[w["entity"]].get(w["id"], {}).items()
-                    if k in ("T", "legs", "F", "R", "C", "D", "c", "u", "state")
+                    if k
+                    in (
+                        "T",
+                        "legs",
+                        "F",
+                        "R",
+                        "C",
+                        "D",
+                        "c",
+                        "u",
+                        "state",
+                        "frozen",
+                        "recount",
+                        "J",
+                        "L",
+                    )
                 },
                 after={
                     k: v
                     for k, v in w["row"].items()
-                    if k in ("T", "legs", "F", "R", "C", "D", "c", "u", "state")
+                    if k
+                    in (
+                        "T",
+                        "legs",
+                        "F",
+                        "R",
+                        "C",
+                        "D",
+                        "c",
+                        "u",
+                        "state",
+                        "frozen",
+                        "recount",
+                        "J",
+                        "L",
+                    )
                 },
             )
             for w in writes
@@ -741,7 +902,8 @@ def decide(snapshot: dict, command: dict, actor: dict, now: int) -> dict:
         event=event,
         status=(
             201
-            if action in ("claim", "needs", "collection-points")
+            if action
+            in ("claim", "needs", "collection-points", "mapped-points", "shelters")
             or action == "stock"
             and b["sv"] == 0
             else 200

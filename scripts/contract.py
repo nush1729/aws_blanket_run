@@ -109,7 +109,9 @@ schemas = dict(
     ),
 )
 schemas["Error"]["properties"]["offers"] = arr(ref("Offer"))
-schemas["Stock"]["properties"].update(counted=I, expected=I)
+schemas["Stock"]["properties"].update(
+    counted=I, expected=I, recount=I, recountVersion=I
+)
 schemas["RunView"]["properties"].update(
     reason=S,
     owner=S,
@@ -186,6 +188,8 @@ fleet["properties"].update(
 reads["me"][2]["properties"].update(profile=dict(type=["object", "null"]))
 for path in ("collection-points", "shelters"):
     reads[path] = ("A", "zone", obj(items=arr(obj(id=S, name=S, zone=S))))
+    reads[path][2]["properties"]["items"]["items"]["properties"].update(lat=N, lng=N)
+schemas["Offer"]["properties"].update(distanceKm=N)
 paths = {}
 for path, write in [(key, False) for key in reads] + [(key, True) for key in models]:
     args = [] if path == "me" else [param("X-Shift-Id", "header")]
@@ -199,6 +203,10 @@ for path, write in [(key, False) for key in reads] + [(key, True) for key in mod
         method = "patch" if path in ("needs/{id}", "volunteers/me") else "post"
         args.append(param("Idempotency-Key", "header", uuid))
         roles = {
+            "mapped-points": "C",
+            "shelters": "C",
+            "recount": "P",
+            "reconcile": "C",
             "collection-points": "C",
             "stock": "P",
             "freeze": "PC",
@@ -212,6 +220,10 @@ for path, write in [(key, False) for key in reads] + [(key, True) for key in mod
             "deliver": "S",
         }.get(path.split("/")[-1], "V")
         shape = {
+            "mapped-points": obj(id=S, name=S, zone=S, lat=N, lng=N, v=I),
+            "shelters": obj(id=S, name=S, zone=S, lat=N, lng=N, v=I),
+            "stock/recount": ref("Stock"),
+            "stock/reconcile": ref("Stock"),
             "collection-points": obj(id=S, name=S, hub=S, zone=S, v=I),
             "volunteers/me": obj(available=B, v=I, point=S),
             "stock": ref("Stock"),
@@ -228,7 +240,9 @@ for path, write in [(key, False) for key in reads] + [(key, True) for key in mod
             )
     status = (
         "201"
-        if path in ["needs", "runs/claim", "collection-points"] and write
+        if path
+        in ["needs", "runs/claim", "collection-points", "mapped-points", "shelters"]
+        and write
         else "200"
     )
     op = dict(
@@ -251,7 +265,7 @@ spec = dict(
     openapi="3.1.0",
     info=dict(
         title="Blanket Run",
-        version="1.1.0",
+        version="1.2.0",
         description="A any scoped user, C coordinator, S shelter, P collection point, V volunteer. Epoch seconds. Integer quantities. JSON only, at most 8192 bytes.",
     ),
     servers=[dict(url="/v1")],

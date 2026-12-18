@@ -4,9 +4,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 Count = Annotated[int, Field(ge=1, le=500)]
 Version = Annotated[int, Field(ge=0)]
 Sku = Literal["BLK", "AD-M", "AD-L", "CH-8Y", "CAP", "SOCK-M", "SOCK-L"]
-Point = Annotated[str, Field(pattern="^P[1-9]$")]
+Point = Annotated[str, Field(pattern="^P[1-9][0-9]{0,2}$")]
 NeedId = Annotated[
-    str, Field(pattern="^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$")
+    str, Field(pattern="^S[1-9][0-9]{0,2}~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$")
 ]
 
 
@@ -35,8 +35,23 @@ class NewPoint(Strict):
     point: Annotated[str, Field(pattern="^P[1-5]$")]
 
 
+class MappedSite(Strict):
+    name: Annotated[str, Field(min_length=2, max_length=60)]
+    zone: Annotated[str, Field(min_length=2, max_length=40)]
+    lat: Annotated[float, Field(ge=-85, le=85, allow_inf_nan=False)]
+    lng: Annotated[float, Field(ge=-180, le=180, allow_inf_nan=False)]
+
+
+class Recount(Stock):
+    counted: Annotated[int, Field(ge=0, le=1000000)]
+
+
+class Reconcile(Recount):
+    reason: Literal["VERIFIED_RECOUNT"]
+
+
 class Need(Strict):
-    site: Annotated[str, Field(pattern="^S[1-5]$")]
+    site: Annotated[str, Field(pattern="^S[1-9][0-9]{0,2}$")]
     sku: Sku
     total: Count
     E: Literal[0, 0.6, 1]
@@ -86,7 +101,7 @@ class Route(Run):
 class Accept(Route):
     qty: Count
     nv: Version
-    origin: Annotated[str, Field(alias="from", pattern="^S[1-5]$")]
+    origin: Annotated[str, Field(alias="from", pattern="^S[1-9][0-9]{0,2}$")]
 
 
 class Decline(Route):
@@ -112,6 +127,10 @@ class Availability(Strict):
 
 models = {
     "collection-points": NewPoint,
+    "mapped-points": MappedSite,
+    "shelters": MappedSite,
+    "stock/recount": Recount,
+    "stock/reconcile": Reconcile,
     "volunteers/me": Availability,
     "stock": Intake,
     "stock/freeze": Freeze,

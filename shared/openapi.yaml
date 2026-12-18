@@ -5,7 +5,7 @@
         "additionalProperties": false,
         "properties": {
           "from": {
-            "pattern": "^S[1-5]$",
+            "pattern": "^S[1-9][0-9]{0,2}$",
             "title": "From",
             "type": "string"
           },
@@ -31,7 +31,7 @@
             "type": "integer"
           },
           "target": {
-            "pattern": "^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
+            "pattern": "^S[1-9][0-9]{0,2}~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
             "title": "Target",
             "type": "string"
           }
@@ -57,7 +57,7 @@
           "point": {
             "anyOf": [
               {
-                "pattern": "^P[1-9]$",
+                "pattern": "^P[1-9][0-9]{0,2}$",
                 "type": "string"
               },
               {
@@ -84,7 +84,7 @@
         "additionalProperties": false,
         "properties": {
           "need": {
-            "pattern": "^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
+            "pattern": "^S[1-9][0-9]{0,2}~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
             "title": "Need",
             "type": "string"
           },
@@ -94,7 +94,7 @@
             "type": "integer"
           },
           "point": {
-            "pattern": "^P[1-9]$",
+            "pattern": "^P[1-9][0-9]{0,2}$",
             "title": "Point",
             "type": "string"
           },
@@ -145,7 +145,7 @@
             "type": "integer"
           },
           "target": {
-            "pattern": "^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
+            "pattern": "^S[1-9][0-9]{0,2}~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
             "title": "Target",
             "type": "string"
           }
@@ -169,7 +169,7 @@
             "type": "integer"
           },
           "need": {
-            "pattern": "^S[1-5]~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
+            "pattern": "^S[1-9][0-9]{0,2}~(BLK|AD-M|AD-L|CH-8Y|CAP|SOCK-M|SOCK-L)$",
             "title": "Need",
             "type": "string"
           },
@@ -325,7 +325,7 @@
             "title": "Counted"
           },
           "point": {
-            "pattern": "^P[1-9]$",
+            "pattern": "^P[1-9][0-9]{0,2}$",
             "title": "Point",
             "type": "string"
           },
@@ -366,7 +366,7 @@
         "additionalProperties": false,
         "properties": {
           "point": {
-            "pattern": "^P[1-9]$",
+            "pattern": "^P[1-9][0-9]{0,2}$",
             "title": "Point",
             "type": "string"
           },
@@ -404,6 +404,43 @@
         "title": "Intake",
         "type": "object"
       },
+      "MappedSite": {
+        "additionalProperties": false,
+        "properties": {
+          "lat": {
+            "maximum": 85,
+            "minimum": -85,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": 180,
+            "minimum": -180,
+            "title": "Lng",
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 60,
+            "minLength": 2,
+            "title": "Name",
+            "type": "string"
+          },
+          "zone": {
+            "maxLength": 40,
+            "minLength": 2,
+            "title": "Zone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "zone",
+          "lat",
+          "lng"
+        ],
+        "title": "MappedSite",
+        "type": "object"
+      },
       "Need": {
         "additionalProperties": false,
         "properties": {
@@ -423,7 +460,7 @@
             "type": "number"
           },
           "site": {
-            "pattern": "^S[1-5]$",
+            "pattern": "^S[1-9][0-9]{0,2}$",
             "title": "Site",
             "type": "string"
           },
@@ -568,6 +605,9 @@
           "approvedSlots": {
             "type": "integer"
           },
+          "distanceKm": {
+            "type": "number"
+          },
           "finishAt": {
             "type": "integer"
           },
@@ -680,6 +720,96 @@
           "reason"
         ],
         "title": "Reason",
+        "type": "object"
+      },
+      "Reconcile": {
+        "additionalProperties": false,
+        "properties": {
+          "counted": {
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Counted",
+            "type": "integer"
+          },
+          "point": {
+            "pattern": "^P[1-9][0-9]{0,2}$",
+            "title": "Point",
+            "type": "string"
+          },
+          "reason": {
+            "const": "VERIFIED_RECOUNT",
+            "title": "Reason",
+            "type": "string"
+          },
+          "sku": {
+            "enum": [
+              "BLK",
+              "AD-M",
+              "AD-L",
+              "CH-8Y",
+              "CAP",
+              "SOCK-M",
+              "SOCK-L"
+            ],
+            "title": "Sku",
+            "type": "string"
+          },
+          "sv": {
+            "minimum": 0,
+            "title": "Sv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "point",
+          "sku",
+          "sv",
+          "counted",
+          "reason"
+        ],
+        "title": "Reconcile",
+        "type": "object"
+      },
+      "Recount": {
+        "additionalProperties": false,
+        "properties": {
+          "counted": {
+            "maximum": 1000000,
+            "minimum": 0,
+            "title": "Counted",
+            "type": "integer"
+          },
+          "point": {
+            "pattern": "^P[1-9][0-9]{0,2}$",
+            "title": "Point",
+            "type": "string"
+          },
+          "sku": {
+            "enum": [
+              "BLK",
+              "AD-M",
+              "AD-L",
+              "CH-8Y",
+              "CAP",
+              "SOCK-M",
+              "SOCK-L"
+            ],
+            "title": "Sku",
+            "type": "string"
+          },
+          "sv": {
+            "minimum": 0,
+            "title": "Sv",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "point",
+          "sku",
+          "sv",
+          "counted"
+        ],
+        "title": "Recount",
         "type": "object"
       },
       "Return": {
@@ -842,6 +972,12 @@
           "point": {
             "type": "string"
           },
+          "recount": {
+            "type": "integer"
+          },
+          "recountVersion": {
+            "type": "integer"
+          },
           "sku": {
             "type": "string"
           },
@@ -920,7 +1056,7 @@
   "info": {
     "description": "A any scoped user, C coordinator, S shelter, P collection point, V volunteer. Epoch seconds. Integer quantities. JSON only, at most 8192 bytes.",
     "title": "Blanket Run",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -958,6 +1094,12 @@
                             "properties": {
                               "id": {
                                 "type": "string"
+                              },
+                              "lat": {
+                                "type": "number"
+                              },
+                              "lng": {
+                                "type": "number"
                               },
                               "name": {
                                 "type": "string"
@@ -1493,6 +1635,107 @@
           }
         },
         "summary": "GET events"
+      }
+    },
+    "/mapped-points": {
+      "post": {
+        "description": "Scoped roles C",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MappedSite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "lat": {
+                          "type": "number"
+                        },
+                        "lng": {
+                          "type": "number"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "v": {
+                          "type": "integer"
+                        },
+                        "zone": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "zone",
+                        "lat",
+                        "lng",
+                        "v"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST mapped-points"
       }
     },
     "/me": {
@@ -3057,6 +3300,12 @@
                               "id": {
                                 "type": "string"
                               },
+                              "lat": {
+                                "type": "number"
+                              },
+                              "lng": {
+                                "type": "number"
+                              },
                               "name": {
                                 "type": "string"
                               },
@@ -3109,6 +3358,105 @@
           }
         },
         "summary": "GET shelters"
+      },
+      "post": {
+        "description": "Scoped roles C",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MappedSite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "lat": {
+                          "type": "number"
+                        },
+                        "lng": {
+                          "type": "number"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "v": {
+                          "type": "integer"
+                        },
+                        "zone": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "zone",
+                        "lat",
+                        "lng",
+                        "v"
+                      ],
+                      "type": "object"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST shelters"
       }
     },
     "/stock": {
@@ -3360,6 +3708,152 @@
           }
         },
         "summary": "POST stock/freeze"
+      }
+    },
+    "/stock/reconcile": {
+      "post": {
+        "description": "Scoped roles C",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reconcile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Stock"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST stock/reconcile"
+      }
+    },
+    "/stock/recount": {
+      "post": {
+        "description": "Scoped roles P",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Shift-Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Recount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Stock"
+                    },
+                    "requestId": {
+                      "type": "string"
+                    },
+                    "serverTime": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "serverTime",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Success"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Rejected or unresolved"
+          }
+        },
+        "summary": "POST stock/recount"
       }
     },
     "/volunteers/assignments": {

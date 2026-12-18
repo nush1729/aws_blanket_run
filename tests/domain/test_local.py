@@ -479,3 +479,107 @@ def test_claim_against_shortage():
         )
     assert (a.result().status_code, b.result().status_code) in {(201, 409), (409, 200)}
     assert len(api.store["events"]) == 1
+
+
+def test_map_route_and_delivery():
+    for role in ["P1", "V1", "S1"]:
+        send(
+            role,
+            "shelters",
+            dict(name="Centre", zone="Delhi", lat=28.62, lng=77.2),
+            status=403,
+        )
+    for lat, lng in [(0, 0), (91, 1), (12, 181), ("28", 77)]:
+        send(
+            "C1",
+            "mapped-points",
+            dict(name="Centre", zone="Delhi", lat=lat, lng=lng),
+            status=422,
+        )
+    site = dict(name="केंद्र", zone="दिल्ली", lat=28.61, lng=77.21)
+    key = str(uuid4())
+    for _ in range(2):
+        send("C1", "mapped-points", site, key=key, status=201)
+    send("C1", "mapped-points", dict(site, name="Duplicate"), status=409)
+    assert len(api.store["events"]) == 1
+    for n, lat in enumerate([28.62, 28.64, 19.07], 6):
+        send("C1", "shelters", dict(site, name="Gate " + str(n), lat=lat), status=201)
+        send(f"S{n}", "needs", dict(site=f"S{n}", sku="BLK", total=10, E=1), status=201)
+    send("P6", "stock", dict(point="P6", sku="BLK", qty=20, sv=1))
+    v = dict(role="VOL", scopeId="V1", enabled=True)
+    now = int(time.time())
+    assert all(
+        o["need"].startswith(("S1~", "S2~", "S3~"))
+        for o in api.suggest(api.store, v, now)
+    )
+    with TestClient(api.app) as client:
+        response = client.patch(
+            "/v1/volunteers/me",
+            json=dict(point="P6", available=True, vv=1),
+            headers={
+                "X-Shift-Id": api.store["shift"],
+                "Idempotency-Key": str(uuid4()),
+                "X-Demo-Actor": "V1",
+            },
+        )
+        assert response.status_code == 200
+    offers = api.suggest(api.store, v, int(time.time()))
+    assert [o["need"] for o in offers] == ["S6~BLK", "S7~BLK"]
+    assert (
+        offers[0]["timeSource"] == "PIN_ESTIMATE"
+        and offers[0]["minutes"] < offers[1]["minutes"]
+    )
+    result = send(
+        "V1",
+        "runs/claim",
+        dict(point="P6", need="S6~BLK", qty=10, nv=1, vv=2, sv=2),
+        status=201,
+    ).json()["data"]
+    path = "runs/" + result["run"] + "/"
+    send("P6", path + "pickup", dict(rv=1, actual=10))
+    send("S6", path + "deliver", dict(rv=2, need="S6~BLK", actual=6))
+    detour = api.replan(api.store, v, result["run"], "S6", int(time.time()))
+    assert [o["target"] for o in detour] == ["S7~BLK"]
+    send(
+        "V1",
+        path + "accept-route",
+        {**{k: v for k, v in detour[0].items() if k != "extraMin"}, "from": "S6"},
+    )
+    send("S7", path + "deliver", dict(rv=4, need="S7~BLK", actual=4))
+    assert api.store["stocks"]["P6~BLK"]["D"] == 10
+
+
+@pytest.mark.parametrize("count", [0, 26, 30, 35])
+def test_reconciliation(count):
+    base = dict(point="P1", sku="BLK")
+    send("P1", "stock/freeze", dict(base, sv=1, reason="COUNT_MISMATCH", counted=0))
+    payload = dict(base, sv=2, counted=count)
+    send("P2", "stock/recount", payload, status=403)
+    send("C1", "stock/recount", payload, status=403)
+    send("P1", "stock/recount", payload)
+    approve = dict(payload, sv=3, reason="VERIFIED_RECOUNT")
+    send("P1", "stock/reconcile", approve, status=403)
+    send("C1", "stock/reconcile", dict(approve, counted=count + 1), status=409)
+    key = str(uuid4())
+    for _ in range(2):
+        send("C1", "stock/reconcile", approve, key=key)
+    st = api.store["stocks"]["P1~BLK"]
+    assert st["F"] == count and not st["frozen"] and "recount" not in st
+    assert st["J"] - st["L"] == count - 30
+    assert len(api.store["events"]) == 3
+    send("C1", "stock/reconcile", dict(approve, sv=4), status=409)
+
+
+def test_recount_protects_reservations():
+    rid = claim(q=20, status=201).json()["data"]["run"]
+    base = dict(point="P1", sku="BLK", counted=10)
+    send("P1", "stock/freeze", dict(base, sv=2, reason="COUNT_MISMATCH"))
+    send("P1", "stock/recount", dict(base, sv=3))
+    approve = dict(base, reason="VERIFIED_RECOUNT")
+    send("C1", "stock/reconcile", dict(approve, sv=4), status=409)
+    send("C1", "runs/" + rid + "/cancel", dict(rv=1, reason="COUNT_MISMATCH"))
+    for sv in (4, 5):
+        send("C1", "stock/reconcile", dict(approve, sv=sv), status=409)
+    send("P1", "stock/recount", dict(base, sv=5))
+    send("C1", "stock/reconcile", dict(approve, sv=6))
+    assert api.store["stocks"]["P1~BLK"]["F"] == 10

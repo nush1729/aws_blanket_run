@@ -198,3 +198,26 @@ def test_privilege_and_invite_controls(client):
         assert c.post("/v1/auth/signup", json=dict(body, **data)).status_code == 422
     accounts.invites[accounts.digest(code)]["expires"] = 0
     assert c.post("/v1/auth/signup", json=dict(body, invite=code)).status_code == 422
+
+
+def test_mapped_registry_survives_reload(client):
+    c = client
+    register(c, "owner", kind="coordinator")
+    for n in range(6, 11):
+        for path in ("mapped-points", "shelters"):
+            write(
+                c,
+                path,
+                dict(name=path + str(n), zone="Delhi", lat=28 + n / 100, lng=77.2),
+                201,
+            )
+    org = accounts.member(c.cookies.get("br_session"))["org"]
+    api.private.pop(org)
+    assert read_shift(c, "collection-points")["items"][-1]["id"] == "P10"
+    assert read_shift(c, "shelters")["items"][-1]["lat"] == 28.1
+    code = c.post("/v1/auth/invite", json=dict(alias="S10")).json()["data"]["invite"]
+    register(c, "shelter", kind="team", invite=code)
+    write(c, "needs", dict(site="S10", sku="BLK", total=4, E=1), 201)
+    assert read_shift(c, "needs")["items"][0]["G"] == 4
+    register(c, "another", kind="coordinator")
+    assert len(read_shift(c, "shelters")["items"]) == 5
