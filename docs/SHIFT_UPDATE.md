@@ -1,3 +1,5 @@
+**Current update** · [v1.2 mapped locations and reconciliation](MAPPED_SITES.md) overrides the v1.1 site and stock limits below.
+
 # Developer 1 change record · 18 December 2026 · proposed v1.1
 
 This amendment supersedes earlier signup, fixed pickup site, theme and verification assumptions. It changes no AWS resources. Local support and hosted approval are separate. Keep the existing cost gate, scoped identity checks and joint contract review.

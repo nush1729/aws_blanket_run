@@ -11,3 +11,5 @@
 | A7 · Named counters share an existing hub | Preserve verified route edges and keep separate balances | Validated coordinates, hours and travel data become available |
 | A8 · Freeze on discrepancy | Retain the original ledger and show the reported count | Audited supervised recounts are available |
 | A9 · Explicit cancellation, return and incident | Keep custody until staff attest a return | An approved transfer process exists |
+
+A10 · v1.2 extends A7. Use separate coordinate and synthetic networks until a verified road service is available. A11 · Retain A8 freezes until the owning point recounts and a different role approves the same version. Preserve all custody and reservation balances.

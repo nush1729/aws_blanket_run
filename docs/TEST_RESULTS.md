@@ -2,6 +2,14 @@
 
 Local macOS, Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome 159.0.8154.107. No cloud resources used. The results describe synthetic runs.
 
+## v1.2 verification · 3df2e5a
+
+44 Python tests, 14 browser tests, both production builds, five synthetic scenarios, intercepted identity test and hosted ZIP scan passed. A shared fixture initially exposed a single mapped option to a two-option synthetic test. The mapped test now creates its own private team. The first hosted scan found a local role switch in the mapping chunk. The hosted build now excludes it.
+
+* Map tests cover invalid coordinates and roles, duplicate locations, tenant isolation, registered S10 after reload, a distant shelter outside the available window, a 10-unit claim, six delivered and four rerouted to a second shelter.
+* Recounts of zero, 26, 30 and 35 against 30 recorded tested losses, no change and gains. Stale versions, wrong roles, approval replay and a recount below held quantity were tested.
+* A 390px browser flow registered both site types, used real app staff assignments, blocked tile requests, reported a shortage, recounted, approved and checked marker and directions output. [Desktop](sites1366.png) and [mobile](sites390.png) previews used live map tiles for sample coordinates with isolated local data. The 390px and 1366px layouts had no horizontal overflow. GPS accuracy, real directions, hosted deployment and physical devices remain unverified.
+
 ## v1.1 verification · fe9a3b1
 
 A separate local checkout of fe9a3b1 also passed 37 Python and 13 browser tests, a production build and deterministic contract regeneration.

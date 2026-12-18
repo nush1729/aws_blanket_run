@@ -1,6 +1,6 @@
 # Blanket Run
 
-Coordinate donated winter supplies from pickup to confirmed receipt. The [web app](http://127.0.0.1:5173/) includes a mobile layout and installable web manifest. This is a local training release. All locations on the map, accounts used in demos, quantities and travel times are synthetic.
+Coordinate donated winter supplies from pickup to confirmed receipt. The [web app](http://127.0.0.1:5173/) includes a mobile layout and installable web manifest. This is a local training release. The seeded demo uses fictional sites. Coordinators can register public facility coordinates separately. Training counts and travel times are illustrative.
 
 ![Blanket Run homepage](docs/home1366.png)
 
@@ -32,10 +32,16 @@ Use 127.0.0.1 in the browser. Keep both servers on loopback. Desktop and mobile 
 
 ## Start a staffed training shift
 
-1. As coordinator, use Inventory → Register collection point for an additional counter at a mapped hub. In Overview issue separate invitations for the pickup point, a volunteer and a shelter. Use different browser profiles.
+1. As coordinator, choose Inventory → Add collection point on map and Demand → Add shelter on map. Register collection point also supports an extra counter at a fictional hub. In Overview issue separate invitations for the pickup point, a volunteer and a shelter. Use different browser profiles.
 2. Staff add verified items. The volunteer checks the vehicle, duty end and pickup point in My shift, then reviews Offers. The coordinator sees the registered username, availability and assignment in Fleet. A proposal only becomes a reservation on the volunteer’s confirmation.
 3. Before pickup, cancel a hold if unavailable. To stop receiving offers, go off duty in My shift. After pickup, choose a return plan if delivery fails. Point staff must check the load back in. Use Report incident for a breakdown, loss or unresolved discrepancy and contact the coordinator.
-4. Report shortage at the point with the actual on-site count including holds. A zero count is valid. Review the freeze in Exceptions. Pending goods remain accounted for. See [operational limits](docs/KNOWN_ISSUES.md).
+4. Report shortage at the point with the actual on-site count including holds. A zero count is valid. Point staff submit the recount. An independent coordinator approves it in Inventory after resolving any conflicting holds. Pending goods remain accounted for. See [operational limits](docs/KNOWN_ISSUES.md).
+
+## Mapped locations
+
+[Step-by-step instructions](docs/MAPPED_SITES.md) · [Mobile preview](docs/sites390.png). Route estimates use direct distance and assumed travel speed. A Google Maps link opens driving directions on request. The existing video covers the earlier synthetic scenarios.
+
+![Mapped site example with illustrative Delhi coordinates](docs/sites1366.png)
 
 ## Try a route change
 
@@ -61,7 +67,7 @@ Playwright uses installed Chrome. The UI tests use ports 8071 and 4173. The five
 
 ## Handoff
 
-Start with [v1.1 changes](docs/SHIFT_UPDATE.md). See [Developer 2 integration](docs/DEVELOPER_2_HANDOFF.md), [test results](docs/TEST_RESULTS.md), [limitations](docs/KNOWN_ISSUES.md) and [project status](docs/PROJECT_STATUS.md). The hosted ZIP requires the public settings and identity adapter before deployment. No AWS changes have been made by Developer 1.
+Start with [v1.2 routing and reconciliation](docs/MAPPED_SITES.md) and [team onboarding](docs/SHIFT_UPDATE.md). See [Developer 2 integration](docs/DEVELOPER_2_HANDOFF.md), [test results](docs/TEST_RESULTS.md), [limitations](docs/KNOWN_ISSUES.md) and [project status](docs/PROJECT_STATUS.md). The hosted ZIP requires the public settings and identity adapter before deployment. No AWS changes have been made by Developer 1.
 
 ## Credits
 

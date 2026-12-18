@@ -1,6 +1,6 @@
 # Developer 2 integration
 
-The app branch is app/vertical-slice. Review the [v1.1 onboarding and operations changes](SHIFT_UPDATE.md) first. The engine, contract and client candidate are at fe9a3b1. No changes have been pushed. The shared remote had only 6544cc7 at handoff inspection. Review the supplied branch privately before integration.
+The app branch is app/vertical-slice. Read [v1.2 Claude instructions](MAPPED_SITES.md) and [onboarding](SHIFT_UPDATE.md) first. The engine, contract and client candidate are at 3df2e5a. No changes have been pushed. The shared remote had only 6544cc7 at handoff inspection. Review the supplied branch privately before integration.
 
 ## 1. Compare the contract
 
@@ -13,11 +13,11 @@ shasum -a 256 shared/openapi.yaml
 git diff --exit-code -- shared fixtures
 ```
 
-Expected SHA-256 is `603bd7c112158cb9881c48b87d3676888a8ac6ab9389873c3cbf1e962f6bb94d`. [OpenAPI 3.1](../shared/openapi.yaml) uses JSON syntax. Review [wire examples](../shared/examples.json), [one exact guarded claim](../shared/claim-plan.json), and [five cases](../fixtures/manifest.json). The fixed T1 snapshots are for comparison. Regenerate timestamps relative to trusted server time using backend.local.seed.seed(now, case) in a seed tool. Give each real rehearsal its own partition. Do not expose reset to browsers.
+Expected SHA-256 is `df67f2356dfbbdd0c7d56a15335c7bb5ce5577272b7e878c961b5c93cd2e0812`. [OpenAPI 3.1](../shared/openapi.yaml) uses JSON syntax. Review [wire examples](../shared/examples.json), [one exact guarded claim](../shared/claim-plan.json), and [five cases](../fixtures/manifest.json). The fixed T1 snapshots are for comparison. Regenerate timestamps relative to trusted server time using backend.local.seed.seed(now, case) in a seed tool. Give each real rehearsal its own partition. Do not expose reset to browsers.
 
 ## 2. Bind the domain
 
-* The pure modules [engine](../backend/domain/engine.py) and [queries](../backend/domain/queries.py) have no web framework or AWS dependency. Use the verified member subject, enabled flag, role and scopeId. C1, P1–P5 plus registered P6–P9, S1–S5 and V1–V6 are synthetic scopes. Map hosted identities server-side. Never accept X-Demo-Actor in cloud.
+* The pure modules [engine](../backend/domain/engine.py) and [queries](../backend/domain/queries.py) have no web framework or AWS dependency. Use the verified member subject, enabled flag, role and scopeId. C1, P1–P5, S1–S5, registered P6–P999 and S6–S999 and V1–V6 are synthetic scopes. Map hosted identities server-side. Never accept X-Demo-Actor in cloud.
 * Validate path, method and strict JSON fields with [shared validation](../shared/validation.py) or equivalent contract checks before calling decide. The validator requires Pydantic if imported. Keep FastAPI, local accounts and test dependencies out of Lambda. Normalize stored numbers into integer quantities, epochs and revisions, with numeric exposure and aggregate share for scoring. Convert numeric results for the storage serializer at the adapter boundary.
 * Use the complete small shift for balance validation. Include all historical runs, current links and the time matrix. The current check_invariants implementation checks global totals. Supplying a partial set of linked rows can cause a false rejection. Never rely on map order. Use visited to order the keys still present in legs.
 * Authenticate and reauthorize each request, including retries. Guard enabled membership, organization, active shift, policy and matrix versions in the adapter. Use a canonical intent digest under subject, shift and idempotency UUID. Supply the deterministic run ID and UTC seconds. Treat plan.expected as conditional versions and plan.writes as replacement rows. A zero expected version means absent. Apply the condition to the same write for changed rows. Persist the audit event and original successful command result in the same transaction. Store receipt results by subject. Network uncertainty must preserve the original key. Recover via GET /commands/{key}. A 404 UNKNOWN is inconclusive.

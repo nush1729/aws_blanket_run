@@ -21,3 +21,6 @@ Recovery · Return, lost response and breakdown retention. See [verification](TE
 <!-- ae783474-fcd2-586d-b450-04bc2b01b761 -->
 
 Operations · Coverage, pooling, P6 registration and zero count. See [verification](TEST_RESULTS.md).
+<!-- 066110f5-913b-5d6e-8988-e26d05cdc19e -->
+
+v1.2 · Direct-distance travel estimates for mapped pairs only. Verified recount and coordinator approval preserve held and carried quantities. See [tests](TEST_RESULTS.md).

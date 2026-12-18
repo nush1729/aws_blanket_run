@@ -6,3 +6,5 @@
 * fe9a3b1 introduced [v1.1 volunteer and inventory changes](SHIFT_UPDATE.md). [Verification](TEST_RESULTS.md) includes local browser and API evidence.
 
 [App review](FRONTEND_LOG.md) and [domain review](DOMAIN_LOG.md) record retrospective verification times. They are not original implementation timestamps. Developer 2 supplies cloud checkpoints separately.
+
+18 December · 3df2e5a implemented [mapped registration and reconciliation](MAPPED_SITES.md). The private mobile test isolates its site directory from the synthetic scenarios. The hosted package excludes local role switching.

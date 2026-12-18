@@ -10,3 +10,5 @@ The source photos and web adaptations remain under [CC BY-SA 4.0](https://creati
 | 8.jpg | [Donate old clothes in Delhi](https://commons.wikimedia.org/wiki/File:Donate_Old_Clothes_in_Delhi.jpg) | Pushti Foundation |
 
 The v1.1 theme uses the same four photographs. The overlay and animated headings are separate interface layers.
+
+The v1.2 [desktop](sites1366.png) and [mobile](sites390.png) examples show illustrative pins and map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). These are training examples, not verified addresses. [Leaflet license](../frontend/public/leaflet-license.txt).

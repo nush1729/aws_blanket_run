@@ -5,3 +5,7 @@ Introduced the Delhi photo carousel, About page, touch and keyboard interactions
 ## v1.1 · fe9a3b1
 
 Volunteer-first signup and later team joining, scoped counter registration, fleet staffing filters, selectable pickup point, zero-stock discrepancy reports, cancellation and return reasons, improved zoom handling and a warm responsive interface. See [Developer 2 changes](SHIFT_UPDATE.md).
+
+## v1.2 · 3df2e5a
+
+Added public facility pins, dynamic point and shelter scopes, coordinate-based travel estimates, directions links, registered-site maps, and versioned point recounts with coordinator approval.
