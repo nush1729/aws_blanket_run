@@ -1,0 +1,41 @@
+# Verification · 18 December 2026 IST
+
+Local macOS, Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome 159.0.8154.107. No cloud resources used. The results describe synthetic runs.
+
+## v1.1 verification · fe9a3b1
+
+A separate local checkout of fe9a3b1 also passed 37 Python and 13 browser tests, a production build and deterministic contract regeneration.
+
+The app workspace passed 37 Python tests, 13 browser tests, both production builds, the intercepted hosted check and all five scenario rehearsals. The web packaging scan passed. The 200% CSS zoom check covered twelve pages in Chrome. A three-account browser test covered solo signup, cancellation, joining with a code, registering P6, moving a driver, counting zero of one and reviewing the shortage. The session suite checked invalid roles, expired codes, takeover attempts, rejection of a move during a hold, invite consumption, old session revocation and roster isolation.
+
+The extra point tests covered a repeated creation with one event, duplicate names, storage reload, route feasibility, cross-point rejection, stale counts and a freeze with five reserved of twelve. A simultaneous claim and shortage produced one successful writer. A breakdown during return kept all 30 units in custody, locked the volunteer and rejected a false check-in. A scenario locator initially expected the old inventory label. The final run checked the same amounts under the revised label.
+
+## Earlier clean checkout
+
+A local clone of d82cc26 used a fresh virtual environment, pinned requirements, npm ci and a production build. The Python suite passed 32 tests. The initial browser suite passed 11 tests. The hosted build passed its intercepted identity test. All five disposable scenarios passed. Contract regeneration left the fixtures and schema unchanged. The test client emits one Starlette deprecation warning about httpx.
+
+## Observed behavior
+
+| Case | Local evidence |
+| --- | --- |
+| Claim race | Two browser contexts released together, HTTP 201 and 409, one event, P1 F10 R20 and loser sees a fresh 10-unit option |
+| Changed destination | V4 picked 30. S1 changed to 10. Van kept 30 with 20 unassigned. Consent added S2 and 13 minutes. Confirmed D30 C0 and S2 G5 |
+| Decline | Python API flow confirmed D10 F20 after S1 receipt and P1 return. Volunteer lock cleared |
+| Lost response | Browser aborted a committed pickup response, recovered through the original command receipt and completed both deliveries |
+| No-show | Explicit coordinator expiry restored P2 F12. Repeated expiry rejected. No scheduler claim |
+| Pooling | P2 held 12 and P3 held 13. Both arrivals confirmed, S2 Y25 |
+| Coverage | Central had 20/55 committed and zero received. V3 saw the unserved East alternative in the same band |
+| Failure cases | Invalid quantities, overcapacity, missing travel edge, stale confirmation, closed window, empty and frozen stock, off-duty profile, role violations, wrong shift, partial refusal, damaged return, stale detour, expired pickup, incident and injected last-write failure |
+| Sessions | New private coordinator invited a second profile as V1. V1 claimed 20. Coordinator saw the reservation after sign-out and sign-in. Duplicate registration, wrong password, expired session, origin rejection, reused invite, and cross-role reads tested |
+| UI | Keyboard skip link, carousel pause and arrow controls, credits, responsive routes, both themes, reduced motion, tab navigation, offline banner and reconnection. Browser widths 360, 390, 768 and 1280. Additional screenshots at 1366 and 360 |
+| Hosted boundary | Stand-in ES module and intercepted HTTPS responses. Verified /me, volunteer read, Bearer and shift headers, 401 and absence of demo calls. ZIP scan excluded local headers, identity chooser, demo routes and loopback URLs |
+
+[Python tests](../tests/domain) · [API examples](../tests/integration/ui_contract_test.py) · [UI tests](../frontend/tests) · [Scenario driver](../frontend/scenarios.mjs) · [Intercepted adapter](../frontend/hosted-check.mjs)
+
+## Local performance
+
+[Measurements](lab.json) cover six unthrottled fresh Chrome contexts, three per width. Observed LCP 116–528 ms at 360 and 84–548 ms at 1280. Largest layout shift score was 0.00098. A theme toggle through two frames took 23–34 ms. The main production JS chunk was about 133 KB gzip. Local /me took 39.4 ms on the first request and 2.24 ms warm p95 across 20 samples. These lab figures do not measure field INP, real mobile networks or cloud performance.
+
+## Remaining evidence
+
+R17 requires an independent new tester. No physical phone, screen-reader audit, AWS transaction, hosted callback, actual hosted denial, real token renewal, real scheduler or dual-owner sign-off was observed. Automated cases cover representative inputs and interleavings. They do not establish exhaustive correctness.

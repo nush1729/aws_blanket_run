@@ -1,0 +1,3 @@
+# Contract v1.1
+
+The [schema](../shared/openapi.yaml), [examples](../shared/examples.json), [fixtures](../fixtures/manifest.json) and [handoff](DEVELOPER_2_HANDOFF.md) are the integration references. Candidate fe9a3b1 ([delta](SHIFT_UPDATE.md)) awaits joint approval. Local /v1/auth routes and X-Demo-Actor are strictly outside this contract.

@@ -1,0 +1,23 @@
+<!-- 30c75daa-3a10-54bc-ab63-95d9114f6bcd -->
+
+Contract · OpenAPI examples and guard plan. See [verification](TEST_RESULTS.md).
+
+<!-- f9b29841-c390-5891-972e-035ab0a6f36d -->
+
+Scoped reads · Shift checks and role isolation. See [verification](TEST_RESULTS.md).
+
+<!-- 0eda0dc3-3f62-542a-9377-ef9e3a3eb0b2 -->
+
+Claim · 201 and 409 with one event and F10 R20. See [verification](TEST_RESULTS.md).
+
+<!-- 387955a5-68c2-5063-b78c-7d5c92f48827 -->
+
+Custody · 30 carried after pickup and 20 unassigned on need reduction. See [verification](TEST_RESULTS.md).
+
+<!-- 7348a07e-a940-5364-84f8-4b9fcd38873b -->
+
+Recovery · Return, lost response and breakdown retention. See [verification](TEST_RESULTS.md).
+
+<!-- ae783474-fcd2-586d-b450-04bc2b01b761 -->
+
+Operations · Coverage, pooling, P6 registration and zero count. See [verification](TEST_RESULTS.md).

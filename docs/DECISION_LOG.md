@@ -1,0 +1,13 @@
+# App decisions
+
+| Decision | Reason | Revisit when |
+| --- | --- | --- |
+| A1 · Private training accounts alongside an isolated demo | Let users experience sign-up while keeping role selection out of private shifts | Real identity facade is available |
+| A2 · One responsive web app | Share route revisions, controls and accessibility behavior | Native functionality is required |
+| A3 · Independent source runs | Preserve source-specific custody, expiry and returns | Per-leg pickup custody is designed and verified |
+| A4 · Receiver confirmation | Preserve institutional accountability without beneficiary photos or location history | A supplementary code is approved and tested |
+| A5 · No automatic detour | The volunteer must review the changed itinerary | Keep explicit consent in future versions |
+| A6 · Volunteer by default | Avoid assigning coordinator privileges on ordinary registration | Hosted onboarding and approval are verified |
+| A7 · Named counters share an existing hub | Preserve verified route edges and keep separate balances | Validated coordinates, hours and travel data become available |
+| A8 · Freeze on discrepancy | Retain the original ledger and show the reported count | Audited supervised recounts are available |
+| A9 · Explicit cancellation, return and incident | Keep custody until staff attest a return | An approved transfer process exists |

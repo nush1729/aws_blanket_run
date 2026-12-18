@@ -1,0 +1,431 @@
+<!-- 30c75daa-3a10-54bc-ab63-95d9114f6bcd -->
+## Stage 00 · PARTIAL
+
+**owner** "app"
+
+**stage** "00"
+
+**status** "PARTIAL"
+
+**startedIST** "2026-12-18T07:28:04.824073+05:30"
+
+**done** ["Contract · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** [".venv/bin/python -m pytest -q"]
+
+**tests** [{"name": "OpenAPI examples and guard plan", "environment": "local", "outcome": "PASS"}]
+
+**issues** ["Developer 2 approval"]
+
+**remaining** ["Developer 2 approval"]
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "OpenAPI examples and guard plan · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["shared/openapi.yaml"]
+
+**domainSummary** "Contract · OpenAPI examples and guard plan. See [verification](TEST_RESULTS.md)."
+
+**finishedIST** "2026-12-18T07:28:04.884834+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- 1a4f8494-39a2-5a13-95c8-1850f9fe371b -->
+## Stage 01 · DONE
+
+**owner** "app"
+
+**stage** "01"
+
+**status** "DONE"
+
+**startedIST** "2026-12-18T07:28:04.913181+05:30"
+
+**done** ["Foundation · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** ["npm --prefix frontend run test:e2e"]
+
+**tests** [{"name": "Production bundle and role entry", "environment": "local", "outcome": "PASS"}]
+
+**issues** []
+
+**remaining** []
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "Production bundle and role entry · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["frontend/src/main.tsx"]
+
+**finishedIST** "2026-12-18T07:28:04.955338+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- f9b29841-c390-5891-972e-035ab0a6f36d -->
+## Stage 02 · DONE
+
+**owner** "app"
+
+**stage** "02"
+
+**status** "DONE"
+
+**startedIST** "2026-12-18T07:28:04.978866+05:30"
+
+**done** ["Scoped reads · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** [".venv/bin/python -m pytest -q"]
+
+**tests** [{"name": "Shift checks and role isolation", "environment": "local", "outcome": "PASS"}]
+
+**issues** []
+
+**remaining** []
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "Shift checks and role isolation · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["backend/domain/queries.py"]
+
+**domainSummary** "Scoped reads · Shift checks and role isolation. See [verification](TEST_RESULTS.md)."
+
+**finishedIST** "2026-12-18T07:28:05.020051+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- 0eda0dc3-3f62-542a-9377-ef9e3a3eb0b2 -->
+## Stage 03 · DONE
+
+**owner** "app"
+
+**stage** "03"
+
+**status** "DONE"
+
+**startedIST** "2026-12-18T07:28:05.042338+05:30"
+
+**done** ["Claim · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** ["cd frontend && node scenarios.mjs --film"]
+
+**tests** [{"name": "201 and 409 with one event and F10 R20", "environment": "local", "outcome": "PASS"}]
+
+**issues** []
+
+**remaining** []
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "201 and 409 with one event and F10 R20 · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["backend/domain/engine.py"]
+
+**domainSummary** "Claim · 201 and 409 with one event and F10 R20. See [verification](TEST_RESULTS.md)."
+
+**finishedIST** "2026-12-18T07:28:05.084101+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- 387955a5-68c2-5063-b78c-7d5c92f48827 -->
+## Stage 04 · DONE
+
+**owner** "app"
+
+**stage** "04"
+
+**status** "DONE"
+
+**startedIST** "2026-12-18T07:28:05.106056+05:30"
+
+**done** ["Custody · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** [".venv/bin/python -m pytest -q"]
+
+**tests** [{"name": "30 carried after pickup and 20 unassigned on need reduction", "environment": "local", "outcome": "PASS"}]
+
+**issues** []
+
+**remaining** []
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "30 carried after pickup and 20 unassigned on need reduction · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["tests/domain/test_local.py"]
+
+**domainSummary** "Custody · 30 carried after pickup and 20 unassigned on need reduction. See [verification](TEST_RESULTS.md)."
+
+**finishedIST** "2026-12-18T07:28:05.147555+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- 7348a07e-a940-5364-84f8-4b9fcd38873b -->
+## Stage 05 · DONE
+
+**owner** "app"
+
+**stage** "05"
+
+**status** "DONE"
+
+**startedIST** "2026-12-18T07:28:05.169329+05:30"
+
+**done** ["Recovery · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** [".venv/bin/python -m pytest -q"]
+
+**tests** [{"name": "Return, lost response and breakdown retention", "environment": "local", "outcome": "PASS"}]
+
+**issues** []
+
+**remaining** []
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "Return, lost response and breakdown retention · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["tests/domain/test_local.py"]
+
+**domainSummary** "Recovery · Return, lost response and breakdown retention. See [verification](TEST_RESULTS.md)."
+
+**finishedIST** "2026-12-18T07:28:05.209676+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- ae783474-fcd2-586d-b450-04bc2b01b761 -->
+## Stage 06 · DONE
+
+**owner** "app"
+
+**stage** "06"
+
+**status** "DONE"
+
+**startedIST** "2026-12-18T07:28:05.231079+05:30"
+
+**done** ["Operations · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** ["npm --prefix frontend run test:e2e"]
+
+**tests** [{"name": "Coverage, pooling, P6 registration and zero count", "environment": "local", "outcome": "PASS"}]
+
+**issues** []
+
+**remaining** []
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "Coverage, pooling, P6 registration and zero count · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["frontend/tests/account.spec.ts"]
+
+**domainSummary** "Operations · Coverage, pooling, P6 registration and zero count. See [verification](TEST_RESULTS.md)."
+
+**finishedIST** "2026-12-18T07:28:05.271897+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- 22e99e86-1d75-53b3-911b-b40ffdce85f5 -->
+## Stage 07 · DONE
+
+**owner** "app"
+
+**stage** "07"
+
+**status** "DONE"
+
+**startedIST** "2026-12-18T07:28:05.293523+05:30"
+
+**done** ["Local rehearsal · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** ["npm --prefix frontend run test:e2e"]
+
+**tests** [{"name": "Separate contexts completed signup and assignment", "environment": "local", "outcome": "PASS"}]
+
+**issues** []
+
+**remaining** []
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "Separate contexts completed signup and assignment · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["frontend/tests/account.spec.ts"]
+
+**finishedIST** "2026-12-18T07:28:05.334442+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- 21877676-fe0e-525e-a9be-220eb7d9d999 -->
+## Stage 08 · BLOCKED
+
+**owner** "app"
+
+**stage** "08"
+
+**status** "BLOCKED"
+
+**startedIST** "2026-12-18T07:28:05.356013+05:30"
+
+**done** ["AWS integration · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** ["npm --prefix frontend run test:hosted"]
+
+**tests** [{"name": "Intercepted adapter smoke only", "environment": "local", "outcome": "PASS"}]
+
+**issues** ["Developer 2 hosted inputs and live evidence"]
+
+**remaining** ["Developer 2 hosted inputs and live evidence"]
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "Intercepted adapter smoke only · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["frontend/hosted-check.mjs"]
+
+**finishedIST** "2026-12-18T07:28:05.396799+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- 5e8b89de-4141-5fe4-990f-90320754fa16 -->
+## Stage 09 · PARTIAL
+
+**owner** "app"
+
+**stage** "09"
+
+**status** "PARTIAL"
+
+**startedIST** "2026-12-18T07:28:05.419393+05:30"
+
+**done** ["Interface · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** ["npm --prefix frontend run test:e2e"]
+
+**tests** [{"name": "Responsive browser checks and 200 percent CSS zoom", "environment": "local", "outcome": "PASS"}]
+
+**issues** ["Physical phone and independent R17 review"]
+
+**remaining** ["Physical phone and independent R17 review"]
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "Responsive browser checks and 200 percent CSS zoom · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["frontend/tests/dashboard.spec.ts"]
+
+**finishedIST** "2026-12-18T07:28:05.460365+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- e47a329f-5cc4-5abb-8261-aac3c701bc13 -->
+## Stage 10 · PARTIAL
+
+**owner** "app"
+
+**stage** "10"
+
+**status** "PARTIAL"
+
+**startedIST** "2026-12-18T07:28:05.481708+05:30"
+
+**done** ["Joint verification · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** ["cd frontend && node scenarios.mjs --film"]
+
+**tests** [{"name": "Five local scenarios", "environment": "local", "outcome": "PASS"}]
+
+**issues** ["Joint AWS verification"]
+
+**remaining** ["Joint AWS verification"]
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "Five local scenarios · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["frontend/scenarios.mjs"]
+
+**finishedIST** "2026-12-18T07:28:05.522529+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""
+
+<!-- b1cd4735-7935-50ad-9818-cedd40cd83c4 -->
+## Stage 11 · PARTIAL
+
+**owner** "app"
+
+**stage** "11"
+
+**status** "PARTIAL"
+
+**startedIST** "2026-12-18T07:28:05.544235+05:30"
+
+**done** ["Release · retrospective local review"]
+
+**decisions** ["Use v1.1 changes in docs/SHIFT_UPDATE.md"]
+
+**commands** ["cd frontend && node scenarios.mjs --film"]
+
+**tests** [{"name": "165 second synthetic walkthrough", "environment": "local", "outcome": "PASS"}]
+
+**issues** ["Hosted release and both owners’ approval"]
+
+**remaining** ["Hosted release and both owners’ approval"]
+
+**handoff** "See docs/NEXT_STEPS.md and docs/DEVELOPER_2_HANDOFF.md"
+
+**evidence** "165 second synthetic walkthrough · local exit 0 · docs/TEST_RESULTS.md"
+
+**artifacts** ["demo/blanket-run.mp4"]
+
+**finishedIST** "2026-12-18T07:28:05.585675+05:30"
+
+**headBeforeLog** "fe9a3b1"
+
+**workingPaths** ""

@@ -1,0 +1,7 @@
+# Local candidate · 18 December 2026
+
+Introduced the Delhi photo carousel, About page, touch and keyboard interactions, local training accounts, role invitations, eight operations views, inventory and demand history, volunteer suggestions, custody, rerouting, receipts, returns, manual expiry and incident review. Added the hosted client boundary, scenario tests and captioned fallback.
+
+## v1.1 · fe9a3b1
+
+Volunteer-first signup and later team joining, scoped counter registration, fleet staffing filters, selectable pickup point, zero-stock discrepancy reports, cancellation and return reasons, improved zoom handling and a warm responsive interface. See [Developer 2 changes](SHIFT_UPDATE.md).
