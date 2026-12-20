@@ -2,24 +2,42 @@
   <img src="frontend/public/logo.svg" width="88" alt="Ember flame and stitched blanket">
   <h1>Ember</h1>
   <strong>Keep the warmth going.</strong>
-  <p>Plan a winter relief run, adapt when needs change, and account for every blanket.</p>
+  <p>Winter relief coordination for India, starting in Delhi. Every blanket is matched to a need, followed on the road and accounted for at the end of the night.</p>
 
-  <a href="#start-locally">Quick start</a> ·
-  <a href="demo/ember.mp4">Watch the 2m 45s demo</a> ·
-  <a href="#follow-a-delivery">Delivery flow</a> ·
-  <a href="docs/DEVELOPER_2_HANDOFF.md">AWS integration</a>
+  <a href="https://d1sutx2ctjn8oe.cloudfront.net">Live site</a> ·
+  <a href="demo/ember.mp4">2m 45s walkthrough</a> ·
+  <a href="#on-aws">AWS</a> ·
+  <a href="docs/HOSTED_ACCEPTANCE.md">Hosted evidence</a>
 </div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark1366.png">
-  <img src="docs/home1366.png" width="100%" alt="Ember winter relief homepage">
+  <img src="docs/home1366.png" width="100%" alt="Ember home page">
 </picture>
+
+## The problem
+
+Winter donation drives fail in the last mile. Blankets pile up at one collection point while a shelter across the city runs out, requests change after a van has left, and nobody can say where the remaining units ended up.
+
+Ember connects donors, volunteers, collection points and shelters on one live ledger, so a change of plan never loses a blanket.
+
+## Features
+
+| | |
+| --- | --- |
+| **Four roles, one shift** | Coordinator, collection point, volunteer and shelter each see only what their part of the night needs. |
+| **Route offers and holds** | The engine proposes runs by urgency and distance. Stock is reserved only when a volunteer confirms the claim. |
+| **Changing needs** | If a shelter lowers its request mid-run, the surplus stays on the volunteer's load until a second stop or a confirmed return. |
+| **Ledger you can audit** | Available, reserved, on board, received, returned, carried and lost are tracked as one identity. Nothing disappears. |
+| **Independent recounts** | A count at a collection point is approved by a different coordinator, with held units included. |
+| **Delhi planner** | Next-run cards with OpenStreetMap road routes, ETAs, blanket load along the run and who is on board. |
+| **Cold-night forecast** | A small regression model trained on Delhi weather estimates tomorrow's minimum temperature and the blanket demand it implies. |
+| **Donate and partner** | Donors pledge blankets, clothes or money. NGOs and shelters ask for a run in their area through Contact us. |
+| **Safe retries** | Every command carries an idempotency key, so a lost response never double-books stock. |
 
 ## Follow a delivery
 
-A volunteer leaves Paharganj with **30 blankets**. On the way, Daryaganj shelter updates its request. It can take **10**. Where do the other **20** go?
-
-Ember keeps those 20 on the volunteer’s load while they decide whether to take a second stop. The shift ends with a receipt from Yamuna Pushta or a confirmed return to Paharganj. The coordinator can follow both outcomes in Inventory and Activity.
+A volunteer leaves Paharganj with **30 blankets**. On the way, Daryaganj shelter lowers its request to **10**. Where do the other **20** go?
 
 ```mermaid
 flowchart TD
@@ -37,128 +55,65 @@ flowchart TD
     class H,I outcome
 ```
 
-[Try this scenario step by step](#try-a-route-change) · [Explore the map](docs/sites1366.png) · [See both themes](docs/BRAND.md)
+Both outcomes close the ledger to zero carried units.
 
-## Four roles, one shift
+## How it fits together
 
-| Role | What they do | Preview |
+```mermaid
+flowchart LR
+    U["Browser or phone"] -->|HTTPS| CF["CloudFront"]
+    CF --> S3["S3 · React app"]
+    U -->|Sign in · PKCE| CG["Cognito"]
+    U -->|Bearer token| API["API Gateway · HTTP API"]
+    API --> L["Lambda · Python 3.14"]
+    L --> E["Domain engine"]
+    L --> DB[("DynamoDB")]
+```
+
+- **Domain engine** is pure Python: `decide(snapshot, command, actor, now)` returns events or a refusal. The same code runs in the local simulator and in Lambda.
+- **Contract** is [OpenAPI v1.2.0](shared/openapi.yaml). The frontend, the local API and the cloud handler are all checked against it.
+- **Ledger identity** held by every state: `I + J = F + R + C + D + Q + L`.
+
+## On AWS
+
+Region **ap-south-1 (Mumbai)**. One SAM stack, `ember-demo`, defined in [infrastructure/template.yaml](infrastructure/template.yaml).
+
+| Layer | Service | Notes |
 | --- | --- | --- |
-| Coordinator | Register sites on the map, monitor availability and approve independent recounts | [Fleet](docs/fleet1366.png) |
-| Collection point | Verify stock, confirm handoffs and report shortages | [Inventory](docs/inventory1366.png) |
-| Volunteer | Set availability, claim an offer, accept a detour or arrange a return | [Dispatch](docs/dispatch1366.png) |
-| Shelter | Revise requests and confirm actual quantities received | [Demand](docs/demand1366.png) |
+| Hosting | S3 and CloudFront | Private bucket reached through origin access control. A CloudFront function serves deep links. |
+| Identity | Cognito user pool | Authorization code flow with PKCE, a resource-server scope, no client secret. Roles are bound to accounts by an operator tool. |
+| API | API Gateway HTTP API | Every route requires a bearer token. Unauthenticated calls return 401. |
+| Compute | Lambda, Python 3.14 | One handler wraps the domain engine. |
+| Data | DynamoDB, provisioned | Single table. Commands commit as one transaction with a conditional version check, so concurrent writers cannot overwrite each other. |
+| Operations | CloudWatch Logs | API function logs with one-day retention to keep cost near zero. |
 
-<p align="center">
-  <img src="docs/dashboards360.png" width="31%" alt="Mobile operations overview">
-  <img src="docs/sites390.png" width="33%" alt="Mobile site registration map">
-  <img src="docs/dashboards-dark360.png" width="31%" alt="Mobile operations in dark mode">
-</p>
+Design choices that keep it cheap and safe: a free-plan account, provisioned capacity kept small, no NAT or servers, and the whole stack removable with `sam delete`. The hosted acceptance run reports claim, pickup, request shrink, receipt, recount and approval passing; the evidence is in [docs/HOSTED_ACCEPTANCE.md](docs/HOSTED_ACCEPTANCE.md). Setup, rotation of the seeded shift and teardown are in the [AWS runbook](docs/AWS_RUNBOOK.md).
 
-## Core objects
+## Delhi data and model
 
-| Object | What it tracks | Rule |
-| --- | --- | --- |
-| Shift and membership | Who can act and where | A team assignment limits each member’s access |
-| Site and stock | On-site units by item and location | A recount includes held units |
-| Request | How much a shelter needs | A smaller request leaves excess cargo with the volunteer |
-| Offer and hold | A suggested route and its reservation | Only a confirmed claim reserves stock |
-| Receipt and return | Where the load ended up | A receiving team confirms each handoff |
+- **Sites** are locality centres across Central, North, East, South and West Delhi.
+- **Road routes** between them come from OpenStreetMap through OSRM, fetched once and saved as static JSON. No routing or map service runs on AWS, and map tiles come from OpenStreetMap.
+- **Forecast** is a ridge regression on Open-Meteo history (2016 to 2025, winter months). On held-out nights it misses by 0.87 °C on average, against 0.96 °C for repeating yesterday. The blanket multiplier by cold band is a stated planning rule, not something the model learned.
 
-The responsive React app talks to a local Python API through the [OpenAPI contract](shared/openapi.yaml). The [domain engine](backend/domain/engine.py) applies the same inventory rules across roles. The [local test record](docs/TEST_RESULTS.md) covers 57 Python tests, 21 browser tests and five scenarios.
+See [docs/DELHI.md](docs/DELHI.md).
 
-> **Training release** · The demo uses fictional sites and illustrative travel times. AWS deployment and physical phone verification remain open. See the [release checklist](docs/RELEASE_CHECKLIST.md) and [phone review](docs/PHONE_REVIEW.md).
+## Quality
 
-## Start locally
+| Check | Result |
+| --- | --- |
+| Python tests (engine, API, cloud handler) | 87 passed, 1 skipped |
+| Browser tests (desktop and phone widths, themes, zoom) | 22 passed |
+| Contract | OpenAPI v1.2.0, unchanged across the AWS and Delhi work |
+| Hosted | Claim to approval reported passing by the hosted acceptance run ([evidence](docs/HOSTED_ACCEPTANCE.md), [test log](docs/TEST_RESULTS.md)) |
 
-Open [Ember](http://127.0.0.1:5173/) once both servers are running.
+## Still open
 
+Hosted returns and rerouting, saving mapped sites, authenticated denial checks on every endpoint, concurrency and lost-response retries, self-service invitations, coordinator MFA, automatic expiry, an AWS budget alert, teardown ownership and an independent phone review. Details are in [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) and [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 
-Tested with Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome on macOS. From the repository root run
+## Documentation
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-local.txt
-npm --prefix frontend ci
-.venv/bin/python -m uvicorn backend.local.mock_api:app --host 127.0.0.1 --port 8000 --workers 1
-```
+[Project status](docs/PROJECT_STATUS.md) · [Mapped sites](docs/MAPPED_SITES.md) · [Shift update](docs/SHIFT_UPDATE.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [Decision log](docs/DECISION_LOG.md) · [Brand](docs/BRAND.md)
 
-In another terminal run
+## License
 
-```sh
-npm --prefix frontend run dev
-```
-
-Use 127.0.0.1 in the browser. Keep both servers on loopback. Desktop and mobile use the same React application. On a phone, localhost refers to the phone. A separate device needs a hosted HTTPS deployment with the real adapter. The service worker provides a reconnect page and never queues deliveries offline.
-
-## Contact and release status
-
-The [Contact Us page](http://127.0.0.1:5173/contact) prepares a local draft for hello@ember.example. This demo inbox does not receive mail. Use My run for operational incidents. See [what remains for Developer 1](docs/RELEASE_CHECKLIST.md).
-
-## Choose how to enter
-
-* [Open dashboards](http://127.0.0.1:5173/dashboards) goes to your signed-in role or starts the shared synthetic coordinator demo. The overview shows proposed routes. Only a volunteer can claim one. Use the side menu or the mobile bottom bar and More.
-* [Demo roles](http://127.0.0.1:5173/demo-roles) lets you switch roles in the public simulation only. Use separate tabs for different roles. The [route walkthrough](http://127.0.0.1:5173/demo) is a standalone teaching example.
-* [Create an account](http://127.0.0.1:5173/sign-up) with a training username and a unique passphrase of at least 12 characters. Volunteer is selected by default. Start solo or enter a volunteer code. Solo users can join later from My shift after releasing all holds. Select Coordinator explicitly for a new private shift or Team invite for an assigned staff role. In Overview choose Invite team to assign a point, shelter or volunteer. A new code supersedes any previous code for that assignment and works once within 30 minutes. Use separate browser profiles for signed-in users. [Sign in](http://127.0.0.1:5173/sign-in) restores your membership.
-* Local accounts and role bindings persist in ignored SQLite storage under .local-state. Passwords use salted scrypt. Sessions use an eight-hour HttpOnly SameSite cookie. Restarting the API clears all in-memory shifts, sessions and unused invites, including private training work. An empty expired shift refreshes on /me. Use BLANKET_CASE=expired or BLANKET_CASE=area when starting the API for the two variant demos.
-
-## Start a staffed training shift
-
-1. As coordinator, choose Inventory → Add collection point on map and Demand → Add shelter on map. Register collection point also supports an extra counter at a fictional hub. In Overview issue separate invitations for the pickup point, a volunteer and a shelter. Use different browser profiles.
-2. Staff add verified items. The volunteer checks the vehicle, duty end and pickup point in My shift, then reviews Offers. The coordinator sees the registered username, availability and assignment in Fleet. A proposal only becomes a reservation on the volunteer’s confirmation.
-3. Before pickup, cancel a hold if unavailable. To stop receiving offers, go off duty in My shift. After pickup, choose a return plan if delivery fails. Point staff must check the load back in. Use Report incident for a breakdown, loss or unresolved discrepancy and contact the coordinator.
-4. Report shortage at the point with the actual on-site count including holds. A zero count is valid. Point staff submit the recount. An independent coordinator approves it in Inventory after resolving any conflicting holds. Pending goods remain accounted for. See [operational limits](docs/KNOWN_ISSUES.md).
-
-## Mapped locations
-
-[Step-by-step instructions](docs/MAPPED_SITES.md) · [Mobile preview](docs/sites390.png). Route estimates use direct distance and assumed travel speed. A Google Maps link opens driving directions on request. The refreshed video demonstrates the five-scenario training workflow through selected synthetic examples.
-
-![Mapped site example with illustrative Delhi coordinates](docs/sites1366.png)
-
-## Try a route change
-
-1. In the demo use V4 to claim 30 for Daryaganj from Paharganj. Confirm pickup under P1 → Handoffs.
-2. In S1 → Requests change the total to 10. The other 20 remain on board.
-3. In V4 → My run accept the extra stop. In S1 → Receipts confirm 10. Then in S2 → Receipts confirm 20.
-4. Inspect Inventory, Activity and Impact as C1. P1 has delivered 30 and Yamuna Pushta still needs five. For the alternative ending, decline the detour on a fresh shift, receipt 10, arrange return and check 20 back in at Paharganj.
-
-![Operations overview](docs/dashboards1366.png)
-
-## Verify
-
-```sh
-.venv/bin/python -m pytest -q
-npm --prefix frontend run build
-npm --prefix frontend run test:e2e
-npm --prefix frontend run test:scenarios
-npm --prefix frontend run test:hosted
-.venv/bin/python scripts/package.py
-```
-
-Playwright uses installed Chrome. The UI tests use ports 8071 and 4173. The five scenarios use disposable workers on 8099. Run from frontend with `node scenarios.mjs --film` to regenerate the [captioned local walkthrough](demo/ember.mp4) using ffmpeg. Keep the standard build available first. The hosted smoke test intercepts every URL and uses a synthetic identity provider.
-
-## Handoff
-
-Start with [v1.2 routing and reconciliation](docs/MAPPED_SITES.md) and [team onboarding](docs/SHIFT_UPDATE.md). See [Developer 2 integration](docs/DEVELOPER_2_HANDOFF.md), [test results](docs/TEST_RESULTS.md), [limitations](docs/KNOWN_ISSUES.md) and [project status](docs/PROJECT_STATUS.md). The hosted ZIP requires the public settings and identity adapter before deployment. No AWS changes have been made by Developer 1.
-
-## Credits
-
-The [About page](http://127.0.0.1:5173/about#credits) links each photograph. [Photo credits](docs/PHOTOS.md) apply independently of the software license. The folded blanket illustration was generated for this project. The main button adapts [Magic UI Shimmer Button on 21st.dev](https://21st.dev/community/components/magicui/shimmer-button/default) under the [Magic UI license](frontend/MAGICUI_LICENSE.md).
-
-## Maintainer
-
-[nush1729](https://github.com/nush1729) · [MIT License](LICENSE)
-
-AWS integration is now being implemented locally on aws-integration. See [setup and progress](docs/AWS_SETUP.md). No live deployment is available.
-
-
-## Hosted acceptance review · 20 December 2026 IST
-
-The Ember demo stack in ap-south-1 is deployed and reports CREATE_COMPLETE. The hosted site and deep links respond successfully. All 32 deployed API routes match the contract and returned 401 without a token. This verifies route coverage and unauthenticated access only.
-
-A signed-in volunteer claimed 20 blankets. The shelter reduced its request to 10 before the point confirmed pickup of 10. The shelter confirmed receipt of 10. DynamoDB showed 20 free, zero reserved and zero on board. The point reported a count of 19, submitted the recount and the coordinator approved it. The final ledger showed 19 free, 10 delivered and one loss against 30 initial units. Seven events were present. The old shift was preserved and a fresh synthetic shift used.
-
-Local verification passed 87 Python tests with one skipped and 30 AWS tests against DynamoDB Local. The hosted map preview opened, but registration was not submitted. Hosted returns, authenticated denial cases, lost-response retries, concurrent claims and map registration still need verification. Self-service team invitations, coordinator MFA and scheduled expiry are not implemented. Operator role assignment and manual expiry remain available. Record teardown ownership and timing and complete the independent phone review before release.
-
-No deployment, deletion or GitHub push was performed during this review. Keep credentials and personal identifiers out of evidence.
-
-See [hosted acceptance evidence](docs/HOSTED_ACCEPTANCE.md).
+See [LICENSE](LICENSE).
