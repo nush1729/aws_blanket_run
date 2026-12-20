@@ -101,3 +101,5 @@ Delhi locality names, static road routes, a local cold-night forecast model, rou
 Animated hero, role tiles, wording cleanup and 22 passing browser tests. Hosted redeploy done; see NEXT_STEPS.md.
 
 Hosted claim, pickup and receipt on the rotated shift T-c5c7bf passed with the ledger balanced; see HOSTED_ACCEPTANCE.md.
+
+Hosted denial script added: scripts/hosted_denial_check.py. Run without sign-in, all 36 unauthenticated and bad-token checks passed against the live API. The signed-in role checks are not yet run.
