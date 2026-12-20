@@ -14,9 +14,10 @@
     },
     "Capacity": {
       "Type": "Number",
-      "Default": 5,
+      "Default": 20,
       "MinValue": 1,
-      "MaxValue": 20
+      "MaxValue": 25,
+      "Description": "Provisioned read and write units. Free allowance is 25. A claim transaction uses about 2 write units per item"
     }
   },
   "Resources": {

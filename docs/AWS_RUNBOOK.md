@@ -9,7 +9,7 @@ Written 20 December 2026 IST. Budget ceiling: USD 99 of credits. Nothing below h
 | Transaction compiler (`backend/aws/transactions.py`) | Done, tested |
 | DynamoDB store, receipts, revision guards (`backend/aws/store.py`) | Done. 30 AWS tests pass against DynamoDB Local, including the competing-claim race |
 | Lambda handler, JWT claim checks, no demo actors (`backend/aws/handler.py`) | Done locally |
-| SAM template (`infrastructure/template.yaml`) | Passes cfn-lint. 32 routes, Cognito Lite, provisioned 5/5 DynamoDB, 1-day logs |
+| SAM template (`infrastructure/template.yaml`) | Passes cfn-lint. 32 routes, Cognito Lite, provisioned 20/20 DynamoDB, 1-day logs |
 | Browser adapter (`cloud-client`) | Built. Adapter smoke test passes against a synthetic provider |
 | Lambda package (`scripts/build_lambda.py`) | Builds release/lambda.zip locally |
 | Role assignment (`scripts/aws_member.py`) and seed (`scripts/aws_seed.py`) | Written, operator-only |
@@ -22,7 +22,7 @@ Written 20 December 2026 IST. Budget ceiling: USD 99 of credits. Nothing below h
 1. Billing → Budgets: create a USD 20 monthly budget with alerts at 50 percent and 80 percent, emailed to the owner.
 2. Billing → Free Tier / Credits: record plan label, credit balance and expiry. Credits cover most services but not every one.
 3. Use one region (ap-south-1) and one stack named `ember-demo`. Never leave a second stack running.
-4. Keep DynamoDB provisioned at 5/5 (free-tier allowance is 25), Lambda 256 MB, log retention 1 day, API throttling 5/10.
+4. Keep DynamoDB provisioned at 20/20 (allowance is 25; transactions cost double, so 5 would throttle the claim race), Lambda 256 MB, log retention 1 day, API throttling 5/10.
 5. Avoid: NAT gateways, WAF, Cognito Plus tier, provisioned concurrency, Bedrock/SageMaker, extra regions, CloudFront paid plans.
 6. After each test session check Cost Explorer. Expected demo cost is under USD 5 a month. Tear down with `sam delete` after the event. The table has Retain, so delete it manually after exporting evidence.
 
@@ -46,3 +46,15 @@ Written 20 December 2026 IST. Budget ceiling: USD 99 of credits. Nothing below h
 4. Joint acceptance and phone review.
 5. Hosted invitation redemption and team onboarding (can be replaced by the operator script for the hackathon demo).
 6. Polish: demo video, README, architecture diagram.
+
+## Alignment with the original Developer 2 plan (checked 20 Dec)
+
+Matches: one account, one region (ap-south-1), single table with PK/SK and no GSIs, one SAM stack, JWT authorizer with the `blanket-run/access` scope, receipts and events in the same transaction, one-day logs, no paid add-ons, local DynamoDB first, review the change set before executing.
+
+Deliberate differences:
+- Hosting is S3 + CloudFront from the template, not manual Amplify upload. If the Free plan blocks CloudFront, fall back to Amplify manual deploy and add an origin parameter back to the template.
+- DynamoDB default is 20/20 provisioned as in the plan (the earlier 5/5 would throttle transactions).
+- No EventBridge expiry schedule. The plan marks it optional. Expiry uses the coordinator's manual command.
+- MFA for privileged users is not configured yet. Open item, optional for the demo.
+
+Deploy with `sam deploy --guided --no-execute-changeset`, inspect the change set, then execute. Use a named profile (`blanket-demo`). The plan's 19 Dec 18:00 IST target has passed: confirm the real hackathon submission deadline before scheduling.
