@@ -65,3 +65,8 @@ def test_bad_package_inputs(build, settings, tmp_path):
 def test_reject_embedded_adapter(build, tmp_path):
     (tmp_path / "frontend/dist-aws/auth-adapter.js").write_text("old")
     assert build(None).returncode != 0
+
+
+def test_adapter_url_parser_base_is_not_a_network_endpoint(build):
+    assert build('export function createSession(){return new URL(value,"http://127.0.0.1")}').returncode == 0
+    assert build('fetch("http://127.0.0.1/v1")').returncode != 0

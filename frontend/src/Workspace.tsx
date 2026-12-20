@@ -53,16 +53,16 @@ const roles = {
   VOL: { title: "Volunteer", tabs: ["jobs", "run", "me"] },
 };
 const baseNames: Record<string, string> = {
-  P1: "Lotus",
-  P2: "Pine",
-  P3: "Cedar",
-  P4: "Neem",
-  P5: "Ash",
-  S1: "Dawn",
-  S2: "Lake",
-  S3: "Hill",
-  S4: "Reed",
-  S5: "Kite",
+  P1: "Paharganj",
+  P2: "Kashmere Gate",
+  P3: "Anand Vihar",
+  P4: "Nizamuddin",
+  P5: "Karol Bagh",
+  S1: "Daryaganj",
+  S2: "Yamuna Pushta",
+  S3: "Dilshad Garden",
+  S4: "Green Park",
+  S5: "Janakpuri",
 };
 const titles: Record<string, string> = {
   board: "Shift overview",
@@ -682,7 +682,6 @@ function Shift({
       <section>
         <div className="actions justify-between">
           <small>
-            {client.transport.demo ? "Demo" : "Training"} · Synthetic ·{" "}
             {shift.current} ·{" "}
             {data && !error
               ? "Synced " + time(data.time) + " IST"
@@ -712,7 +711,7 @@ function Shift({
         <h2>{titles[page]}</h2>
         {Accounts && coord && !client.transport.demo && page === "board" && (
           <div className="privateTeam">
-            <strong>Private training shift</strong>
+            <strong>Private shift</strong>
             <Accounts
               mode="invite"
               points={data?.dashboard?.sites
@@ -760,7 +759,7 @@ function Shift({
         )}
         {vol && member.solo && (
           <div className="notice">
-            Solo practice · You can reserve and cancel a pickup.{" "}
+            Solo volunteer · You can reserve and cancel a pickup.{" "}
             <Link to="/me">Join a team</Link> for staff-confirmed handoffs.
           </div>
         )}
@@ -844,9 +843,9 @@ function Shift({
                   <details className="panel">
                     <summary>Register collection point</summary>
                     <p>
-                      Open a new counter at an existing training hub. It shares
-                      the hub’s hours and routes, with its own stock and staff.
-                      Invite its operator from Overview.
+                      Open a new counter at an existing hub. It shares the hub’s
+                      hours and routes, with its own stock and staff. Invite its
+                      operator from Overview.
                     </p>
                     <div className="actions">
                       <label>

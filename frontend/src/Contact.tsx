@@ -116,7 +116,7 @@ export default function Contact() {
         >
           <div className="letterHead">
             <div>
-              <div className="kicker">Demo inbox</div>
+              <div className="kicker">Inbox</div>
               <strong>{inbox}</strong>
             </div>
             <motion.div
@@ -155,8 +155,8 @@ export default function Contact() {
             />
           </label>
           <p className="fine">
-            This demo address doesn’t receive mail. Keep personal details and
-            private shelter locations out of your draft.
+            Keep personal details and private shelter locations out of your
+            message.
           </p>
           <div className="actions">
             <button className="btn" disabled={!message.trim()}>

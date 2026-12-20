@@ -37,8 +37,8 @@ export default function Accounts({
       >
         <h3>Join a volunteer team</h3>
         <p>
-          This replaces your practice shift with the team’s shift. Finish or
-          cancel any open run first.
+          This replaces your solo shift with the team’s shift. Finish or cancel
+          any open run first.
         </p>
         <label>
           Volunteer invite code
@@ -156,11 +156,11 @@ export default function Accounts({
         alt="Delhi winter blanket drive by Pushti Foundation"
       />
       <section>
-        <div className="kicker">Ember · Local training</div>
+        <div className="kicker">Ember</div>
         <h2>{signup ? "Create an account" : "Welcome back"}</h2>
         <p>
           {signup
-            ? "Choose how you want to help. Use a training username and a unique passphrase."
+            ? "Choose how you want to help. Use a username and a unique passphrase."
             : "Sign in to your team’s workspace. Accounts are local to this computer."}
         </p>
         <form
@@ -214,10 +214,10 @@ export default function Accounts({
               </div>
               <p>
                 {kind === "volunteer"
-                  ? "Use a volunteer code to join a team, or start solo and join later from My shift. Solo practice stops at pickup until you join a staffed team."
+                  ? "Use a volunteer code to join a team, or start solo and join later from My shift. Solo volunteering stops at pickup until you join a staffed team."
                   : kind === "team"
                     ? "Your coordinator’s code assigns a collection point, shelter or volunteer slot."
-                    : "Create a separate training workspace. Invite volunteers, collection points and shelters from Overview."}
+                    : "Create a separate team workspace. Invite volunteers, collection points and shelters from Overview."}
               </p>
               {kind !== "coordinator" && (
                 <label>
@@ -289,11 +289,8 @@ export default function Accounts({
               ? "Already registered? Sign in"
               : "New here? Create an account"}
           </Link>
-          <Link to="/demo-roles">Explore demo roles without an account →</Link>
-          <small>
-            Photo by Pushti Foundation ·{" "}
-            <Link to="/about#credits">Credits</Link>
-          </small>
+          <Link to="/demo-roles">Explore roles without an account →</Link>
+          <small>Photo by Pushti Foundation · </small>
         </form>
       </section>
     </div>

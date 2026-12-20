@@ -1,0 +1,4 @@
+-r requirements-local.txt
+-r requirements-aws.txt
+moto[dynamodb]==5.2.7
+cfn-lint==1.64.0

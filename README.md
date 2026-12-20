@@ -17,18 +17,18 @@
 
 ## Follow a delivery
 
-A volunteer leaves Lotus with **30 blankets**. On the way, Dawn shelter updates its request. It can take **10**. Where do the other **20** go?
+A volunteer leaves Paharganj with **30 blankets**. On the way, Daryaganj shelter updates its request. It can take **10**. Where do the other **20** go?
 
-Ember keeps those 20 on the volunteer’s load while they decide whether to take a second stop. The shift ends with a receipt from Lake or a confirmed return to Lotus. The coordinator can follow both outcomes in Inventory and Activity.
+Ember keeps those 20 on the volunteer’s load while they decide whether to take a second stop. The shift ends with a receipt from Yamuna Pushta or a confirmed return to Paharganj. The coordinator can follow both outcomes in Inventory and Activity.
 
 ```mermaid
 flowchart TD
-    A["Lotus verifies 30 blankets"] --> B["Volunteer reserves 30"]
+    A["Paharganj verifies 30 blankets"] --> B["Volunteer reserves 30"]
     B -->|Cancel before pickup| C["Release the hold"]
-    B -->|Pickup confirmed| D["Dawn revises its request to 10"]
-    D --> E{"Accept a stop at Lake?"}
-    E -->|Yes| F["Dawn receives 10 · Lake receives 20"]
-    E -->|No| G["Dawn receives 10 · Lotus checks in 20"]
+    B -->|Pickup confirmed| D["Daryaganj revises its request to 10"]
+    D --> E{"Accept a stop at Yamuna Pushta?"}
+    E -->|Yes| F["Daryaganj receives 10 · Yamuna Pushta receives 20"]
+    E -->|No| G["Daryaganj receives 10 · Paharganj checks in 20"]
     F --> H["30 delivered · 0 carried"]
     G --> I["10 delivered · 20 returned · 0 carried"]
     classDef warm fill:#ffefc7,stroke:#a05020,color:#26180f
@@ -116,10 +116,10 @@ The [Contact Us page](http://127.0.0.1:5173/contact) prepares a local draft for 
 
 ## Try a route change
 
-1. In the demo use V4 to claim 30 for Dawn from Lotus. Confirm pickup under P1 → Handoffs.
+1. In the demo use V4 to claim 30 for Daryaganj from Paharganj. Confirm pickup under P1 → Handoffs.
 2. In S1 → Requests change the total to 10. The other 20 remain on board.
 3. In V4 → My run accept the extra stop. In S1 → Receipts confirm 10. Then in S2 → Receipts confirm 20.
-4. Inspect Inventory, Activity and Impact as C1. P1 has delivered 30 and Lake still needs five. For the alternative ending, decline the detour on a fresh shift, receipt 10, arrange return and check 20 back in at Lotus.
+4. Inspect Inventory, Activity and Impact as C1. P1 has delivered 30 and Yamuna Pushta still needs five. For the alternative ending, decline the detour on a fresh shift, receipt 10, arrange return and check 20 back in at Paharganj.
 
 ![Operations overview](docs/dashboards1366.png)
 
@@ -147,3 +147,18 @@ The [About page](http://127.0.0.1:5173/about#credits) links each photograph. [Ph
 ## Maintainer
 
 [nush1729](https://github.com/nush1729) · [MIT License](LICENSE)
+
+AWS integration is now being implemented locally on aws-integration. See [setup and progress](docs/AWS_SETUP.md). No live deployment is available.
+
+
+## Hosted acceptance review · 20 December 2026 IST
+
+The Ember demo stack in ap-south-1 is deployed and reports CREATE_COMPLETE. The hosted site and deep links respond successfully. All 32 deployed API routes match the contract and returned 401 without a token. This verifies route coverage and unauthenticated access only.
+
+A signed-in volunteer claimed 20 blankets. The shelter reduced its request to 10 before the point confirmed pickup of 10. The shelter confirmed receipt of 10. DynamoDB showed 20 free, zero reserved and zero on board. The point reported a count of 19, submitted the recount and the coordinator approved it. The final ledger showed 19 free, 10 delivered and one loss against 30 initial units. Seven events were present. The old shift was preserved and a fresh synthetic shift used.
+
+Local verification passed 87 Python tests with one skipped and 30 AWS tests against DynamoDB Local. The hosted map preview opened, but registration was not submitted. Hosted returns, authenticated denial cases, lost-response retries, concurrent claims and map registration still need verification. Self-service team invitations, coordinator MFA and scheduled expiry are not implemented. Operator role assignment and manual expiry remain available. Record teardown ownership and timing and complete the independent phone review before release.
+
+No deployment, deletion or GitHub push was performed during this review. Keep credentials and personal identifiers out of evidence.
+
+See [hosted acceptance evidence](docs/HOSTED_ACCEPTANCE.md).

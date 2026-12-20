@@ -6,7 +6,7 @@ for (const width of [360, 390, 768, 1280])
     await p.goto("/");
     await p.keyboard.press("Tab");
     await expect(p.getByText("Skip to content")).toBeFocused();
-    await p.getByText("Open dashboards").click();
+    await p.goto("/dashboards");
     await expect(
       p.getByRole("heading", { name: "Route planner" }),
     ).toBeVisible();

@@ -5,7 +5,7 @@ test("warm theme stays legible and persists on the phone layout", async ({
   await page.setViewportSize({ width: 360, height: 840 });
   await page.goto("/");
   await expect(page).toHaveTitle("Ember · Keep the warmth going.");
-  await expect(page.locator(".story h1")).toContainText("warmth going.");
+  await expect(page.locator(".hero h1")).toContainText("warmth going.");
   const luminance = (color: string) => {
     const [r, g, b] = color
       .match(/\d+/g)!
@@ -25,7 +25,7 @@ test("warm theme stays legible and persists on the phone layout", async ({
       "header nav .active",
       "header .btn",
       "header",
-      ".story .btn.shimmer",
+      ".hero .btn.shimmer",
     ]) {
       const [text, bg] = await page
         .locator(selector)

@@ -97,16 +97,16 @@ const roles = [
 ];
 const names: Record<string, string> = {
   C1: "Shift lead",
-  P1: "Lotus",
-  P2: "Pine",
-  P3: "Cedar",
-  P4: "Neem",
-  P5: "Ash",
-  S1: "Dawn",
-  S2: "Lake",
-  S3: "Hill",
-  S4: "Reed",
-  S5: "Kite",
+  P1: "Paharganj",
+  P2: "Kashmere Gate",
+  P3: "Anand Vihar",
+  P4: "Nizamuddin",
+  P5: "Karol Bagh",
+  S1: "Daryaganj",
+  S2: "Yamuna Pushta",
+  S3: "Dilshad Garden",
+  S4: "Green Park",
+  S5: "Janakpuri",
   V1: "20 slots",
   V2: "12 slots",
   V3: "15 slots",
@@ -118,7 +118,7 @@ export default function SignIn() {
   const go = useNavigate();
   return (
     <section className="page wrap">
-      <div className="kicker">Local simulator · Synthetic data</div>
+      <div className="kicker">Sign in</div>
       <h2>
         Choose your <em>role.</em>
       </h2>
@@ -157,7 +157,7 @@ export default function SignIn() {
       </div>
       <p>
         Use separate tabs for different roles. For the 30-blanket scenario,
-        start with volunteer V4, then switch to Lotus P1 and Dawn S1.
+        start with volunteer V4, then switch to Paharganj P1 and Daryaganj S1.
       </p>
     </section>
   );

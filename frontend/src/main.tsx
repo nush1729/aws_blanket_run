@@ -4,6 +4,7 @@ import {
   BrowserRouter,
   Link,
   NavLink,
+  Navigate,
   Route,
   Routes,
   useLocation,
@@ -44,6 +45,16 @@ import "./style.css";
 import "./winter.css";
 import "./brand.css";
 const Contact = lazy(() => import("./Contact"));
+const DelhiPlanner = lazy(() =>
+  import("./Delhi").then((m) => ({ default: m.DelhiPlanner })),
+);
+const TonightBand = lazy(() =>
+  import("./Delhi").then((m) => ({ default: m.TonightBand })),
+);
+const WaysToHelp = lazy(() =>
+  import("./Delhi").then((m) => ({ default: m.WaysToHelp })),
+);
+const Give = lazy(() => import("./Delhi").then((m) => ({ default: m.Give })));
 import { Story, About } from "./Story";
 const Workspace = lazy(() => import("./Workspace"));
 function Brand() {
@@ -130,24 +141,9 @@ function Header() {
           >
             Home
           </NavLink>
-          <Link
-            className={
-              location.pathname === "/" && location.hash === "#how"
-                ? "active"
-                : ""
-            }
-            to="/#how"
-          >
-            How it works
-          </Link>
-          <NavLink to="/dashboards">Dashboards</NavLink>
+          <NavLink to="/donate">Donate</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact us</NavLink>
-          {!signed && (
-            <Link className="mobileJoin" to="/sign-up">
-              Create account
-            </Link>
-          )}
         </motion.nav>
         <div className="flex items-center gap-3">
           <button
@@ -196,47 +192,22 @@ function Header() {
     </header>
   );
 }
-function Scene() {
-  const reduced = useReducedMotion();
+function RoleTiles() {
+  const roles = [
+    [HandHeart, "Volunteer", "Drive or help load a run that fits your time."],
+    [Warehouse, "Collection point", "Count sorted stock and confirm pickups."],
+    [HouseHeart, "Shelter", "Share what you need and confirm what arrives."],
+    [Users, "Coordinator", "Plan runs and approve stock recounts."],
+  ] as const;
   return (
-    <div
-      className="scene"
-      onPointerMove={(e) => {
-        if (reduced || e.pointerType !== "mouse") return;
-        const box = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty(
-          "--x",
-          ((e.clientX - box.x) / box.width - 0.5) * 8 + "deg",
-        );
-        e.currentTarget.style.setProperty(
-          "--y",
-          ((e.clientY - box.y) / box.height - 0.5) * -7 + "deg",
-        );
-      }}
-      onPointerLeave={(e) => e.currentTarget.removeAttribute("style")}
-    >
-      <div className="tilt">
-        <img
-          width="1402"
-          height="1122"
-          loading="lazy"
-          src="/warmth.jpg"
-          alt="A stack of knitted blankets and a delivery van on the road to a shelter"
-        />
-        <svg viewBox="0 0 1402 1122" aria-hidden="true">
-          <path
-            id="journey"
-            d="M102 737 C-30 998 440 1084 828 1002 M1264 875 Q1345 814 1267 730 T1168 516"
-            fill="none"
-            stroke="transparent"
-          />
-          <circle r="10" fill="#c55320" stroke="white" strokeWidth="4">
-            <animateMotion dur="6s" repeatCount="indefinite">
-              <mpath href="#journey" />
-            </animateMotion>
-          </circle>
-        </svg>
-      </div>
+    <div className="roleTiles">
+      {roles.map(([Icon, title, text]) => (
+        <Link to="/sign-up" className="roleTile" key={title}>
+          <Icon size={26} />
+          <strong>{title}</strong>
+          <span>{text}</span>
+        </Link>
+      ))}
     </div>
   );
 }
@@ -251,29 +222,11 @@ function Home() {
       )}
       <Story />
       <div className="wrap">
-        <div className="stats panel">
-          {(
-            [
-              [Layers, 82, "Blankets available"],
-              [Warehouse, 5, "Collection points"],
-              [HouseHeart, 5, "Shelters"],
-              [Users, 6, "Volunteers"],
-            ] as const
-          ).map(([Icon, value, label], i) => (
-            <div key={label}>
-              <span className={"tile c" + i}>
-                <Icon />
-              </span>
-              <div>
-                <strong>{value}</strong>
-                <small>{label}</small>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="caption">
-          <i /> Demo shift · Synthetic data
-        </div>
+        <Suspense fallback={null}>
+          <TonightBand />
+          <DelhiPlanner />
+          <WaysToHelp />
+        </Suspense>
         <motion.div
           className="join"
           initial={reduced ? false : { y: 26, opacity: 0 }}
@@ -282,22 +235,22 @@ function Home() {
           transition={{ duration: 0.5 }}
         >
           <div>
-            <div className="kicker">Start a shift</div>
+            <div className="kicker">Join Ember</div>
             <h2>
-              Bring your <em>team.</em>
+              Pick your <em>role.</em>
             </h2>
             <p>
-              Start as a volunteer, join a team or coordinate a shift. Practice
-              a night of deliveries using synthetic stock and requests.
+              Volunteers, collection points, shelters and coordinators each get
+              a view built for their part of the night.
             </p>
             <div className="actions">
               <Link className="btn" to="/sign-up">
-                Create account <ArrowRight />
+                Sign up <ArrowRight />
               </Link>
               <Link to="/about">Our story →</Link>
             </div>
           </div>
-          <Scene />
+          <RoleTiles />
         </motion.div>
         <section id="how">
           <div className="kicker">How it works</div>
@@ -343,16 +296,15 @@ function Home() {
             ))}
           </div>
           <Link className="btn" to="/demo">
-            Route demo <ArrowRight />
+            See how a run works <ArrowRight />
           </Link>
         </section>
       </div>
       <footer>
         <div className="wrap flex justify-between items-center flex-wrap gap-4">
           <Brand />
-          <Link to="/about#credits">Photo credits</Link>
           <Link to="/contact">Contact us</Link>
-          <small>Winter relief simulation · Synthetic data only</small>
+          <small>Keep the warmth going.</small>
         </div>
       </footer>
     </>
@@ -406,10 +358,10 @@ function Demo() {
     done = step > 1;
   return (
     <section className="wrap page">
-      <Link className="back" to="/dashboards">
-        <ArrowLeft /> Open dashboards
+      <Link className="back" to="/">
+        <ArrowLeft /> Back to home
       </Link>
-      <div className="kicker">Interactive demo · Synthetic data</div>
+      <div className="kicker">See how a run works</div>
       <h2>
         One van, <em>changing needs.</em>
       </h2>
@@ -421,7 +373,7 @@ function Demo() {
           <h3>
             {
               [
-                "Dawn Shelter updates its request",
+                "Daryaganj Shelter updates its request",
                 "Review the new route",
                 "Both shelters confirmed delivery",
                 "The point confirmed the return",
@@ -432,7 +384,7 @@ function Demo() {
             <>
               <p>
                 A van has picked up 30 blankets. Another donor just reached
-                Dawn. Set the new total Dawn needs from this van.
+                Daryaganj. Set the new total Daryaganj needs from this van.
               </p>
               <Stepper value={qty} min={5} max={29} onChange={change} />
               <button
@@ -446,9 +398,9 @@ function Demo() {
           ) : step === 1 ? (
             <>
               <p>
-                Lake Shelter can take the remaining {extra} blankets. The extra
-                stop adds 13 minutes. As the volunteer, choose what happens
-                next.
+                Yamuna Pushta Shelter can take the remaining {extra} blankets.
+                The extra stop adds 13 minutes. As the volunteer, choose what
+                happens next.
               </p>
               <div className="actions">
                 <button className="btn" onClick={() => set(2)}>
@@ -463,11 +415,11 @@ function Demo() {
             <>
               <p>
                 {accept
-                  ? "Dawn and Lake received 30 blankets between them."
+                  ? "Daryaganj and Yamuna Pushta received 30 blankets between them."
                   : qty +
-                    " blankets reached Dawn. The other " +
+                    " blankets reached Daryaganj. The other " +
                     extra +
-                    " are available again at Lotus."}{" "}
+                    " are available again at Paharganj."}{" "}
                 This walkthrough leaves your workspace unchanged.
               </p>
               <div className="actions">
@@ -493,9 +445,9 @@ function Demo() {
           <Bundle delivered={done} />
           <h3>{done ? "Run closed" : "30 blankets on board"}</h3>
           {[
-            "Lotus collection point",
-            "Dawn Shelter",
-            step === 3 ? "Return to Lotus" : "Lake Shelter",
+            "Paharganj collection point",
+            "Daryaganj Shelter",
+            step === 3 ? "Return to Paharganj" : "Yamuna Pushta Shelter",
           ].map((name, i) => (
             <div key={name} className="row">
               <span className={"tile c" + i}>{done || !i ? <Check /> : i}</span>
@@ -511,7 +463,7 @@ function Demo() {
           ))}
           <p role="status">
             {step === 1
-              ? extra + " unassigned · Lake is proposed only"
+              ? extra + " unassigned · Yamuna Pushta is proposed only"
               : done
                 ? (accept ? 30 : qty) +
                   " received · " +
@@ -589,6 +541,16 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/demo" element={<Demo />} />
+              <Route
+                path="/delhi"
+                element={<Navigate to="/#next-run" replace />}
+              />
+              <Route path="/donate" element={<Give />} />
+              <Route path="/give" element={<Navigate to="/donate" replace />} />
+              <Route
+                path="/partner"
+                element={<Navigate to="/contact" replace />}
+              />
               <Route path="*" element={<Workspace />} />
             </Routes>
           </Suspense>

@@ -66,3 +66,32 @@ A local clone of d82cc26 used a fresh virtual environment, pinned requirements, 
 ## Remaining evidence
 
 R17 requires an independent new tester. No physical phone, screen-reader audit, AWS transaction, hosted callback, actual hosted denial, real token renewal, real scheduler or dual-owner sign-off was observed. Automated cases cover representative inputs and interleavings. They do not establish exhaustive correctness.
+
+## AWS foundation started
+
+The user has taken over AWS integration. Local persistence, handler, infrastructure template and browser adapter now exist. 87 Python tests pass, and 30 AWS tests pass against DynamoDB Local including the competing-claim race. No live identity, hosting or deployment has been verified. Next: billing eligibility, hosting resources, deploy. See [runbook](AWS_RUNBOOK.md). See [AWS setup](AWS_SETUP.md) for account checks, tooling and remaining implementation.
+
+## AWS local verification · 20 December 2026 IST
+
+Full suite: 87 passed, 1 skipped (Moto is not thread safe). With DynamoDB Local on loopback port 8098: 30 AWS tests passed, including concurrent claims, rollback, lost-response recovery and partial delivery with return. cfn-lint passed on infrastructure/template.yaml. Adapter smoke test passed against a synthetic provider. release/lambda.zip builds locally. No AWS account call was made.
+
+
+## Hosted acceptance review · 20 December 2026 IST
+
+The Ember demo stack in ap-south-1 is deployed and reports CREATE_COMPLETE. The hosted site and deep links respond successfully. All 32 deployed API routes match the contract and returned 401 without a token. This verifies route coverage and unauthenticated access only.
+
+A signed-in volunteer claimed 20 blankets. The shelter reduced its request to 10 before the point confirmed pickup of 10. The shelter confirmed receipt of 10. DynamoDB showed 20 free, zero reserved and zero on board. The point reported a count of 19, submitted the recount and the coordinator approved it. The final ledger showed 19 free, 10 delivered and one loss against 30 initial units. Seven events were present. The old shift was preserved and a fresh synthetic shift used.
+
+Local verification passed 87 Python tests with one skipped and 30 AWS tests against DynamoDB Local. The hosted map preview opened, but registration was not submitted. Hosted returns, authenticated denial cases, lost-response retries, concurrent claims and map registration still need verification. Self-service team invitations, coordinator MFA and scheduled expiry are not implemented. Operator role assignment and manual expiry remain available. Record teardown ownership and timing and complete the independent phone review before release.
+
+No deployment, deletion or GitHub push was performed during this review. Keep credentials and personal identifiers out of evidence.
+
+See [hosted acceptance evidence](HOSTED_ACCEPTANCE.md).
+
+
+The production frontend build and 21 local browser tests passed. The billing console showed no budget configured. Set up a budget alert with the account owner. See [hosted acceptance](HOSTED_ACCEPTANCE.md).
+
+
+## Delhi region and new pages · 20 December 2026 IST
+
+Delhi locality names, static road routes, a local cold-night forecast model, route cards, a mock scoreboard, pledge and partner pages and a refreshed landing page were added without AWS or contract changes. See [Delhi region](DELHI.md). The 87 Python tests and 22 browser tests pass locally. Hosted deployment of this build is pending. Hosted returns, denial checks and retry checks still need to run against the final build.
