@@ -125,7 +125,7 @@ export function DashboardNav({
           <img src="/logo.svg" width="32" height="32" alt="Ember" />
         </span>
         <div>
-          Coordinator<small>{demo ? "Demo shift" : "Team workspace"}</small>
+          Coordinator<small>{"Team workspace"}</small>
         </div>
       </div>
       <div className="dock">
@@ -192,7 +192,7 @@ function City({
       <svg
         viewBox="0 0 680 370"
         role="img"
-        aria-label={"Synthetic route from " + origin + " to " + target}
+        aria-label={"Route from " + origin + " to " + target}
       >
         <defs>
           <pattern
@@ -341,7 +341,7 @@ function City({
       <div className="mapLegend">
         <i />
         Point <i />
-        Shelter · Synthetic map
+        Shelter · Route map
       </div>
     </div>
   );
@@ -514,7 +514,7 @@ export function Dashboards({
                         select("");
                       }}
                     >
-                      {k === "mapped" ? "Registered sites" : "Demo routes"}
+                      {k === "mapped" ? "Registered sites" : "Routes"}
                     </button>
                   ))}
                 </div>
@@ -879,8 +879,8 @@ export function Dashboards({
                 {current.previousTotal ?? "—"}
               </p>
               <p>
-                Prototype priority · {pct(current.T - current.Y, current.T)}{" "}
-                unmet · {pct(current.V, 1)} priority share · Band{" "}
+                Priority · {pct(current.T - current.Y, current.T)} unmet ·{" "}
+                {pct(current.V, 1)} priority share · Band{" "}
                 {Math.floor(current.U / 10)}
               </p>
               <h3>Pool supply</h3>

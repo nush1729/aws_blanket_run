@@ -1,31 +1,31 @@
-<!-- 3038b209-f726-582e-94aa-4a1318cdd35e -->
-## Stage 02-05 · Local AWS persistence, handler, template, adapter · PARTIAL
+<!-- 808fa37f-36ac-53dc-a871-638c4daa3177 -->
+## Stage Hosted acceptance review · PARTIAL
 
 **owner** "cloud"
 
-**stage** "02-05 · Local AWS persistence, handler, template, adapter"
+**stage** "Hosted acceptance review"
 
 **status** "PARTIAL"
 
-**startedIST** "2026-12-20T09:00:00+05:30"
+**startedIST** "2026-12-20T15:00:00+05:30"
 
-**done** ["DynamoDB store with receipts and revision guards", "Lambda handler with JWT claim checks", "SAM template passes cfn-lint", "Browser adapter bundle and adapter check", "Lambda zip builds locally", "Role assignment and seed tools"]
+**done** ["Verified deployed stack and static routes", "Compared 32 API routes with contract and checked unsigned denial", "Confirmed hosted claim, request reduction, pickup, receipt and stock reconciliation against DynamoDB"]
 
-**decisions** ["Operator assigns roles for the demo", "Hosting to be added as S3 plus CloudFront", "USD 99 credit ceiling with budget alerts"]
+**decisions** ["Use synthetic shift for acceptance", "Keep deployment unchanged and preserve prior shift"]
 
-**commands** [".venv/bin/python -m pytest -q", "EMBER_DYNAMODB_LOCAL=http://127.0.0.1:8098 .venv/bin/python -m pytest tests/aws -q", "cfn-lint infrastructure/template.yaml", "node frontend/adapter-check.mjs"]
+**commands** [".venv/bin/python -m pytest -q", "EMBER_DYNAMODB_LOCAL=http://127.0.0.1:8098 .venv/bin/python -m pytest tests/aws -q"]
 
-**tests** [{"name": "Full Python suite 87 passed 1 skipped (Moto)", "environment": "local", "outcome": "PASS"}, {"name": "30 AWS tests incl. race on DynamoDB Local", "environment": "local", "outcome": "PASS"}, {"name": "cfn-lint", "environment": "local", "outcome": "PASS"}]
+**tests** [{"name": "Python suite 87 passed 1 skipped", "outcome": "PASS", "environment": "local"}, {"name": "DynamoDB Local 30 passed", "outcome": "PASS", "environment": "local"}, {"name": "32 unsigned routes returned 401", "outcome": "PASS", "environment": "hosted"}, {"name": "Hosted claim to receipt and recount approval", "outcome": "PASS", "environment": "hosted"}]
 
-**issues** ["Account plan and credit expiry unverified", "AWS CLI and SAM CLI not installed", "No hosting resources in template"]
+**issues** ["Hosted return, mapped registration and exhaustive role denial remain unverified", "Self-service membership and coordinator MFA remain open"]
 
-**remaining** ["Hosting resources", "Deploy", "Hosted onboarding", "Joint acceptance", "Phone review"]
+**remaining** ["Verify hosted return and site registration", "Verify authenticated endpoint denials and retry behavior", "Record teardown owner and date", "Complete independent phone review"]
 
 **handoff** "docs/AWS_RUNBOOK.md"
 
-**finishedIST** "2026-12-20T11:29:56.613843+05:30"
+**finishedIST** "2026-12-20T15:18:48.516125+05:30"
 
-**headBeforeLog** "aa35b92"
+**headBeforeLog** "7697daa"
 
-**workingPaths** "M backend/aws/transactions.py\n M tests/aws/test_transactions.py\n?? backend/aws/handler.py\n?? backend/aws/store.py\n?? cloud-client/\n?? infrastructure/\n?? tests/aws/conftest.py\n?? tests/aws/test_store.py"
+**workingPaths** ""
 

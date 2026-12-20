@@ -3,11 +3,11 @@ for (const width of [360, 390, 768, 1280])
   test("responsive " + width, async ({ page: p }) => {
     await p.setViewportSize({ width, height: 820 });
     await p.goto("/");
-    await p.getByText("Route demo").last().waitFor();
+    await p.getByText("See how a run works").last().waitFor();
     await p.getByLabel("Use dark theme").click();
     await p.reload();
     await p.getByLabel("Use light theme").waitFor();
-    await p.getByText("Route demo").last().click();
+    await p.getByText("See how a run works").last().click();
     await p.getByText("Update request").click();
     await p.getByText("Accept extra stop").click();
     await expect(p.getByRole("status")).toContainText("30 received");

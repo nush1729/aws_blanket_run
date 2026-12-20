@@ -139,7 +139,7 @@ try {
   const stock = await view("C1", "inventory");
   await shot(
     stock,
-    "Lotus has 30. What happens when two volunteers each ask for 20?",
+    "Paharganj has 30. What happens when two volunteers each ask for 20?",
     8,
   );
   const planner = await view("C1", "dispatch");
@@ -196,7 +196,7 @@ try {
   await stock.getByText("10 free / 30 recorded").waitFor();
   await shot(
     stock,
-    "Ten remain available. Twenty are held at Lotus. No blankets have left yet.",
+    "Ten remain available. Twenty are held at Paharganj. No blankets have left yet.",
     9,
   );
   console.log("RACE 201 + 409, one event, F10 R20");
@@ -211,14 +211,14 @@ try {
   await van.waitForURL("**/run");
   const point = await view("P1", "point/handoff");
   await open(point, "Confirm pickup");
-  await shot(point, "Lotus staff count the load and confirm the pickup.", 7);
+  await shot(point, "Paharganj staff count the load and confirm the pickup.", 7);
   lost = true;
   await done(point);
   assert(receipt);
   const dawn = await view("S1", "needs");
   await shot(
     dawn,
-    "Dawn has 30 incoming. Another donor reaches the shelter.",
+    "Daryaganj has 30 incoming. Another donor reaches the shelter.",
     8,
   );
   await open(dawn, "Update total", 10);
@@ -232,7 +232,7 @@ try {
   await run.getByText(/Adds 13 min/).waitFor();
   await shot(
     run,
-    "All 30 are still on board. Lake can take 20 with a 13-minute detour.",
+    "All 30 are still on board. Yamuna Pushta can take 20 with a 13-minute detour.",
     11,
   );
   await open(run, "Accept extra stop");
@@ -255,8 +255,8 @@ try {
     await shot(
       r,
       site === "S1"
-        ? "Dawn staff confirm 10. Twenty stay on board for Lake."
-        : "Lake staff confirm 20. Only these two receipts count as deliveries.",
+        ? "Daryaganj staff confirm 10. Twenty stay on board for Yamuna Pushta."
+        : "Yamuna Pushta staff confirm 20. Only these two receipts count as deliveries.",
       11,
     );
     await done(r);
@@ -274,13 +274,13 @@ try {
   const ledger = await view("C1", "inventory");
   await shot(
     ledger,
-    "Lotus balances. All 30 units are accounted for and none have reappeared.",
+    "Paharganj balances. All 30 units are accounted for and none have reappeared.",
     9,
   );
   const impact = await view("C1", "impact");
   await shot(
     impact,
-    "Lake still needs five. Coverage separates confirmed aid from open requests.",
+    "Yamuna Pushta still needs five. Coverage separates confirmed aid from open requests.",
     10,
   );
   if (film) {

@@ -1,268 +1,340 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import "./delhi.css";
+import {
+  ArrowDown,
   ArrowRight,
-  ArrowLeft,
-  Pause,
-  Play,
-  MapPin,
-  CirclePlay,
+  HandHeart,
+  HouseHeart,
+  PackageCheck,
+  ShieldCheck,
+  Truck,
 } from "lucide-react";
-const scenes = [
-  {
-    id: 6,
-    place: "Winter blanket drive · Delhi",
-    heading: "Keep the",
-    accent: "warmth going.",
-    text: "Ember connects volunteers, collection points and shelters so a donated blanket can reach someone before nightfall.",
-    alt: "Three people wrapped in blankets beside a volunteer vehicle at night",
-    file: "Winter blanket drive by pushti foundation.jpg",
-  },
-  {
-    id: 2,
-    place: "Outside AIIMS · New Delhi",
-    heading: "A long wait",
-    accent: "outside.",
-    text: "Imagine waiting overnight near a hospital far from home. A shelter can flag outdoor exposure, update its count and see what’s on the way.",
-    alt: "People queue outdoors on the AIIMS New Delhi campus",
-    file: "All India Institute of Medical Science New Delhi during COVID-19 pandemic in Delhi IMG 20210316 092102.jpg",
-  },
-  {
-    id: 0,
-    place: "Street outreach · Delhi",
-    heading: "One trip.",
-    accent: "A new stop.",
-    text: "A van sets out with 30 blankets. The first shelter now needs only 10. See how a volunteer can get the remaining 20 to another shelter.",
-    alt: "Volunteers offer blankets to people sleeping outdoors in Delhi",
-    file: "Blanket distribution in delhi by pushti foundaton.jpg",
-  },
-  {
-    id: 8,
-    place: "Community clothing drive · Delhi",
-    heading: "Every handoff",
-    accent: "counts.",
-    text: "People give their time as well as supplies. Help teams see which requests are still open and which deliveries a shelter has confirmed.",
-    alt: "Volunteers distribute clothing to families outdoors",
-    file: "Donate Old Clothes in Delhi.jpg",
-  },
-];
+import cold from "./data/coldmodel.json";
+import { openRuns, requested } from "./data/sample";
+const photo = {
+  alt: "Volunteers distribute clothing to families outdoors",
+  file: "Donate Old Clothes in Delhi.jpg",
+};
+const embers = [
+  [8, 0, 7],
+  [18, 2.2, 9],
+  [27, 4.1, 8],
+  [39, 1.1, 10],
+  [52, 3.3, 7],
+  [63, 5.2, 9],
+  [74, 0.7, 8],
+  [85, 2.9, 10],
+  [93, 4.6, 7],
+] as const;
 export function Story() {
   const reduced = useReducedMotion();
-  const [index, set] = useState(0),
-    [paused, pause] = useState(false),
-    [hidden, hide] = useState(document.hidden);
-  const touch = useRef(0);
-  const s = scenes[index];
-  const playing = !paused && !reduced && !hidden;
-  useEffect(() => {
-    const check = () => hide(document.hidden);
-    document.addEventListener("visibilitychange", check);
-    return () => document.removeEventListener("visibilitychange", check);
-  }, []);
-  useEffect(() => {
-    if (!playing) return;
-    const id = setTimeout(() => set((i) => (i + 1) % scenes.length), 8000);
-    return () => clearTimeout(id);
-  }, [index, playing]);
-  function change(n: number) {
-    pause(true);
-    set((n + scenes.length) % scenes.length);
-  }
+  const section = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: section,
+    offset: ["start start", "end start"],
+  });
+  const lift = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : -70]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduced ? 1 : 0.2]);
+  const word = (text: string, i: number, accent = false) => (
+    <span className="heroMask">
+      <motion.span
+        className={accent ? "heroWord accent" : "heroWord"}
+        initial={reduced ? false : { y: "110%", rotate: 4 }}
+        animate={{ y: 0, rotate: 0 }}
+        transition={{
+          duration: 0.7,
+          delay: 0.1 + i * 0.12,
+          ease: [0.2, 0.8, 0.2, 1],
+        }}
+      >
+        {text}
+      </motion.span>
+    </span>
+  );
   return (
-    <section
-      className="story"
-      aria-label="India winter relief stories"
-      aria-roledescription="carousel"
-      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => {
-        const dx = e.changedTouches[0].clientX - touch.current;
-        if (Math.abs(dx) > 55) change(index + (dx < 0 ? 1 : -1));
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "ArrowRight") change(index + 1);
-        if (e.key === "ArrowLeft") change(index - 1);
-      }}
-      onFocus={(e) => {
-        if (e.target.matches(":focus-visible")) pause(true);
-      }}
-    >
-      <AnimatePresence initial={false}>
-        <motion.img
-          key={s.id}
-          src={"/stories/" + s.id + ".jpg"}
-          alt={s.alt}
-          fetchPriority="high"
-          initial={{ opacity: 0, scale: reduced ? 1 : 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{
-            duration: reduced ? 0 : 0.6,
-            scale: { duration: reduced ? 0 : 1.3 },
-          }}
-        />
-      </AnimatePresence>
-      <div className="wrap storyBody">
+    <section ref={section} className="hero wrap" aria-labelledby="heroH">
+      {!reduced && (
+        <div className="embers" aria-hidden="true">
+          {embers.map(([left, delay, size]) => (
+            <i
+              key={left}
+              style={{
+                left: left + "%",
+                animationDelay: delay + "s",
+                width: size,
+                height: size,
+              }}
+            />
+          ))}
+        </div>
+      )}
+      <motion.div className="heroCopy" style={{ opacity: fade }}>
         <motion.div
-          className="storyCopy"
-          key={index}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          aria-live={playing ? "off" : "polite"}
+          className="kicker"
+          initial={reduced ? false : { opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
         >
-          <div className="eyeline">
-            <span /> India · Winter relief
-          </div>
-          <h1>
-            {s.heading}
-            <br />
-            <em>
-              {s.accent}
-              <svg
-                viewBox="0 0 340 15"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <motion.path
-                  d="M3 12 Q151 -3 336 7"
-                  stroke="currentColor"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  fill="none"
-                  initial={{ pathLength: reduced ? 1 : 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: reduced ? 0 : 0.65, delay: 0.1 }}
-                />
-              </svg>
-            </em>
-          </h1>
-          <p>{s.text}</p>
+          India · Winter relief
         </motion.div>
-        <div className="actions">
-          <Link className="btn shimmer" to="/sign-up">
-            Volunteer <ArrowRight />
+        <h1 id="heroH">
+          {word("Keep", 0)} {word("the", 1)}
+          <br />
+          {word("warmth", 2, true)} {word("going.", 3, true)}
+        </h1>
+        <motion.p
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+        >
+          Ember connects volunteers, collection points and shelters so a donated
+          blanket can reach someone before nightfall.
+        </motion.p>
+        <motion.div
+          className="actions"
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.85 }}
+        >
+          <Link className="btn shimmer" to="/donate">
+            Donate blankets <ArrowRight />
           </Link>
-          <Link className="btn outline" to="/dashboards">
-            <CirclePlay /> Open dashboards
+          <Link className="btn outline" to="/sign-up">
+            Volunteer
           </Link>
-        </div>
-        <div className="slideRow">
-          <div className="controls">
-            <button
-              aria-label="Previous story"
-              onClick={() => change(index - 1)}
-            >
-              <ArrowLeft />
-            </button>
-            <button aria-label="Next story" onClick={() => change(index + 1)}>
-              <ArrowRight />
-            </button>
-            {!reduced && (
-              <button
-                aria-label={playing ? "Pause stories" : "Play stories"}
-                onClick={() => pause(!paused)}
-              >
-                {playing ? <Pause /> : <Play />}
-              </button>
-            )}
-            <strong>0{index + 1}</strong>
-            <div className="storyDots">
-              {scenes.map((scene, i) => (
-                <button
-                  aria-label={"Show story " + (i + 1)}
-                  aria-pressed={index === i}
-                  key={scene.id}
-                  onClick={() => change(i)}
-                >
-                  <span />
-                </button>
-              ))}
-            </div>
-            04
-          </div>
-          <Link className="location" to="/about#credits">
-            <MapPin size={16} />
-            {s.place}
+        </motion.div>
+        <motion.div
+          initial={reduced ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1.1 }}
+        >
+          <Link className="liveChip" to="/#next-run">
+            <span className="pulse" aria-hidden="true" />
+            Tonight in Delhi · {cold.forecastMinC.toFixed(0)}°C · {requested}{" "}
+            blankets requested · {openRuns} runs open
+            <ArrowRight size={16} />
           </Link>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
+      <motion.div
+        className="heroStage"
+        style={{ y: lift }}
+        initial={reduced ? false : { opacity: 0, scale: 0.92, rotate: -2 }}
+        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        transition={{ duration: 0.9, delay: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+        onPointerMove={(e) => {
+          if (reduced || e.pointerType !== "mouse") return;
+          const box = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty(
+            "--tx",
+            ((e.clientX - box.x) / box.width - 0.5) * 10 + "deg",
+          );
+          e.currentTarget.style.setProperty(
+            "--ty",
+            ((e.clientY - box.y) / box.height - 0.5) * -8 + "deg",
+          );
+        }}
+        onPointerLeave={(e) => {
+          e.currentTarget.style.setProperty("--tx", "0deg");
+          e.currentTarget.style.setProperty("--ty", "0deg");
+        }}
+      >
+        <div className="heroGlow" aria-hidden="true" />
+        <img
+          className="heroArt"
+          src="/hero.webp"
+          width={1340}
+          height={1188}
+          alt="Folded winter blankets beside a delivery van on a road to a village"
+        />
+      </motion.div>
+      <button
+        type="button"
+        className="heroCue"
+        aria-label="Scroll to tonight in Delhi"
+        onClick={() =>
+          document
+            .getElementById("tonightH")
+            ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
+        }
+      >
+        <ArrowDown size={18} />
+      </button>
     </section>
   );
 }
 export function About() {
   return (
     <div className="page wrap about">
-      <div className="kicker">About Ember · Keep the warmth going.</div>
-      <h2>
+      <div className="kicker">About Ember</div>
+      <h1 className="aboutTitle">
         Between a donation
         <br />
         and <em>a warm night.</em>
-      </h2>
+      </h1>
+      <p className="aboutLead">
+        Every winter, people across India sleep outdoors on pavements, outside
+        hospitals, at bus terminals and under flyovers. Ember exists so that
+        none of them wait through a cold night while a blanket sits in a store
+        room a few kilometres away.
+      </p>
       <div className="grid2">
-        <img src="/stories/0.jpg" alt={scenes[2].alt} />
+        <figure className="aboutPhoto">
+          <img src="/stories/8.jpg" alt={photo.alt} />
+          <figcaption>
+            <a
+              href={
+                "https://commons.wikimedia.org/wiki/File:" +
+                encodeURIComponent(photo.file.replaceAll(" ", "_"))
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Photo: Pushti Foundation · CC BY-SA 4.0
+            </a>
+          </figcaption>
+        </figure>
         <div>
-          <h3>Who still needs a blanket?</h3>
+          <h2>Our goal</h2>
           <p>
-            Someone waiting outside a hospital may need a blanket tonight. Ember
-            helps a donation reach them while it can still make a difference.
+            Get every donated blanket to someone who needs it, the same night it
+            is given.
           </p>
           <p>
-            A team has collected 30 blankets. Two drivers each have room for 20.
-            If both promise their full load, ten blankets are already missing
-            before anyone sets off.
+            People are generous in winter. The difficulty is not kindness. It is
+            coordination: who has blankets, who needs them, who is driving and
+            whether they arrived. Ember gives collection points, volunteers and
+            shelters one shared record, so that kindness becomes warmth.
           </p>
-          <p>
-            Ember gives collection points, volunteers and shelters a shared
-            record. A reservation holds stock. A pickup puts it in a volunteer’s
-            care. A receipt tells the team it arrived.
-          </p>
-          <Link className="btn" to="/dashboards">
-            Explore a shift <ArrowRight />
+          <div className="actions">
+            <Link className="btn" to="/donate">
+              Donate blankets <ArrowRight />
+            </Link>
+            <Link to="/sign-up">Volunteer →</Link>
+          </div>
+        </div>
+      </div>
+
+      <h2 className="aboutH">Why it is needed</h2>
+      <p>
+        Relief work runs on goodwill and phone calls. In the cold months that is
+        where blankets get lost.
+      </p>
+      <div className="aboutPairs">
+        {[
+          [
+            "Two drivers promise the same blankets.",
+            "A reservation holds stock for one volunteer, so a load is never promised twice.",
+          ],
+          [
+            "A shelter’s need changes while the van is on the road.",
+            "The volunteer can review another stop or arrange a return. Nothing is left unaccounted for.",
+          ],
+          [
+            "Donors never learn whether their blanket arrived.",
+            "Staff confirm every handoff with a receipt, from the collection point to the shelter.",
+          ],
+          [
+            "Counts drift between the shelf and the register.",
+            "A recount freezes the stock and the coordinator approves the correction. The record stays honest.",
+          ],
+        ].map(([problem, answer]) => (
+          <div className="pair" key={problem}>
+            <p className="problem">{problem}</p>
+            <p>{answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="aboutH">Who Ember is for</h2>
+      <div className="audience">
+        {(
+          [
+            [
+              HandHeart,
+              "Donors",
+              "Pledge blankets or warm clothes and see where they are needed.",
+              "/donate",
+              "Donate",
+            ],
+            [
+              Truck,
+              "Volunteers",
+              "Choose a run that fits your vehicle and time. Staff confirm each handoff.",
+              "/sign-up",
+              "Sign up",
+            ],
+            [
+              HouseHeart,
+              "Shelters and collection points",
+              "Share what you hold and what you need. Keep a clear record of what arrives.",
+              "/sign-up",
+              "Join your team",
+            ],
+            [
+              PackageCheck,
+              "NGOs and neighbourhood groups",
+              "Ask whether a run can reach your area, or offer blankets, a vehicle or volunteers.",
+              "/contact",
+              "Get in touch",
+            ],
+          ] as const
+        ).map(([Icon, title, text, to, action]) => (
+          <article className="panel" key={title}>
+            <Icon size={26} />
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <Link to={to}>{action} →</Link>
+          </article>
+        ))}
+      </div>
+
+      <h2 className="aboutH">What we hold ourselves to</h2>
+      <ul className="promise">
+        <li>
+          <ShieldCheck size={22} />
+          <span>
+            <b>Dignity first.</b> Ember records blankets and public places. It
+            does not track the people who receive them, or keep their addresses.
+          </span>
+        </li>
+        <li>
+          <ShieldCheck size={22} />
+          <span>
+            <b>Every blanket accounted for.</b> Each one is reserved, carried
+            and received on the record, or returned.
+          </span>
+        </li>
+        <li>
+          <ShieldCheck size={22} />
+          <span>
+            <b>Built for India.</b> Delhi’s localities and routes come first,
+            and the same approach can serve any city that gets cold.
+          </span>
+        </li>
+      </ul>
+      <div className="aboutEnd">
+        <h2>Warmth is a team effort.</h2>
+        <p>
+          Whether you give a blanket, a weekend evening or a shelter’s time,
+          there is a place for you on a run.
+        </p>
+        <div className="actions">
+          <Link className="btn" to="/donate">
+            Donate blankets <ArrowRight />
+          </Link>
+          <Link className="btn outline" to="/contact">
+            Contact us <ArrowRight />
           </Link>
         </div>
       </div>
-      <h3>When another donor arrives first</h3>
-      <p>
-        The request can change while the van is on the road. A volunteer can
-        review a different stop while parked or arrange a return. The team can
-        trace every change in Activity.
-      </p>
-      <Link className="btn outline" to="/demo">
-        Try the 30-to-10 scenario <ArrowRight />
-      </Link>
-      <Link className="contactLink" to="/contact">
-        Contact us <ArrowRight size={18} />
-      </Link>
-      <section id="credits">
-        <h3>Photography and context</h3>
-        <p>
-          These independent photographs illustrate winter relief and public
-          spaces in India. The people and organisations shown are not presented
-          as participants or endorsers. Demo counts are illustrative.
-          Coordinators can add public facility locations.
-        </p>
-        {scenes.map((s) => (
-          <a
-            className="row"
-            key={s.id}
-            href={
-              "https://commons.wikimedia.org/wiki/File:" +
-              encodeURIComponent(s.file.replaceAll(" ", "_"))
-            }
-          >
-            {s.place} · {s.id === 2 ? "Sumita Roy Dutta" : "Pushti Foundation"}{" "}
-            ↗
-          </a>
-        ))}
-        <p>
-          Images from Wikimedia Commons, resized for web and cropped to fit.
-          Photos and their adaptations remain under{" "}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/">
-            CC BY-SA 4.0
-          </a>
-          .
-        </p>
-      </section>
     </div>
   );
 }

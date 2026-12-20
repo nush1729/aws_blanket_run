@@ -53,15 +53,20 @@ test("account, join team, logout, login and role boundary", async ({
   await form(page, user, false);
   await expect(page.getByRole("link", { name: "Reserved 20" })).toBeVisible();
 });
-test("carousel, pause and source links", async ({ page: p }) => {
+test("home hero offers donate and volunteer actions", async ({ page: p }) => {
   await p.goto("/");
-  await p.getByLabel("Pause stories").click();
-  await p.getByLabel("Next story").click();
-  await expect(p.getByText(/Outside AIIMS/)).toBeVisible();
-  await p.keyboard.press("ArrowRight");
-  await expect(p.getByText(/Street outreach/)).toBeVisible();
-  await p.getByText(/Street outreach/).click();
-  await expect(p.locator("#credits .row")).toHaveCount(4);
+  await expect(
+    p.getByRole("heading", { name: /Keep the\s*warmth going/ }),
+  ).toBeVisible();
+  await expect(
+    p.getByRole("link", { name: "Donate blankets" }).first(),
+  ).toHaveAttribute("href", "/donate");
+  await expect(
+    p.getByRole("link", { name: "Volunteer" }).first(),
+  ).toHaveAttribute("href", "/sign-up");
+  await expect(
+    p.getByRole("img", { name: /Folded winter blankets/ }),
+  ).toBeVisible();
 });
 
 test("solo volunteer can release a hold, join a staffed shift and change pickup", async ({

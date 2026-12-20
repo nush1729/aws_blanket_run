@@ -248,7 +248,7 @@
     "P1": {
       "closes": 1797523200,
       "id": "P1",
-      "name": "Lotus",
+      "name": "Paharganj",
       "opens": 1797514200,
       "v": 1,
       "zone": "Central"
@@ -256,7 +256,7 @@
     "P2": {
       "closes": 1797523200,
       "id": "P2",
-      "name": "Pine",
+      "name": "Kashmere Gate",
       "opens": 1797514200,
       "v": 1,
       "zone": "North"
@@ -264,7 +264,7 @@
     "P3": {
       "closes": 1797523200,
       "id": "P3",
-      "name": "Cedar",
+      "name": "Anand Vihar",
       "opens": 1797514200,
       "v": 1,
       "zone": "East"
@@ -272,7 +272,7 @@
     "P4": {
       "closes": 1797523200,
       "id": "P4",
-      "name": "Neem",
+      "name": "Nizamuddin",
       "opens": 1797514200,
       "v": 1,
       "zone": "South"
@@ -280,7 +280,7 @@
     "P5": {
       "closes": 1797523200,
       "id": "P5",
-      "name": "Ash",
+      "name": "Karol Bagh",
       "opens": 1797514200,
       "v": 1,
       "zone": "West"
@@ -288,7 +288,7 @@
     "S1": {
       "closes": 1797525000,
       "id": "S1",
-      "name": "Dawn",
+      "name": "Daryaganj",
       "opens": 1797496200,
       "v": 1,
       "zone": "Central"
@@ -296,7 +296,7 @@
     "S2": {
       "closes": 1797525000,
       "id": "S2",
-      "name": "Lake",
+      "name": "Yamuna Pushta",
       "opens": 1797503400,
       "v": 1,
       "zone": "Central"
@@ -304,7 +304,7 @@
     "S3": {
       "closes": 1797525000,
       "id": "S3",
-      "name": "Hill",
+      "name": "Dilshad Garden",
       "opens": 1797503400,
       "v": 1,
       "zone": "East"
@@ -312,7 +312,7 @@
     "S4": {
       "closes": 1797525000,
       "id": "S4",
-      "name": "Reed",
+      "name": "Green Park",
       "opens": 1797510600,
       "v": 1,
       "zone": "South"
@@ -320,7 +320,7 @@
     "S5": {
       "closes": 1797525000,
       "id": "S5",
-      "name": "Kite",
+      "name": "Janakpuri",
       "opens": 1797489000,
       "v": 1,
       "zone": "West"

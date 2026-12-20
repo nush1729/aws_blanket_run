@@ -273,7 +273,7 @@ export default function SiteRegistry({
             {message ||
               (!coords
                 ? "Choose a valid location."
-                : "Verify the pin. The training window lasts two hours.")}
+                : "Verify the pin. The pin stays open for two hours.")}
           </p>
           <div className="actions">
             <button className="btn outline" onClick={locate}>

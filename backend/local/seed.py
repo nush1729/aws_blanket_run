@@ -17,7 +17,7 @@ def seed(now, case="standard"):
     )
     for i, (name, zone, counts) in enumerate(
         zip(
-            "Lotus Pine Cedar Neem Ash".split(),
+            ["Paharganj","Kashmere Gate","Anand Vihar","Nizamuddin","Karol Bagh"],
             "Central North East South West".split(),
             [[30, 6, 2, 0], [12, 0, 4, 5], [15, 8, 0, 3], [18, 0, 9, 4], [7, 3, 0, 8]],
         ),
@@ -46,7 +46,7 @@ def seed(now, case="standard"):
             )
     for i, (name, zone, count, other, qty, E, V, h) in enumerate(
         zip(
-            "Dawn Lake Hill Reed Kite".split(),
+            ["Daryaganj","Yamuna Pushta","Dilshad Garden","Green Park","Janakpuri"],
             "Central Central East South West".split(),
             [30, 25, 15, 18, 10],
             [1, 3, 2, 1, 3],

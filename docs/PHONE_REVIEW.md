@@ -5,22 +5,22 @@
 ## Before the session
 
 1. Record the release SHA, OS, browser, viewport, theme, connection and date. Check HTTPS, login and sign-out. Keep separate volunteer, pickup point, coordinator and shelter sessions. Use separate browser profiles or devices to avoid account overlap.
-2. Seed a fresh synthetic trip with 30 blankets at Lotus, demand for 30 at Dawn and room for 20 at Lake. Verify the volunteer can carry 30. Use fresh test assignments for each participant.
+2. Seed a fresh synthetic trip with 30 blankets at Paharganj, demand for 30 at Daryaganj and room for 20 at Yamuna Pushta. Verify the volunteer can carry 30. Use fresh test assignments for each participant.
 3. Hand the participant the volunteer session. Give the other roles to the facilitator until needed. Read only the relevant task below, without pointing to controls. Ask the participant to say what they expect to happen.
 
 ## Task cards
 
-**Volunteer** — You can deliver 30 blankets from Lotus to Dawn. Take responsibility for that trip. Tell me when you think you can leave.
+**Volunteer** — You can deliver 30 blankets from Paharganj to Daryaganj. Take responsibility for that trip. Tell me when you think you can leave.
 
-**Facilitator only** — Check that 30 are held. Confirm pickup as Lotus staff. Hand the tester the Dawn session.
+**Facilitator only** — Check that 30 are held. Confirm pickup as Paharganj staff. Hand the tester the Daryaganj session.
 
 **Shelter** — Your team now needs only 10 blankets in total. Update the request. What do you think will happen to the remaining blankets?
 
-**Facilitator only** — Accept Lake as a second stop in the volunteer session. Keep the tester in the Dawn session.
+**Facilitator only** — Accept Yamuna Pushta as a second stop in the volunteer session. Keep the tester in the Daryaganj session.
 
-**Shelter** — Ten blankets have arrived at Dawn. Record what arrived and show how you know it was recorded.
+**Shelter** — Ten blankets have arrived at Daryaganj. Record what arrived and show how you know it was recorded.
 
-**Facilitator only** — Confirm the remaining 20 as Lake staff. Verify 30 delivered, zero carried and one receipt per stop. Repeat separately with the detour declined and verify 10 delivered and 20 returned.
+**Facilitator only** — Confirm the remaining 20 as Yamuna Pushta staff. Verify 30 delivered, zero carried and one receipt per stop. Repeat separately with the detour declined and verify 10 delivered and 20 returned.
 
 ## Observation sheet
 
