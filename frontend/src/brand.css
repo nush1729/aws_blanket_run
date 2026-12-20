@@ -384,3 +384,15 @@ header .wrap > .flex {
     animation-delay: 0.15s;
   }
 }
+
+/* Keep Sign up visible at every width. Hosted accounts need an obvious way to register. */
+header .signupLink {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+}
