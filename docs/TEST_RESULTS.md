@@ -95,3 +95,7 @@ The production frontend build and 21 local browser tests passed. The billing con
 ## Delhi region and new pages · 20 December 2026 IST
 
 Delhi locality names, static road routes, a local cold-night forecast model, route cards, a mock scoreboard, pledge and partner pages and a refreshed landing page were added without AWS or contract changes. See [Delhi region](DELHI.md). The 87 Python tests and 22 browser tests pass locally. Hosted deployment of this build is pending. Hosted returns, denial checks and retry checks still need to run against the final build.
+
+## 20 December 2026 IST, hero and wording
+
+Animated hero, role tiles, wording cleanup and 22 passing browser tests. Hosted redeploy done; see NEXT_STEPS.md.
