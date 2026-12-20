@@ -1,31 +1,31 @@
-<!-- b4d08584-5858-5340-83b0-d736b886d8aa -->
-## Stage Delhi region and new pages · PARTIAL
+<!-- ed29734a-6dbd-537a-83fb-e954d40e5b1a -->
+## Stage Hero, role tiles, wording cleanup and hosted redeploy · PARTIAL
 
 **owner** "app"
 
-**stage** "Delhi region and new pages"
+**stage** "Hero, role tiles, wording cleanup and hosted redeploy"
 
 **status** "PARTIAL"
 
-**startedIST** "2026-12-20T15:30:00+05:30"
+**startedIST** "2026-12-20T17:20:00+05:30"
 
-**done** ["Renamed training sites to Delhi localities", "Generated static OSRM road routes", "Trained and shipped a cold-night forecast model", "Added Delhi planner, scoreboard, give and partner pages and a landing refresh"]
+**done** ["Replaced the photo carousel with an animated illustration hero and a live Delhi chip", "Replaced the repeated illustration with four role tiles", "Removed the logo underline and the dashboards link from the home page", "Removed demo, synthetic, sample, simulation and practice wording from visible text", "Rebuilt and uploaded the hosted site and rotated the hosted shift to T-c5c7bf", "Merged aws-integration into main"]
 
-**decisions** ["Keep the engine matrix and contract unchanged", "No AWS routing or map service", "Pledges and partner messages stay local drafts"]
+**decisions** ["Hero motion respects reduced motion", "Sign-in settings reused from the previous upload", "No passwords or tokens handled by the agent"]
 
-**commands** [".venv/bin/python -m pytest -q", "npm --prefix frontend run test:e2e"]
+**commands** ["npm --prefix frontend run test:e2e", "npm --prefix frontend run build:aws", "python scripts/package.py --config <public-config> --adapter cloud-client/dist/auth-adapter.js", "python -m scripts.aws_seed --org D --rotate"]
 
-**tests** [{"name": "Python suite 87 passed 1 skipped", "outcome": "PASS", "environment": "local"}, {"name": "22 browser tests", "outcome": "PASS", "environment": "local"}]
+**tests** [{"name": "22 browser tests", "outcome": "PASS", "environment": "local"}, {"name": "Packager safety checks on the hosted build", "outcome": "PASS", "environment": "local"}, {"name": "Hosted home page serves the new bundle", "outcome": "PASS", "environment": "hosted"}, {"name": "Rotate command creates shift T-c5c7bf and activates it", "outcome": "PASS", "environment": "hosted"}, {"name": "Unauthenticated POST runs/claim is refused with 401", "outcome": "PASS", "environment": "hosted"}]
 
-**issues** ["Hosted build not yet redeployed", "Sites are illustrative, not verified addresses"]
+**issues** ["The signed-in claim flow on the new shift was not run because it needs a person to sign in"]
 
-**remaining** ["Rebuild and upload the hosted site", "Run hosted returns and denial checks on the final build"]
+**remaining** ["Run claim, pickup, receipt and recount on shift T-c5c7bf as a signed-in volunteer and point", "Hosted returns, rerouting, mapped-site saving and denial checks on every endpoint", "Independent phone review"]
 
-**handoff** "docs/DELHI.md"
+**handoff** "docs/NEXT_STEPS.md"
 
-**finishedIST** "2026-12-20T15:55:40.152766+05:30"
+**finishedIST** "2026-12-20T17:46:56.121331+05:30"
 
-**headBeforeLog** "7697daa"
+**headBeforeLog** "50358bc"
 
-**workingPaths** "M backend/local/seed.py\n M fixtures/area.json\n M fixtures/expired.json\n M fixtures/standard.json\n M frontend/scenarios.mjs\n M frontend/src/Workspace.tsx\n M frontend/src/main.tsx\n M frontend/src/services/local.tsx\n M frontend/tsconfig.json\n M shared/examples.json\n?? frontend/src/Delhi.tsx\n?? frontend/src/data/\n?? frontend/src/delhi.css\n?? frontend/tests/delhi.spec.ts\n?? scripts/delhi_routes.py\n?? scripts/train_cold_model.py"
+**workingPaths** ""
 

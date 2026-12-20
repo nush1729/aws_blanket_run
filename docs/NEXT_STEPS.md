@@ -32,3 +32,7 @@ The production frontend build and 21 local browser tests passed. The billing con
 ## Delhi region and new pages · 20 December 2026 IST
 
 Delhi locality names, static road routes, a local cold-night forecast model, route cards, a mock scoreboard, pledge and partner pages and a refreshed landing page were added without AWS or contract changes. See [Delhi region](DELHI.md). The 87 Python tests and 22 browser tests pass locally. Hosted deployment of this build is pending. Hosted returns, denial checks and retry checks still need to run against the final build.
+
+## Hero, role tiles and wording cleanup · 20 December 2026 IST
+
+The home page now opens on an animated illustration with a live Delhi chip, the repeated illustration became four role tiles, the logo underline and the home dashboards link were removed, and demo or synthetic wording was taken out of visible text. The hosted site was rebuilt, uploaded and the shift rotated to T-c5c7bf. An unauthenticated claim returns 401. The signed-in claim flow on the new shift is not yet run because it needs a person to sign in. Still open: hosted returns, rerouting, mapped-site saving, denial checks on every endpoint and the independent phone review.
