@@ -58,3 +58,7 @@ Deliberate differences:
 - MFA for privileged users is not configured yet. Open item, optional for the demo.
 
 Deploy with `sam deploy --guided --no-execute-changeset`, inspect the change set, then execute. Use a named profile (`blanket-demo`). The plan's 19 Dec 18:00 IST target has passed: confirm the real hackathon submission deadline before scheduling.
+
+## Deployment record · 20 December 2026 IST
+
+Stack `ember-demo` in ap-south-1 created from the reviewed change set (CREATE_COMPLETE). Free plan account, credits ample, CloudFront accepted. App origin https://d1sutx2ctjn8oe.cloudfront.net. Static site, unauthenticated API (401) and deep links verified. Four test accounts were registered and assigned C1, V1, P1 and S1 with `scripts/aws_member.py`. Hosted end-to-end acceptance (claim, receipt, return, recount) is still to be run by the owners. Rotate the synthetic shift with `scripts.aws_seed --rotate` before each rehearsal because seeded site windows last about 90 minutes. Teardown: empty the site bucket, `sam delete --stack-name ember-demo`, then delete the retained table.
