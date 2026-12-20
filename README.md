@@ -147,3 +147,5 @@ The [About page](http://127.0.0.1:5173/about#credits) links each photograph. [Ph
 ## Maintainer
 
 [nush1729](https://github.com/nush1729) · [MIT License](LICENSE)
+
+AWS integration is now being implemented locally on aws-integration. See [setup and progress](docs/AWS_SETUP.md). No live deployment is available.

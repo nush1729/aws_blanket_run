@@ -7,3 +7,7 @@
 > Review the v1.2 registration, routing, invitation, volunteer assignment and reconciliation contracts with Developer 1. Compare guarded writes, support new optional response fields and implement hosted onboarding without local training routes. Keep the agreed cost gate and do not claim cloud evidence from the intercepted test. Record redacted results in the cloud checkpoint.
 
 [Developer 1 release checklist](RELEASE_CHECKLIST.md) · Five stages remain open, including live integration and independent usability testing.
+
+## AWS foundation started
+
+The user has taken over AWS integration. Local persistence, handler, infrastructure template and browser adapter now exist. 87 Python tests pass, and 30 AWS tests pass against DynamoDB Local including the competing-claim race. No live identity, hosting or deployment has been verified. Hosting (S3 + CloudFront) is in the template, lint-clean and undeployed. Next: billing eligibility, then deploy. See [runbook](AWS_RUNBOOK.md). See [AWS setup](AWS_SETUP.md) for account checks, tooling and remaining implementation.

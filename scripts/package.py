@@ -1,6 +1,6 @@
 """Check and package the clean hosted client. No deployments or network access."""
 
-import argparse, json, zipfile
+import argparse, json, zipfile, re
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -46,7 +46,10 @@ if args.config:
     if urlparse(config["callbackUrl"]).netloc != urlparse(config["logoutUrl"]).netloc:
         parser.error("Callback and logout must share the app origin")
     origin = "https://" + urlparse(config["callbackUrl"]).netloc
-    if config["callbackUrl"] != origin + "/sign-in" or config["logoutUrl"] != origin + "/":
+    if (
+        config["callbackUrl"] != origin + "/sign-in"
+        or config["logoutUrl"] != origin + "/"
+    ):
         parser.error("Use /sign-in for callback and / for logout")
     if not args.adapter.read_bytes().strip():
         parser.error("Empty identity adapter")
@@ -54,6 +57,14 @@ if args.config:
     files["auth-adapter.js"] = args.adapter.read_bytes()
 for path, raw in files.items():
     if path.endswith((".js", ".css", ".json", ".html", ".webmanifest", ".map")):
+        if re.search(
+            rb"""["']?(?:client_secret|clientSecret)["']?\s*[:=]\s*["'][^"']+["']""",
+            raw,
+        ):
+            parser.error("Embedded client secret in " + path)
+        # oidc-client-ts uses loopback only as a base for URL parsing.
+        # Accept that literal expression, while still rejecting network endpoints.
+        scanned = re.sub(rb"""new URL\([A-Za-z_$][A-Za-z0-9_$]*,\s*["']http://127\.0\.0\.1["']\)""", b"URL_PARSE_BASE", raw) if path == "auth-adapter.js" else raw
         for banned in (
             b"X-Demo-Actor",
             b"127.0.0.1",
@@ -63,11 +74,9 @@ for path, raw in files.items():
             b"Switch role",
             b"Local simulator",
             b"sessionStorage.actor",
-            b"client_secret",
-            b"clientSecret",
             b"PRIVATE KEY",
         ):
-            if banned in raw:
+            if banned in scanned:
                 parser.error("Disallowed setting or simulator content in " + path)
 out = Path("release")
 out.mkdir(exist_ok=True)

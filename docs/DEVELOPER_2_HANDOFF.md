@@ -57,3 +57,7 @@ After Developer 2 verifies cost eligibility and deploys, use separate authentica
 [Developer 1 release checklist](RELEASE_CHECKLIST.md) · Five stages remain open, including live integration and independent usability testing.
 
 [Ember brand revision](BRAND.md) · The client branding and demo contact address have changed. Existing AWS configuration names and the v1.2 schema stay unchanged.
+
+## AWS foundation started
+
+The user has taken over AWS integration. The local transaction compiler has 13 passing tests against the existing claim fixture and invalid inputs. No DynamoDB execution, live identity or deployment has been verified. See [AWS setup](AWS_SETUP.md) for account checks, tooling and remaining implementation.

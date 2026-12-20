@@ -66,3 +66,11 @@ A local clone of d82cc26 used a fresh virtual environment, pinned requirements, 
 ## Remaining evidence
 
 R17 requires an independent new tester. No physical phone, screen-reader audit, AWS transaction, hosted callback, actual hosted denial, real token renewal, real scheduler or dual-owner sign-off was observed. Automated cases cover representative inputs and interleavings. They do not establish exhaustive correctness.
+
+## AWS foundation started
+
+The user has taken over AWS integration. Local persistence, handler, infrastructure template and browser adapter now exist. 87 Python tests pass, and 30 AWS tests pass against DynamoDB Local including the competing-claim race. No live identity, hosting or deployment has been verified. Next: billing eligibility, hosting resources, deploy. See [runbook](AWS_RUNBOOK.md). See [AWS setup](AWS_SETUP.md) for account checks, tooling and remaining implementation.
+
+## AWS local verification · 20 December 2026 IST
+
+Full suite: 87 passed, 1 skipped (Moto is not thread safe). With DynamoDB Local on loopback port 8098: 30 AWS tests passed, including concurrent claims, rollback, lost-response recovery and partial delivery with return. cfn-lint passed on infrastructure/template.yaml. Adapter smoke test passed against a synthetic provider. release/lambda.zip builds locally. No AWS account call was made.

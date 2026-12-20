@@ -1,0 +1,48 @@
+# AWS runbook · cost-controlled path to a hosted Ember demo
+
+Written 20 December 2026 IST. Budget ceiling: USD 99 of credits. Nothing below has been executed. Every cloud step needs the owner's explicit go-ahead.
+
+## State of the local work (verified 20 Dec)
+
+| Piece | State |
+| --- | --- |
+| Transaction compiler (`backend/aws/transactions.py`) | Done, tested |
+| DynamoDB store, receipts, revision guards (`backend/aws/store.py`) | Done. 30 AWS tests pass against DynamoDB Local, including the competing-claim race |
+| Lambda handler, JWT claim checks, no demo actors (`backend/aws/handler.py`) | Done locally |
+| SAM template (`infrastructure/template.yaml`) | Passes cfn-lint. 32 routes, Cognito Lite, provisioned 5/5 DynamoDB, 1-day logs |
+| Browser adapter (`cloud-client`) | Built. Adapter smoke test passes against a synthetic provider |
+| Lambda package (`scripts/build_lambda.py`) | Builds release/lambda.zip locally |
+| Role assignment (`scripts/aws_member.py`) and seed (`scripts/aws_seed.py`) | Written, operator-only |
+| Frontend hosting | Added 20 Dec: private S3 bucket, CloudFront with origin access control, HTTPS redirect, security headers, and a viewer-request function that rewrites extensionless deep links to index.html while leaving /auth-adapter.js and /public-config.json as files. cfn-lint passes. Not deployed. The `AppOrigin` parameter is gone: the CloudFront domain feeds Cognito callbacks and API CORS, with no circular dependency |
+| Hosted self-service onboarding / invitation redemption | Not implemented. Roles are assigned by the operator script |
+| SAM CLI, AWS CLI | Not installed |
+
+## Cost guardrails (do these before any deploy)
+
+1. Billing → Budgets: create a USD 20 monthly budget with alerts at 50 percent and 80 percent, emailed to the owner.
+2. Billing → Free Tier / Credits: record plan label, credit balance and expiry. Credits cover most services but not every one.
+3. Use one region (ap-south-1) and one stack named `ember-demo`. Never leave a second stack running.
+4. Keep DynamoDB provisioned at 5/5 (free-tier allowance is 25), Lambda 256 MB, log retention 1 day, API throttling 5/10.
+5. Avoid: NAT gateways, WAF, Cognito Plus tier, provisioned concurrency, Bedrock/SageMaker, extra regions, CloudFront paid plans.
+6. After each test session check Cost Explorer. Expected demo cost is under USD 5 a month. Tear down with `sam delete` after the event. The table has Retain, so delete it manually after exporting evidence.
+
+## Workflow
+
+1. Owner: read plan label, credits and expiry from Billing. Create the budget alert. (30 min)
+2. Dev: install AWS CLI and SAM CLI after owner approval, then configure a least-privilege IAM Identity Center or IAM user profile. The owner enters keys. Keys are never shared with the assistant.
+3. Done locally: hosting resources are in the template. A single deploy creates everything. Caching is disabled for the demo so config changes show at once. Delete the bucket contents before `sam delete`.
+4. Dev: `sam validate`, then `sam build`, then `sam deploy --guided` with the owner present. Capture outputs (API URL, issuer, client ID, auth domain).
+5. Dev: generate public-config.json from outputs. Run `scripts/package.py --config ... --adapter cloud-client/dist/auth-adapter.js`. Upload to S3. Invalidate CloudFront.
+6. Owner: sign up two or three real test accounts in the hosted UI. Dev runs `scripts/aws_seed.py` once, then `scripts/aws_member.py` to assign COORD, VOL, POINT and SHELTER roles.
+7. Joint acceptance on the hosted URL: callback and sign-out, role denial, a claim race from two accounts, retry after a lost response, partial delivery with a return, shortage freeze, recount and reconcile. Then a physical-phone pass using docs/PHONE_REVIEW.md.
+8. Record redacted evidence with `scripts/checkpoint.py --owner cloud`. Update docs/TEST_RESULTS.md.
+9. Tear down, or keep the stack for the demo window only.
+
+## Priorities
+
+1. Billing eligibility and budget alert (blocks everything).
+2. ~~Hosting resources in the template~~ (done locally).
+3. Deploy, configure and seed.
+4. Joint acceptance and phone review.
+5. Hosted invitation redemption and team onboarding (can be replaced by the operator script for the hackathon demo).
+6. Polish: demo video, README, architecture diagram.
