@@ -99,3 +99,5 @@ Delhi locality names, static road routes, a local cold-night forecast model, rou
 ## 20 December 2026 IST, hero and wording
 
 Animated hero, role tiles, wording cleanup and 22 passing browser tests. Hosted redeploy done; see NEXT_STEPS.md.
+
+Hosted claim, pickup and receipt on the rotated shift T-c5c7bf passed with the ledger balanced; see HOSTED_ACCEPTANCE.md.
