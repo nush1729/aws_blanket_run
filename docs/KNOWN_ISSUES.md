@@ -6,11 +6,11 @@
 * **Operational limits.** One pickup source per run and up to two assigned drops. Use independent runs to pool stock. Incidents remain held. Frozen rows need a point recount and coordinator approval. Intake accepts verified items only. The simulator does not transfer across depots, write off in-transit losses, automatically resolve disputes, track beneficiaries, score drivers, track personal journeys or verify four-digit codes. Receipts use the scoped shelter role. Hours and routes are illustrative. The current shift uses fixed demo windows and weekly or historical trends are unavailable.
 * **Verification.** No NGO validation, field pilot, independent usability test or third-party security review. The urgency formula is an unvalidated prototype. Test speed and coverage on actual devices before release. Activity shows the most recent 20 events per item.
 
-* **Maps** · Public sites only. No site editing, address lookup, road-time guarantee or live traffic. Mapped sites use two-hour training windows. Directions share coordinates with Google Maps on click. Tile outages leave numeric entry available. No physical GPS or field route verification. See [routing assumptions](MAPPED_SITES.md).
+* **Maps** · Public sites only. No site editing, address lookup, road-time guarantee or live traffic. Mapped sites use two-hour training windows. Directions share coordinates with Google Maps on click. Tile outages leave numeric entry available. No physical GPS or field route verification. See routing assumptions.
 
 * **Demo contact** · The reserved example inbox never receives mail. Opening a draft depends on the device’s email app. Copy and manual selection are available. Operational reports belong in My run.
 
-[Ember brand revision](BRAND.md) · The client branding and demo contact address have changed. Existing AWS configuration names and the v1.2 schema stay unchanged.
+Ember brand revision · The client branding and demo contact address have changed. Existing AWS configuration names and the v1.2 schema stay unchanged.
 
 
 ## Hosted acceptance review · 20 December 2026 IST

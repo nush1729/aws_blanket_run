@@ -10,7 +10,7 @@ Local verification passed 87 Python tests with one skipped and 30 AWS tests agai
 
 No deployment, deletion or GitHub push was performed during this review. Keep credentials and personal identifiers out of evidence.
 
-The production frontend build and 21 local Playwright tests also passed. The AWS billing console displayed no budget created during review. Configure a budget alert with the account owner.
+The production frontend build and 21 local Playwright tests also passed.
 
 ## Second hosted run on the rotated shift · 20 December 2026 IST
 

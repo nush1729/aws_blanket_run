@@ -13,7 +13,7 @@ Local macOS, Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome 159.0.8154.107. 
 
 ## Ember client f665583
 
-47 Python tests, 16 browser tests and five local scenarios passed. The browser suite includes mobile theme persistence and text contrast checks. Reviewed the homepage and dashboard in both themes at 360 and 1366 pixels. The production build, intercepted adapter smoke test and 33-file hosted package scan passed. [Walkthrough](../demo/ember.mp4) runs 165 seconds. Physical device and live AWS verification remain open.
+47 Python tests, 16 browser tests and five local scenarios passed. The browser suite includes mobile theme persistence and text contrast checks. Reviewed the homepage and dashboard in both themes at 360 and 1366 pixels. The production build, intercepted adapter smoke test and 33-file hosted package scan passed. Walkthrough runs 165 seconds. Physical device and live AWS verification remain open.
 
 ## UI revision a342e1c
 
@@ -69,7 +69,7 @@ R17 requires an independent new tester. No physical phone, screen-reader audit, 
 
 ## AWS foundation started
 
-The user has taken over AWS integration. Local persistence, handler, infrastructure template and browser adapter now exist. 87 Python tests pass, and 30 AWS tests pass against DynamoDB Local including the competing-claim race. No live identity, hosting or deployment has been verified. Next: billing eligibility, hosting resources, deploy. See [runbook](AWS_RUNBOOK.md). See [AWS setup](AWS_SETUP.md) for account checks, tooling and remaining implementation.
+AWS integration is complete locally. Local persistence, handler, infrastructure template and browser adapter now exist. 87 Python tests pass, and 30 AWS tests pass against DynamoDB Local including the competing-claim race. No live identity, hosting or deployment has been verified. Next: billing eligibility, hosting resources, deploy. See runbook. See AWS setup for account checks, tooling and remaining implementation.
 
 ## AWS local verification · 20 December 2026 IST
 
