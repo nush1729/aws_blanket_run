@@ -5,7 +5,7 @@
   <p>Winter relief coordination for India, starting in Delhi. Every blanket is matched to a need, followed on the road and accounted for at the end of the night.</p>
 
   <a href="https://d1sutx2ctjn8oe.cloudfront.net">Live site</a> ·
-  <a href="demo/ember.mp4">2m 45s walkthrough</a> ·
+  <a href="https://youtu.be/X117qEMaCis">Video walkthrough</a> ·
   <a href="#on-aws">AWS</a> ·
   <a href="docs/HOSTED_ACCEPTANCE.md">Hosted evidence</a>
 
@@ -13,10 +13,19 @@
   <a href="https://youtu.be/X117qEMaCis"><img src="docs/thumbnail.jpg" width="720" alt="Watch the Ember video on YouTube: Delhi is cold, Ember knows it"></a>
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/home-dark1366.png">
-  <img src="docs/home1366.png" width="100%" alt="Ember home page">
-</picture>
+## Screenshots
+
+<p align="center">
+  <img src="docs/screens/coordinator.jpg" width="49%" alt="Coordinator shift overview with stock totals and route planner">
+  <img src="docs/screens/planner.jpg" width="49%" alt="Next blanket run cards beside a Delhi road route">
+</p>
+<p align="center">
+  <img src="docs/screens/volunteer.jpg" width="32%" alt="Volunteer route offer on a phone">
+  <img src="docs/screens/collection-point.jpg" width="32%" alt="Collection point inventory on a phone">
+  <img src="docs/screens/shelter.jpg" width="32%" alt="Shelter request on a phone">
+</p>
+
+Captured from the local build with synthetic data.
 
 ## The problem
 
@@ -90,7 +99,7 @@ Region **ap-south-1 (Mumbai)**. One SAM stack, `ember-demo`, defined in [infrast
 | Data | DynamoDB, provisioned | Single table. Commands commit as one transaction with a conditional version check, so concurrent writers cannot overwrite each other. |
 | Operations | CloudWatch Logs | API function logs with one-day retention to keep cost near zero. |
 
-Design choices that keep it cheap and safe: a free-plan account, provisioned capacity kept small, no NAT or servers, and the whole stack removable with `sam delete`. The hosted acceptance run reports claim, pickup, request shrink, receipt, recount and approval passing; the evidence is in [docs/HOSTED_ACCEPTANCE.md](docs/HOSTED_ACCEPTANCE.md). Setup, rotation of the seeded shift and teardown are in the [AWS runbook](docs/AWS_RUNBOOK.md).
+Design choices that keep it cheap and safe: a free-plan account, provisioned capacity kept small, no NAT or servers, and the whole stack removable with `sam delete`. The hosted acceptance run reports claim, pickup, request shrink, receipt, recount and approval passing; the evidence is in [docs/HOSTED_ACCEPTANCE.md](docs/HOSTED_ACCEPTANCE.md). The stack can be removed by emptying the site bucket and running `sam delete`.
 
 ## Delhi data and model
 
@@ -99,6 +108,23 @@ Design choices that keep it cheap and safe: a free-plan account, provisioned cap
 - **Forecast** is a ridge regression on Open-Meteo history (2016 to 2025, winter months). On held-out nights it misses by 0.87 °C on average, against 0.96 °C for repeating yesterday. The blanket multiplier by cold band is a stated planning rule, not something the model learned.
 
 See [docs/DELHI.md](docs/DELHI.md).
+
+## Run it locally
+
+Needs Python 3.14, Node 22 or newer and Chrome (for the browser tests).
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements-aws-test.txt
+.venv/bin/python -m uvicorn backend.local.mock_api:app --port 8071
+```
+
+In a second terminal:
+
+```bash
+cd frontend && npm ci && VITE_API_BASE_URL=http://127.0.0.1:8071/v1 npm run dev
+```
+
+Tests: `.venv/bin/python -m pytest -q` from the root, and `npm run test:e2e` in `frontend/`.
 
 ## Quality
 
@@ -111,11 +137,11 @@ See [docs/DELHI.md](docs/DELHI.md).
 
 ## Still open
 
-Hosted returns and rerouting, saving mapped sites, authenticated denial checks on every endpoint, concurrency and lost-response retries, self-service invitations, coordinator MFA, automatic expiry, an AWS budget alert, teardown ownership and an independent phone review. Details are in [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) and [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+Hosted returns and rerouting, saving mapped sites, authenticated denial checks on every endpoint, concurrency and lost-response retries, self-service invitations, coordinator MFA, automatic expiry, an AWS budget alert, teardown ownership and an independent phone review. Details are in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 
 ## Documentation
 
-[Project status](docs/PROJECT_STATUS.md) · [Mapped sites](docs/MAPPED_SITES.md) · [Shift update](docs/SHIFT_UPDATE.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [Decision log](docs/DECISION_LOG.md) · [Brand](docs/BRAND.md)
+[API contracts](docs/API_CONTRACTS.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [Decision log](docs/DECISION_LOG.md) · [Delhi data](docs/DELHI.md) · [Test results](docs/TEST_RESULTS.md) · [Hosted evidence](docs/HOSTED_ACCEPTANCE.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Photo credits](docs/PHOTOS.md)
 
 ## License
 

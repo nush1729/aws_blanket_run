@@ -16,7 +16,7 @@ A10 · v1.2 extends A7. Use separate coordinate and synthetic networks until a v
 
 A12 · Use a client-side draft and a labelled demo address. No message storage or email service. Revisit only if a monitored inbox is approved.
 
-18 December · f665583 adopted Ember and “Keep the warmth going.” The [theme guide](BRAND.md) records the warmer palette, new flame mark and refreshed icons. Service paths and storage contracts are unchanged.
+18 December · f665583 adopted Ember and “Keep the warmth going.” The theme guide records the warmer palette, new flame mark and refreshed icons. Service paths and storage contracts are unchanged.
 
 ## Client readiness · 2af60e8
 
