@@ -8,6 +8,9 @@
   <a href="demo/ember.mp4">2m 45s walkthrough</a> ·
   <a href="#on-aws">AWS</a> ·
   <a href="docs/HOSTED_ACCEPTANCE.md">Hosted evidence</a>
+
+  <br><br>
+  <a href="https://youtu.be/X117qEMaCis"><img src="docs/thumbnail.jpg" width="720" alt="Watch the Ember video on YouTube: Delhi is cold, Ember knows it"></a>
 </div>
 
 <picture>
