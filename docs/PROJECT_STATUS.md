@@ -4,11 +4,11 @@
 
 **Cloud** · Developer 2 owns cost clearance, adapter, config, hosted verification and deployment. No live cloud sign-off, public release or spending is recorded here.
 
-**Combined gate** · Seven of twelve numbered app stages are marked locally done, four partial and one blocked in the [tracker](TASK_TRACKER.md). This is a count of stages only. A joint mandatory-gate percentage awaits agreement and evidence from both owners.
+**Combined gate** · Seven of twelve numbered app stages are marked locally done, four partial and one blocked in the tracker. This is a count of stages only. A joint mandatory-gate percentage awaits agreement and evidence from both owners.
 
 **Next checkpoint** · Compare [v1.2](MAPPED_SITES.md) with Developer 2, agree onboarding and transaction conditions, then follow [next steps](NEXT_STEPS.md).
 
-[Developer 1 release checklist](RELEASE_CHECKLIST.md) · Five stages remain open, including live integration and independent usability testing.
+Developer 1 release checklist · Five stages remain open, including live integration and independent usability testing.
 
 [Ember brand revision](BRAND.md) · The client branding and demo contact address have changed. Existing AWS configuration names and the v1.2 schema stay unchanged.
 
