@@ -27,7 +27,7 @@ Additional coverage includes R4 same-key retries at simulated +601 seconds, R19 
 
 * Map tests cover invalid coordinates and roles, duplicate locations, tenant isolation, registered S10 after reload, a distant shelter outside the available window, a 10-unit claim, six delivered and four rerouted to a second shelter.
 * Recounts of zero, 26, 30 and 35 against 30 recorded tested losses, no change and gains. Stale versions, wrong roles, approval replay and a recount below held quantity were tested.
-* A 390px browser flow registered both site types, used real app staff assignments, blocked tile requests, reported a shortage, recounted, approved and checked marker and directions output. [Desktop](sites1366.png) and [mobile](sites390.png) previews used live map tiles for sample coordinates with isolated local data. The 390px and 1366px layouts had no horizontal overflow. GPS accuracy, real directions, hosted deployment and physical devices remain unverified.
+* A 390px browser flow registered both site types, used real app staff assignments, blocked tile requests, reported a shortage, recounted, approved and checked marker and directions output. Desktop and mobile previews used live map tiles for sample coordinates with isolated local data. The 390px and 1366px layouts had no horizontal overflow. GPS accuracy, real directions, hosted deployment and physical devices remain unverified.
 
 ## v1.1 verification · fe9a3b1
 

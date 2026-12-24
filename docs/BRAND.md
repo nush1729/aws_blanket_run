@@ -16,7 +16,7 @@ The theme switch saves the preference on this device. Light is the default. Redu
 
 | View | Light | Dark |
 | --- | --- | --- |
-| Homepage | [Desktop](home1366.png) · [Mobile](home360.png) | [Desktop](home-dark1366.png) · [Mobile](home-dark360.png) |
-| Operations | [Desktop](dashboards1366.png) · [Mobile](dashboards360.png) | [Desktop](dashboards-dark1366.png) · [Mobile](dashboards-dark360.png) |
+| Homepage | [Desktop](home1366.png) · Mobile | [Desktop](home-dark1366.png) · Mobile |
+| Operations | Desktop · Mobile | Desktop · Mobile |
 
 This refresh leaves the existing repository and technical identifiers in place so current integrations continue to work. Historical evidence uses the project name in effect at the time.
