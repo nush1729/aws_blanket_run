@@ -135,13 +135,9 @@ Tests: `.venv/bin/python -m pytest -q` from the root, and `npm run test:e2e` in 
 | Contract | OpenAPI v1.2.0, unchanged across the AWS and Delhi work |
 | Hosted | Claim to approval reported passing by the hosted acceptance run ([evidence](docs/HOSTED_ACCEPTANCE.md), [test log](docs/TEST_RESULTS.md)) |
 
-## Still open
-
-Hosted returns and rerouting, saving mapped sites, authenticated denial checks on every endpoint, concurrency and lost-response retries, self-service invitations, coordinator MFA, automatic expiry, an AWS budget alert, teardown ownership and an independent phone review. Details are in [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
-
 ## Documentation
 
-[API contracts](docs/API_CONTRACTS.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [Decision log](docs/DECISION_LOG.md) · [Delhi data](docs/DELHI.md) · [Test results](docs/TEST_RESULTS.md) · [Hosted evidence](docs/HOSTED_ACCEPTANCE.md) · [Known issues](docs/KNOWN_ISSUES.md) · [Photo credits](docs/PHOTOS.md)
+[API contracts](docs/API_CONTRACTS.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [Decision log](docs/DECISION_LOG.md) · [Delhi data](docs/DELHI.md) · [Test results](docs/TEST_RESULTS.md) · [Hosted evidence](docs/HOSTED_ACCEPTANCE.md) · [Photo credits](docs/PHOTOS.md)
 
 ## License
 
