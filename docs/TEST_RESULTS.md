@@ -8,8 +8,8 @@ Local macOS, Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome 159.0.8154.107. 
 * 21 Playwright tests passed in local Chrome. New checks cover offline navigation and reconnect, keyboard skip with reduced motion, and three R22 confirmation previews using intercepted reads (20 to 200, 0 to 20 and 20 to 199). They do not submit those edits. The separate domain test covers reconfirmation and replay.
 * Intercepted HTTPS checks passed for R21 full planned load, Bearer and shift headers, role redirect, login, registration, logout, missing registration, invalid callback and 401/403 data removal. This stub does not perform a real provider exchange. The 33-file awaiting-adapter ZIP is incomplete.
 * Five scenario runs passed. Race returned 201 and 409 with one event and F10 R20. Replan finished D30 C0 with five still needed at Lake. No-show released to F12. Pool delivered 12 + 13. Central showed 36.4% committed. The captioned video duration was rechecked at 165 seconds.
-* [Local lab](lab-ember.json) sampled three fresh contexts at each width. Home LCP ranged from 76 to 140 ms at 360px and 80 to 108 ms at 1280px. Maximum cumulative layout shift was 0.00262. Two-frame theme switch time was 20 to 34.7 ms. These local measurements do not establish mobile network performance.
-* Live R1–R22 verification, [independent phone review](PHONE_REVIEW.md) and joint approvals remain open.
+* Local lab sampled three fresh contexts at each width. Home LCP ranged from 76 to 140 ms at 360px and 80 to 108 ms at 1280px. Maximum cumulative layout shift was 0.00262. Two-frame theme switch time was 20 to 34.7 ms. These local measurements do not establish mobile network performance.
+* Live R1–R22 verification, independent phone review and joint approvals remain open.
 
 ## Ember client f665583
 
@@ -19,7 +19,7 @@ Local macOS, Node 22.17.1, npm 10.9.2, Python 3.14.6 and Chrome 159.0.8154.107. 
 
 47 Python and 15 browser tests passed locally. A separate checkout repeated npm ci, the production build, contract regeneration, all Python tests, Contact Us and 200% CSS zoom including /contact. The keyboard focus change was included in this separate run. The five scenario rehearsals, intercepted identity and hosted scan passed. The captioned local video is 165 seconds.
 
-Additional coverage includes R4 same-key retries at simulated +601 seconds, R19 expiry with an unknown zone, R20 withdrawal after pooling, mobile navigation with Escape, blank draft prevention, topic changes, clipboard copying and manual fallback. No mail was sent. [Release checklist](RELEASE_CHECKLIST.md).
+Additional coverage includes R4 same-key retries at simulated +601 seconds, R19 expiry with an unknown zone, R20 withdrawal after pooling, mobile navigation with Escape, blank draft prevention, topic changes, clipboard copying and manual fallback. No mail was sent. Release checklist.
 
 ## v1.2 verification · 3df2e5a
 
@@ -61,7 +61,7 @@ A local clone of d82cc26 used a fresh virtual environment, pinned requirements, 
 
 ## Local performance
 
-[Measurements](lab.json) cover six unthrottled fresh Chrome contexts, three per width. Chrome 159.0.8154.108 recorded LCP 88–128 ms at 360 and 100–328 ms at 1280. Largest layout shift was 0.00253. The two-frame theme toggle took 23–34 ms. Main production JS was 133.5 KB gzip. Local /me took 27.4 ms initially and 2.31 ms warm p95 across 20 samples. These lab figures do not measure field INP, real mobile networks or cloud performance.
+Measurements cover six unthrottled fresh Chrome contexts, three per width. Chrome 159.0.8154.108 recorded LCP 88–128 ms at 360 and 100–328 ms at 1280. Largest layout shift was 0.00253. The two-frame theme toggle took 23–34 ms. Main production JS was 133.5 KB gzip. Local /me took 27.4 ms initially and 2.31 ms warm p95 across 20 samples. These lab figures do not measure field INP, real mobile networks or cloud performance.
 
 ## Remaining evidence
 

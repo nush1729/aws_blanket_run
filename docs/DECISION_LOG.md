@@ -20,4 +20,4 @@ A12 · Use a client-side draft and a labelled demo address. No message storage o
 
 ## Client readiness · 2af60e8
 
-Registration no longer falls back to login. Denied reads remove the shift view. Packaging checks the expected scope and return paths. The tenfold request reminder only affects confirmation text. See [local evidence](TEST_RESULTS.md) and the [remaining gates](RELEASE_CHECKLIST.md).
+Registration no longer falls back to login. Denied reads remove the shift view. Packaging checks the expected scope and return paths. The tenfold request reminder only affects confirmation text. See [local evidence](TEST_RESULTS.md) and the remaining gates.
